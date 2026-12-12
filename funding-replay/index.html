@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Funding Replay · dYdX hourly data</title>
 <style>
-:root{--paper:#f5f5ef;--ink:#122f2e;--sub:#60657b;--edge:#dedfe9;--teal:#6956e8;--mint:#e7e4ff;--rust:#a53f15;--gold:#f9e9d8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+:root{--paper:#f5f5ef;--ink:#122f2e;--sub:#60657b;--edge:#dedfe9;--teal:#1259b9;--mint:#e7e4ff;--rust:#a53f15;--gold:#f9e9d8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1220px;padding:0 44px 38px}
 p,h1,h2,h3{margin:0}button,input,select{font:inherit;accent-color:var(--teal)}button,select{cursor:pointer;color:inherit;background:none;border:none;padding:0}button:disabled{cursor:default;opacity:.54}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2171ab;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}
 header,.flex,.brand,.legend,.actions,.cases,.tabbar,.threshold,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between,header{justify-content:space-between}header{padding:21px 0 17px;border-bottom:1px solid #b5c3bd}.brand{letter-spacing:-.5px;font-size:18px;font-weight:680;gap:9px}.eyebrow,header small,.tag{font:600 11px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}.eyebrow,header small{color:var(--sub)}header small{display:flex;align-items:center;gap:8px}header small:before{content:"";width:7px;height:7px;background:var(--teal);border-radius:50%}
@@ -69,54 +69,67 @@ header small:before{display:none}header small a{display:inline-block;text-transf
 @media(max-width:690px){#nav{justify-content:space-between;gap:5px}.lineItem{margin-top:11px;font-size:13px}#stages{gap:5px;margin-bottom:10px}#stages button{font-size:13px;padding:8px}#stages span{font-size:10px;margin-bottom:2px}.readout h2{font-size:17px}.rkey{font-size:12px;margin-top:12px}.track{gap:3px}}
 @media(max-width:365px){#stages button{font-size:12px;padding:7px 6px}.readout{padding:13px}}
 
-:root{--sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--dark:#101116;--quiet:#656877;--fine:#dedfe6;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
-body{font-family:var(--sans);-webkit-font-smoothing:antialiased;background:#f6f7fa;font-variant-numeric:tabular-nums}
-.ribbon{position:absolute;display:block;top:0;right:0;width:54%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 27%);z-index:-1}
-.logotype,.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fafaff;font:650 19px/1.15 var(--sans);letter-spacing:-.8px}
-.logotype svg,.brand svg{width:29px;height:29px}
-button,a,select{touch-action:manipulation}
-button,a{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
-a:focus-visible,button:focus-visible{outline:3px solid #5979ed;outline-offset:3px}
-@media(max-width:540px){.logotype,.brand{font-size:17px}.logotype svg,.brand svg{width:24px;height:24px}}
 
-:root{--paper:#f6f7fa;--ink:#181925;--sub:#616476;--edge:#dfe1e9;--teal:#5848df;--mint:#ecebff;--rust:#bb471c;--gold:#fff0df}
-header{border-bottom:1px solid #2b2b35;height:70px;padding:0;position:relative;background:#0e0f15;isolation:isolate}
-header,.intro{background:#0e0f15;box-shadow:0 0 0 100vmax #0e0f15;clip-path:inset(0 -100vmax)}
-body{overflow-x:clip}
-header small a{font:520 14px var(--sans);color:#d2d3df;text-decoration:none}
-#nav{gap:26px}#nav a{color:#acafbe;font-weight:500}#nav a[aria-current],#nav a:hover{color:white}#nav a[aria-current]:after{bottom:0;background:#9a8dff;height:2px}
-.intro{padding:38px 0 41px;margin:0 0 26px;position:relative;isolation:isolate;color:white}
-.intro h1{font:555 clamp(36px,4vw,54px)/1.09 var(--sans);letter-spacing:-.043em;max-width:73%}
-.intro h1 em{font-weight:inherit;color:#b7adff;font-style:normal}
-.intro p,#restart .intro p{font-size:15px;max-width:min(57%,640px);line-height:1.55;color:#bdc1ce;margin-top:13px;letter-spacing:-.1px}
-.intro .ribbon{width:40%;opacity:.95}
-.eyebrow,.tag{font-size:10.5px;font-weight:600;letter-spacing:.07em}
-.tabbar{border:1px solid #dedfec;background:#e9eaf2;border-radius:9px;padding:3px}
-.tabbar button{color:#626477;font-size:13px}.tabbar button[aria-pressed=true]{background:white;color:#4d40cf;box-shadow:0 1px 3px #14112622}
-.threshold select,.secondary,.cases button,.checkLinks button,#stages button,.fields input,.inputs textarea{border-color:#d9dbe6;border-radius:8px}
-.pane{border-radius:16px;box-shadow:0 3px 9px #22154c04}
-aside,.weeks button[aria-pressed=true],#stages button[aria-pressed=true]{background:#1a1b28;border-color:#1a1b28;color:#fff}
-aside h2,.benchmark h2{font-family:var(--sans);font-weight:560;letter-spacing:-.041em;font-size:30px}aside strong{letter-spacing:-.055em}
-aside p,aside .eyebrow{color:#c8c9d8}aside .reading{border-color:#37384c}.tag.ok{color:#a79fff}
-.primary{background:#aea5fe;color:#15132d;border-radius:9px;font-weight:600}.primary:hover{background:#c8c1ff}
-.controls,.cases{background:#fafaff}.summary{border-color:var(--edge)}.summary b,.weeks button p b{font-family:var(--sans);font-weight:550}.summary>div{border-color:var(--edge)}
-#stages button{background:white;border-color:var(--edge);border-radius:10px;font-weight:560}
-#stages button[aria-pressed=true]{background:#5848df;border-color:#5848df}
-#stages button[aria-pressed=true] span,#stages [data-fault][aria-pressed=true] span{color:white}
-.track i{height:32px;border-radius:4px;background:#edeef5}.track i.on{background:#7769ed}.track i.retry{background:repeating-linear-gradient(-45deg,#f77c44,#f77c44 4px,#b74318 4px,#b74318 7px)}
-#baseBar .on{background:#b0b2c7}#rawBar .on{background:#8b7ff4}
-.readout{padding:27px}.lineItem{font-weight:540}.readout h2{font-size:21px;letter-spacing:-.04em}
-.recovery .secondary{border-color:#58596b}#restart .caption,.caption{margin-top:5px}
-footer{border-color:var(--edge)}
-@media(max-width:860px){.intro{padding:28px 0 31px;margin-bottom:18px}.intro .ribbon{width:34%}.intro h1{max-width:79%}.intro p,#restart .intro p{max-width:65%;font-size:14px}#nav{gap:16px}.readout{padding:19px}.track i{height:24px}}
-@media(max-width:690px){header{height:auto;padding:14px 0 0}#nav{gap:5px;margin-top:7px}#nav a{font-size:12px;min-height:37px}.intro{padding:24px 0 25px}.intro h1{max-width:93%;font-size:clamp(31px,7.8vw,40px)}.intro p,#restart .intro p{max-width:98%;font-size:14px;margin-top:10px}.intro .ribbon{opacity:.23;width:63%;height:120px;top:0;right:-16px}.readout{padding:16px}.readout h2{font-size:17px}.track i{height:20px}aside h2,.benchmark h2{font-size:25px}#stages span{font-size:9.5px}.eyebrow{font-size:10px}}
+:root{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+body{font-family:var(--sans);color:#1e2727;background:#fcfcf9;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.brand,nav .brand{display:inline-flex;align-items:center;gap:11px;font:620 21px/1.15 var(--sans);color:#1e2727;letter-spacing:-.8px;text-decoration:none}
+.brand span{font-size:18px;font-weight:500;color:#5f6869}
+button,a,select{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid #4388ce;outline-offset:3px}
+@media(max-width:700px){.brand,nav .brand{font-size:18px;gap:8px}}
+
+:root{--ink:#18292e;--sub:#556569;--edge:#d5dcd9;--teal:#1259b9;--mint:#ecf3fc;--rust:#ad400d;--gold:#fbefdc}
+header{padding:0;min-height:69px;border-bottom:2px solid #202928}
+#nav{gap:22px}#nav a{font-weight:510}#nav a[aria-current]:after{height:2px;bottom:-8px}
+.intro{padding:29px 0 24px}.intro h1,.benchmark h2{font:570 clamp(26px,2.8vw,36px)/1.15 var(--sans);letter-spacing:-.039em;max-width:none}
+.intro p,#restart .intro p{font:400 15px/1.55 var(--sans);max-width:780px;color:#485458;margin-top:9px}
+.benchmark h2{font-size:23px}.pane,.weeks button{border-radius:6px;box-shadow:none}
+.tabbar{border-color:#d6dfdd;border-radius:5px;padding:0;gap:0;background:white;overflow:hidden}
+.tabbar button{font-size:13px;border-radius:0}
+.tabbar button[aria-pressed=true],.weeks button[aria-pressed=true]{background:#153e74;border-color:#153e74}
+.threshold select,.secondary,.cases button,.checkLinks button,.fields input,.inputs textarea{border-color:#cfd7d6;border-radius:5px}
+.eyebrow,.tag{letter-spacing:.02em;text-transform:none;font:500 13px/1.45 var(--sans)}
+aside{background:#f1f5fa;border-left:1px solid var(--edge);color:#132942}
+aside .eyebrow,aside p{color:#45586d}aside h2{font:600 27px/1.19 var(--sans);letter-spacing:-.036em}
+aside strong{font:500 clamp(16px,1.4vw,21px)/1.35 var(--mono);letter-spacing:-.045em}
+aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
+.controls,.cases{background:#f7f8fa}
+.primary{background:#145bb7;color:white;border-radius:5px;font-size:14px}.primary:hover{background:#0b468f}
+.summary{border-color:var(--edge)}.summary b,.weeks button p b{font-family:var(--sans);font-weight:550}.summary>div{border-color:var(--edge)}
+#stages{display:block;margin:0}
+#stages button,.runCols{display:grid;grid-template-columns:44px 1fr 80px 75px 90px;align-items:center;gap:8px;font-size:14px;padding:10px 16px;text-align:right}
+#stages button{width:100%;border:0;border-radius:0;border-top:1px solid #e1e5e4;background:white;box-shadow:none;font-weight:450;color:var(--ink)}
+.runCols{color:var(--sub);font-size:12px;background:#f4f6f6}
+.runCols span:nth-child(-n+2),#stages button span:nth-child(-n+2){text-align:left}
+#stages button span,#stages [data-fault] span,#stages button[aria-pressed=true] span,#stages [data-fault][aria-pressed=true] span{font:inherit;letter-spacing:0;margin:0;color:inherit}
+#stages button span:not(:nth-child(2)){font:13px var(--mono)}
+#stages button[data-fault] span:last-child{color:var(--rust)}
+#stages button[aria-pressed=true]{color:#0a4793;background:#edf4ff;box-shadow:inset 3px 0 #1259b9;font-weight:600}
+#stages button:hover{background:#f0f4f7}
+#stages button:focus-visible{outline-offset:-3px}
+#stages button:focus-visible[aria-pressed=true]{outline:2px solid #165aba}
+#restart .recovery{grid-template-columns:minmax(0,1.6fr) minmax(304px,1fr)}
+#restart .readout{border-top:1px solid var(--edge);padding:21px 18px}
+#restart .readout h2{font-size:18px;letter-spacing:-.025em}
+#restart .lineItem{display:grid;grid-template-columns:156px minmax(0,1fr) 26px;gap:12px;margin-top:12px;font-size:13px;font-weight:500}
+#restart .lineItem b{order:3;text-align:right;font-size:14px}
+#restart .track{margin:0;gap:3px}#restart .track i{height:17px;border-radius:1px;background:#edf0f1}
+#restart .track .on{background:#2f70bd}#restart #baseBar .on{background:#899aab}#restart .track .retry{background:#cb5421}
+#restart .secondary{color:#224971;background:white;border-color:#bfcfdd}
+#restart .rkey{margin:13px 0 0;font-size:12px}
+#restart aside{gap:17px}
+#restart .caption{line-height:1.55}
+#fileDetail{color:#254869;background:#fff;white-space:pre-wrap}
+@media(max-width:930px){#stages button,.runCols{grid-template-columns:31px 1fr 51px 53px 60px;padding:10px 12px}#restart .lineItem{grid-template-columns:133px 1fr 27px;gap:6px;font-size:12px}}
+@media(max-width:850px){#restart .recovery{grid-template-columns:1fr}#restart aside,aside{border-left:0;border-top:1px solid var(--edge)}.intro{padding:23px 0 18px}}
+@media(max-width:690px){header{min-height:0;padding:14px 0 0}#nav{gap:5px}#nav a{font-size:12px}#nav a[aria-current]:after{bottom:0}.intro p,#restart .intro p{font-size:14px}.intro h1{font-size:26px}.readout{padding:14px}.runCols,#stages button{grid-template-columns:24px 1fr 37px 48px 39px;gap:4px;font-size:12px;padding:9px}#stages button span:not(:nth-child(2)){font-size:11px}.runCols{font-size:11px}#restart .readout{padding:14px}#restart .readout h2{font-size:16px}#restart .lineItem{grid-template-columns:120px 1fr 21px}#restart .track{gap:1px}#restart .track i{height:13px}aside h2{font-size:22px}#restart aside{gap:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><a href="../index.html" class="brand" aria-label="Replay Proofs home"><svg aria-hidden="true" width="31" height="30" viewBox="0 0 32 30"><path d="M0 18 11 2h10L10 18z" fill="#a69aff"/><path d="m11 28 11-16h10L21 28z" fill="#53efcb"/><path d="m0 18 11 10h10l-11-10z" fill="#7260ff"/></svg>Funding Replay</a><nav id="nav" aria-label="Funding tools"><a href="#replay">Replay</a><a href="#stress">Stress test</a><a href="#restart">Recovery</a><a href="#inspect">Check a file</a></nav><small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small></header>
-<div id="replay"><div class="intro"><canvas aria-hidden="true" class="ribbon violet"></canvas><h1>Would the alert <em>still fire?</em></h1>
-<p>Hide one dYdX funding record. See when comparing consecutive rows creates a false alert or hides a real one.</p></div>
+<header><a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Funding Replay</a><nav id="nav" aria-label="Funding tools"><a href="#replay">Replay</a><a href="#stress">Stress test</a><a href="#restart">Recovery</a><a href="#inspect">Check a file</a></nav><small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small></header>
+<div id="replay"><div class="intro"><h1>Hourly funding changes</h1>
+<p>This dYdX sample covers a full week. Select an hour to hide its rate, then compare the apparent move with the two hourly changes.</p></div>
 <noscript>Enable JavaScript to run this offline replay.</noscript>
 <div class="tools between">
 <div class="tabbar" role="group" aria-label="Market" id="markets"><button>BTC-USD</button><button>ETH-USD</button><button>SOL-USD</button></div>
@@ -141,9 +154,9 @@ footer{border-color:var(--edge)}
 <div class="actions"><button id="toggle" class="primary">Backfill record</button></div>
 </aside>
 </section>
-<p class="caption">5–12 Dec 2026 · Public hourly rates in basis points (bp). The gap is simulated. Click a point or use the slider to move it. The full source window had no missing hours.</p>
+<p class="caption">5–12 Dec 2026 UTC. The gap is simulated. The alert compares absolute changes in basis points (bp).</p>
 <section class="benchmark">
-<div class="between"><h2>Every hour, tested once</h2><button class="secondary" id="export">Export replay ↓</button></div>
+<div class="between"><h2>Single-hour tests across three markets</h2><button class="secondary" id="export">Export replay ↓</button></div>
 <div class="summary">
 <div><b id="recovered"></b><span>Omissions restored</span></div>
 <div><b id="falseCount"></b><span>False alert cases</span></div>
@@ -160,7 +173,7 @@ footer{border-color:var(--edge)}
 </section>
 </div>
 <div id="stress" hidden>
-<div class="intro"><canvas aria-hidden="true" class="ribbon violet"></canvas><h1>Stress test <em>3,000 gaps.</em></h1><p>Compare two complete weeks of dYdX data. Hide a run of consecutive hours at every possible start time and count how often the 0.10 bp alert changes.</p></div>
+<div class="intro"><h1>Missing hours across two weeks</h1><p>Compare two complete weeks of dYdX data. Hide a run of consecutive hours at every possible start time and count how often the 0.10 bp alert changes.</p></div>
 <div class="between tools">
 <div><h2>Length of the gap</h2><div class="sub">Fixed threshold · absolute change ≥ 0.10 bp</div></div>
 <div id="length" class="tabbar" role="group" aria-label="Consecutive missing hours"><button data-size="1">1 hour</button><button data-size="2">2 hours</button><button data-size="4">4 hours</button></div></div>
@@ -182,16 +195,18 @@ footer{border-color:var(--edge)}
 </div>
 
 <div id="restart" hidden>
- <div class="intro"><canvas aria-hidden="true" class="ribbon violet"></canvas><h1>Three crashes. <em>One retry.</em></h1>
- <p>Compare two ways to save a BTC funding alert. Step back to the crash, then retry the delivery and watch the extra copy appear.</p></div>
- <div id="stages" role="group" aria-label="Recorded worker runs"></div>
+ <div class="intro"><h1>Recovering a BTC-USD alert after a crash</h1>
+ <p>In run 4 the receiver saved an alert just before the worker stopped. Run 5 sent it again. Select a run to inspect what each receiver had on disk.</p></div>
+
  <section class="pane recovery" aria-label="Local database recovery experiment">
-  <div class="readout">
-   <div class="eyebrow">dYdX · BTC-USD · 0.10 bp threshold</div><h2 id="runTitle"></h2>
-   <div class="lineItem between">Complete week<b id="baseN"></b></div><div class="track" id="baseBar" aria-hidden="true"></div>
-   <div class="lineItem between">Save every delivery<b id="rawN"></b></div><div class="track" id="rawBar" aria-hidden="true"></div>
-   <div class="lineItem between">Save each alert once<b id="keyedN"></b></div><div class="track" id="keyedBar" aria-hidden="true"></div>
-   <p class="rkey">Each block counts one saved record. Stripes mark an extra copy. The rows show totals, independent of delivery order.</p>
+  <div><div class="runCols"><span>Run</span><span>Worker action</span><span>Rows</span><span>Pending</span><span>Exit</span></div>
+   <div id="stages" role="group" aria-label="Recorded worker runs"></div>
+   <div class="readout">
+   <h2 id="runTitle"></h2>
+   <div class="lineItem between">Complete week<b id="baseN"></b><div class="track" id="baseBar" aria-hidden="true"></div></div>
+   <div class="lineItem between">Save every delivery<b id="rawN"></b><div class="track" id="rawBar" aria-hidden="true"></div></div>
+   <div class="lineItem between">Save each alert once<b id="keyedN"></b><div class="track" id="keyedBar" aria-hidden="true"></div></div>
+   <p class="rkey">Each block is a saved alert. Orange marks a duplicate. The complete week gives 14 alerts at 0.10 bp.</p></div>
   </div>
   <aside>
    <div role="status"><span class="tag" id="runStep"></span><h2 id="runEvent"></h2></div>
@@ -201,11 +216,11 @@ footer{border-color:var(--edge)}
    <div class="actions"><button id="backRun" class="secondary">← Back</button><button id="nextRun" class="primary"></button></div>
   </aside>
  </section>
- <p class="caption">Recorded from six Python processes and two local SQLite databases. The missing hour and crashes were deliberately introduced. Preventing repeat effects depends on a receiver that stores each alert key. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/RESTART.md" target="_blank" rel="noreferrer">Run the experiment ↗</a></p>
- <p class="caption"><b>Check against the SDK.</b> Six public dYdX queries returned 507 rows. Three page boundaries deliberately overlap. All 504 distinct rows matched the saved week. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/SDK.md" target="_blank" rel="noreferrer">See the comparison ↗</a></p>
+ <p class="caption">Six local Python processes used the same two SQLite databases. Exit codes 71–73 mark deliberate interruptions. The Pending column shows how many alerts still need confirmation. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/RESTART.md" target="_blank" rel="noreferrer">Run the experiment ↗</a></p>
+ <p class="caption"><b>Python SDK check.</b> Six public dYdX queries returned 507 rows. Three page boundaries deliberately overlap. All 504 distinct rows matched the saved week. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/SDK.md" target="_blank" rel="noreferrer">See the comparison ↗</a></p>
 </div>
 <div id="inspect" hidden>
-<div class="intro"><canvas aria-hidden="true" class="ribbon violet"></canvas><h1>Check a <em>funding file.</em></h1><p>Open a saved dYdX Indexer response. Tell the checker which hours you expected, including any at the edges. The file stays in this tab.</p></div>
+<div class="intro"><h1>Inspect a dYdX funding file</h1><p>Open a saved dYdX Indexer response. Tell the checker which hours you expected, including any at the edges. The file stays in this tab.</p></div>
 <section class="pane inspector"><div class="inputs">
 <h2>Expected window</h2>
 <div class="fields">
@@ -237,7 +252,7 @@ const signed = n => (n > 0 ? '+' : '') + fmt(n).replace('-', '−')
 const stamp = r => Number(r.hour.slice(8,10))+' Dec · '+r.hour.slice(11,16)
 const bp = row => Number(row.bp.replace('.', ''))
 const entries = Object.fromEntries(markets.map(m=>[m, rows[m].map(bp)]))
-let market = markets[0], limit = 10000, index = 162, restored = false
+let market = markets[0], limit = 10000, index = 162, restored = new URLSearchParams(location.search).get('hour')==='restored'
 function trial(m,i,t){
   const values = entries[m], current = values[i]
   const l = i === 0 ? null : current - values[i-1]
@@ -293,7 +308,7 @@ function draw(){
   const x=i=>left+(i-first)*step
   const y=i=>top+(upper-entries[market][i])/(upper-lower)*(base-top)
   $('window').textContent=stamp(data[first]).replace(' · ',' ')+' – '+stamp(data[last]).replace(' · ',' ')+' UTC'
-  const teal='#6956e8', accent=restored?teal:'#d64f25'
+  const teal='#1259b9', accent=restored?teal:'#d64f25'
   const a=[]
   const label=(xx,yy,str,anchor='middle',color='#60657b',size=11)=>a.push('<text text-anchor="'+anchor+'" x="'+xx+'" y="'+yy+'" fill="'+color+'" font-family="monospace" font-size="'+size+'">'+str+'</text>')
   for(let n=0;n<=4;n++){
@@ -678,19 +693,25 @@ new ResizeObserver(draw).observe($('chart'))
 ;(() => {
   const report=JSON.parse($('data').textContent).recovery
   const steps=[
-   ['Gap','A missing hour hides two moves','Hold two comparisons','Withhold 11:00 UTC on 10 December. The two-hour change is only +0.00125 bp. The worker saves the gap and exits before it can fetch the missing row.'],
-   ['Reopen','Restart with the same gap','The gap survives','A new process opens the same database. It still knows which comparisons must wait. No delivery repeats.'],
-   ['Rollback','A failed repair leaves the original state','Undo the partial write','The process stops during the repair, before the database commits. Reopening it shows the same 167 source rows.'],
-   ['No receipt','The receiver saved an alert before the crash','Did it arrive?','Backfill restores moves of +0.13375 and −0.13250 bp. Both cross the threshold. The receiver saves the first alert, then the worker exits before recording confirmation.'],
-   ['Retry','A retry creates one extra copy','15 attempts, 14 alerts','Both pending alerts are sent. One is a repeat. A receiver that remembers the market, ending hour, rule version and threshold saves only the new alert.'],
-   ['Replay','All 14 saved alerts match the complete week','A conflict is rejected','Replaying identical rows adds nothing. A different value for an existing hour is rejected. The saved alert keys and values still match the complete-data control.']
+   ['Save incomplete week','A missing hour hides two moves','Hold two comparisons','Withhold 11:00 UTC on 10 December. The two-hour change is only +0.00125 bp. The worker saves the gap and exits before it can fetch the missing row.'],
+   ['Reopen database','Restart with the same gap','11:00 is still missing','A new process opens the same database. It still knows which comparisons must wait. It sends no alerts.'],
+   ['Roll back repair','A failed repair leaves the original state','Repair rolled back','The process stops during the repair, before the database commits. Reopening it shows the same 167 source rows.'],
+   ['Stop before acknowledgment','One alert saved before the crash','Receipt still pending','Backfill restores moves of +0.13375 and −0.13250 bp. Both cross the threshold. The receiver saves the first alert, then the worker exits before recording confirmation.'],
+   ['Retry delivery','Records saved after the retry','One duplicate','A receiver that appends every delivery now has 15 records. Checking the market, hour, rule version and threshold lets the second receiver recognize the repeat. It saves 14 alerts.'],
+   ['Replay and check conflict','All 14 saved alerts match the complete week','A conflict is rejected','Replaying identical rows adds nothing. A different value for an existing hour is rejected. The saved alert keys and values still match the complete-data control.']
   ]
   let pos=4
   const tabs=steps.map(([name],i)=>{
     const s=report.stages[i],b=document.createElement('button'),n=document.createElement('span')
     if(s.exitCode)b.dataset.fault='yes'
-    n.textContent='0'+(i+1)+(s.exitCode?' / EXIT '+s.exitCode:' / OK')
-    b.append(n,name);b.onclick=()=>show(i);$('stages').append(b);return b
+    n.textContent=i+1
+    b.append(n)
+    for(const label of [name,s.rows,s.pending,s.exitCode]){
+      const cell=document.createElement('span')
+      cell.textContent=label
+      b.append(cell)
+    }
+    b.onclick=()=>show(i);$('stages').append(b);return b
   })
   function counts(id,total,extra=0){
     $(id+'N').textContent=total
@@ -716,7 +737,7 @@ new ResizeObserver(draw).observe($('chart'))
     counts('raw',s.naiveEffects,s.deduplicated)
     counts('keyed',s.uniqueEffects)
     $('backRun').disabled=i===0
-    $('nextRun').textContent=i===5?'Start again ↻':'Next run →'
+    $('nextRun').textContent=i===5?'First run':'Next run →'
   }
   $('backRun').onclick=()=>show(Math.max(0,pos-1))
   $('nextRun').onclick=()=>show((pos+1)%steps.length)
@@ -724,38 +745,6 @@ new ResizeObserver(draw).observe($('chart'))
 })()
 </script>
 
-<script>
-/* Draw a ruled surface with two interleaved strands. No animation or network. */
-;(()=>{
- const paint=c=>{
-   const w=c.clientWidth,h=c.clientHeight
-   if(!w||!h)return
-   const d=Math.min(window.devicePixelRatio||1,2),ctx=c.getContext('2d')
-   c.width=w*d;c.height=h*d;ctx.scale(w*d/720,h*d/320)
-   const mode=c.classList[1],mint=mode==='mint'
-   const g=ctx.createLinearGradient(70,20,650,260)
-   g.addColorStop(0,'#4f4cc8');g.addColorStop(.32,mint?'#34ecda':'#9c7aff')
-   g.addColorStop(.59,mode==='violet'?'#c7bdff':'#8b9eff')
-   g.addColorStop(.81,mode==='violet'?'#8771ff':'#5cf4d3')
-   g.addColorStop(1,'#3580c1')
-   ctx.strokeStyle=g
-   for(let i=0;i<=48;i++){
-     const t=i/48
-     ctx.lineWidth=mode==='full'?1.15:1.55
-     ctx.globalAlpha=.46+.48*Math.sin(.2+Math.PI*t)
-     ctx.beginPath()
-     ctx.moveTo(-40,190+74*t)
-     ctx.bezierCurveTo(148,282-144*t,166,9+94*t,273+102*t,87+145*t)
-     ctx.bezierCurveTo(438+55*t,212+168*t,513-35*t,395-500*t,780,58+83*t)
-     ctx.stroke()
-   }
- }
- const surfaces=document.querySelectorAll('canvas.ribbon')
- const draw=()=>surfaces.forEach(paint)
- if('ResizeObserver' in window){const ro=new ResizeObserver(draw);surfaces.forEach(x=>ro.observe(x))}
- else window.addEventListener('resize',draw)
- window.addEventListener('hashchange',draw);draw()
-})()
-</script>
+
 </body>
 </html>

@@ -185,64 +185,69 @@ nav{padding:15px 0}
 #pilot-note{margin-top:12px}.batch-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
 @media(max-width:780px){#batch-bench{grid-template-columns:1fr}#batch-ledger,#batch-result{padding:14px}#batch-ledger b,#batch-ledger p{font-size:12px}#batch-ledger p{gap:5px}#batch-lab .actions button{font-size:12px;padding:10px 9px}}
 
-:root{--sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--dark:#101116;--quiet:#656877;--fine:#dedfe6;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
-body{font-family:var(--sans);-webkit-font-smoothing:antialiased;background:#f6f7fa;font-variant-numeric:tabular-nums}
-.ribbon{position:absolute;display:block;top:0;right:0;width:54%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 27%);z-index:-1}
-.logotype,.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fafaff;font:650 19px/1.15 var(--sans);letter-spacing:-.8px}
-.logotype svg,.brand svg{width:29px;height:29px}
-button,a,select{touch-action:manipulation}
-button,a{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
-a:focus-visible,button:focus-visible{outline:3px solid #5979ed;outline-offset:3px}
-@media(max-width:540px){.logotype,.brand{font-size:17px}.logotype svg,.brand svg{width:24px;height:24px}}
 
-:root{--navy:#131720;--gold:#69f1cc;--pitch:#242937;--ink:#171c24;--soft:#606976;--line:#dfe2ea;--good:#006955;--font:var(--sans)}
-header{background:#0e0f15;border:0}nav{padding:0;height:70px;border-color:#2c2e38}nav .brand{font-style:normal}
-.meta #scope{color:#99edd7!important}.meta span:first-child,.meta b{display:none}
-.modebar button{color:#b5b7c4;font-weight:500;padding:12px;border:0;border-radius:0}
-.modebar button:hover{color:white;background:transparent}
-.modebar button[aria-pressed=true]{color:white;background:transparent;box-shadow:0 2px #69f1cc}
-.modebar svg{display:none}
-.eyebrow,.label,.meta,.kicker{font-size:10.5px;font-weight:590;letter-spacing:.07em}
-.hero{padding:32px 0 35px;grid-template-columns:minmax(0,1fr) minmax(345px,36%)}.hero .ribbon{width:57%;right:17%;mask-image:linear-gradient(90deg,transparent 4%,#000 54%,transparent 97%);opacity:.76}
-.hero .pitch{display:none}
-.hero h1{font:555 clamp(38px,4vw,54px)/1.04 var(--sans);letter-spacing:-.043em}
-.hero h1 em{font-style:normal;font-weight:inherit;color:#a0f0db}
-.rail,.summary-board{background:#16181ff7;border:1px solid #343643;border-radius:13px}
-.summary-board .flex+.flex{border-color:#2c303a}.summary-board strong,.summary-board strong[data-ok=true]{color:#75ebce;font-weight:500}
-.summary-board span,.summary-board p{color:#ccceda}.rail button[aria-pressed=true]{background:#75ebce}
-.rail strong{font-family:var(--sans);font-weight:560;letter-spacing:-.041em}
-.panel,details{border-radius:15px;box-shadow:0 3px 9px #22154c04}.panel h2,#batch-lab h2,#batch-result h3{font-weight:580;letter-spacing:-.046em}
-.panel h2{font-size:22px}.panel .kicker{color:#566674}.notice,.note{color:#5d6676;line-height:1.55}
-.anchor{background:#fff;border-left:1px solid var(--line)}
-.anchor h2{font-family:var(--sans);font-size:22px}.anchor .kicker{color:#04705f}
-.chainActions .primary,.primary,#review-list button:enabled:last-child,.actions button[aria-pressed=true]{background:#076452;color:white;border-color:#076452}
-.chainActions button,.actions button,.primary{border-radius:8px;font-weight:550}
-.chainActions .primary:hover,.primary:hover,.primary:enabled:hover{background:#084d41}
-a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
-#batch-lab{border:1px solid var(--line);padding:28px}#batch-lab .kicker{color:#006855}
-#batch-ledger{background:#f7f8fb}#batch-result{background:#191b26}
-#batch-lab .batch-links a,.anchor a{color:#086453}
-#signed-view code{background:#f5f6fa;color:#384058;border:1px solid #ebeef2;font:13px/1.7 var(--mono)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) 305px;gap:12px}.modebar button{background:none;padding:10px 6px;font-size:13px}.hero h1{font-size:36px}nav{height:auto;padding:16px 0 0}.modebar{gap:4px}.hero .ribbon{opacity:.42}.panel h2{font-size:20px}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:24px 0 23px;gap:18px}.hero .ribbon{width:72%;height:135px;top:10px;right:-4%;opacity:.42;mask-image:linear-gradient(90deg,transparent,#000)}.hero h1{font-size:clamp(33px,8vw,44px)}.hero .summary-board{padding:12px 16px}.modebar button{font-size:12px;padding:10px 0}.meta{font-size:9px}.eyebrow{font-size:10px}.panel,#batch-lab{padding:17px}.chainActions .primary{font-size:13px}.summary-board .flex+.flex{margin-top:4px;padding-top:7px}#signed-view code{font-size:12px}.rail strong{font-size:35px}main{padding-top:16px}}
-@media(max-width:365px){.modebar button{font-size:10.5px}.panel,#batch-lab{padding:13px}nav .brand{font-size:16px}.rail strong{font-size:29px}.hero .eyebrow{font-size:9px}}
+:root{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+body{font-family:var(--sans);color:#1e2727;background:#fcfcf9;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.brand,nav .brand{display:inline-flex;align-items:center;gap:11px;font:620 21px/1.15 var(--sans);color:#1e2727;letter-spacing:-.8px;text-decoration:none}
+.brand span{font-size:18px;font-weight:500;color:#5f6869}
+button,a,select{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid #4388ce;outline-offset:3px}
+@media(max-width:700px){.brand,nav .brand{font-size:18px;gap:8px}}
+
+:root{--navy:#183d32;--gold:#e0efe3;--pitch:#183d32;--ink:#202c2b;--soft:#56665d;--line:#d6dcd7;--good:#096244;--font:var(--sans)}
+header{background:none;color:var(--ink);border:none}
+nav{height:69px;padding:0;border-bottom:2px solid #202928}
+.meta span:first-child,.meta b,.modebar svg{display:none}.meta #scope{color:#476354!important}
+.modebar{gap:24px}.modebar button{border-radius:0;font-size:14px;padding:9px 0;font-weight:520;color:#58685d;background:none}
+.modebar button:hover,.modebar button[aria-pressed=true]{background:none;color:#105d43;box-shadow:inset 0 -2px #105d43}
+.hero{grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:40px;padding:28px 0;border-bottom:1px solid #c5cfc8}
+.hero h1{font:560 clamp(28px,3vw,39px)/1.12 var(--sans);letter-spacing:-.04em}
+.hero .description{margin-top:9px;max-width:600px;color:#48564e;line-height:1.55;font-size:15px}
+.summary-board,.rail{background:transparent;border:0;padding:0;border-radius:0}
+.summary-board span,.summary-board .label,.legend,.summary-board p{color:#4c5b54}
+.summary-board .flex+.flex{margin-top:2px;padding-top:8px;border-color:#d0d9d2}
+.summary-board strong,.summary-board strong[data-ok="true"]{font-size:15px;color:#126443}
+.summary-board strong[data-ok="false"]{color:#b53811}
+.rail{gap:0}.rail button{border-radius:4px;background:transparent;color:#56655f;border:1px solid #cfdbd3}
+.rail button:first-child{border-radius:4px 0 0 4px}.rail button:last-child{border-radius:0 4px 4px 0}
+.rail button[aria-pressed=true]{background:#173f33;color:white;border-color:#173f33}
+.rail strong{font:560 33px/1.08 var(--sans);letter-spacing:-.035em;margin-top:6px}
+.label,.flag,.meta,.kicker,#signed-view .kicker{font:550 13px/1.45 var(--sans);letter-spacing:0;text-transform:none}
+main{padding-top:20px}.panel,details{border-radius:5px;box-shadow:none}.panel h2{font:590 20px/1.25 var(--sans);letter-spacing:-.032em}
+.panel{padding:22px}.anchor{padding:12px 0 14px;background:none;border:0;border-radius:0;margin-bottom:8px}
+.anchor h2{font:550 16px/1.4 var(--mono);letter-spacing:0}
+.anchor .kicker{font-size:14px}#chain-out{padding:10px 0 0;color:#59695d}
+#chain-out[data-result=verified]{color:var(--good)}
+#chain-out[data-result=unconfirmed]{color:#934114}
+a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-offset:3px}
+.notice,.note{color:#526059;font-size:14px}
+#signed-view .status p,.status p{font-weight:400} .actions button,.chainActions button,.primary,.next,.download,select{border-radius:4px;font-weight:520}
+.primary:hover,.primary:enabled:hover,.next:hover{background:#1c5744}
+#signed-view code{font:13px/1.65 var(--mono);color:#34463d;letter-spacing:0;border-radius:3px;background:#f2f5f2}
+#batch-lab{border-top:1px solid var(--line);border-radius:5px}#batch-lab h2{font:550 24px/1.18 var(--sans);letter-spacing:-.025em}
+#batch-bench{border-radius:4px}#batch-result{background:#173f33}#batch-result h3{font-weight:570;font-size:21px}#batch-result p{color:#edf7ef}
+#batch-ledger{background:#f4f7f4}
+#blind-hero{display:block}#blind-hero[hidden]{display:none}
+#blind-view .panel{box-shadow:none}
+@media(max-width:860px){nav{height:auto;padding:15px 0 0}.hero{grid-template-columns:minmax(0,1.2fr) minmax(250px,1fr);gap:18px;padding:24px 0}.modebar{gap:10px}.modebar button{font-size:13px;background:none}.panel{padding:17px}.anchor{padding:0 0 12px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:20px 0 18px;gap:14px}.hero h1{font-size:26px}.hero .description{font-size:14px}.meta{font-size:12px}.modebar button{font-size:12px}.rail strong{font-size:28px}.hero .summary-board{padding:0}.summary-board .flex+.flex{padding-top:5px}.hero .summary-board strong{font-size:13px}#signed-view code{font-size:12px}.panel h2{font-size:18px}.panel{padding:15px}.anchor{padding:0 0 10px}.anchor h2{font-size:14px}.anchor .chainActions{gap:9px}#signed-view .kicker{font-size:12px}#batch-lab h2{font-size:21px}.note,.notice,#chain-out{font-size:13px}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
   <nav aria-label="Demo information">
-    <a href="../index.html" class="brand" aria-label="Replay Proofs home"><svg aria-hidden="true" width="31" height="30" viewBox="0 0 32 30"><path d="M0 18 11 2h10L10 18z" fill="#a69aff"/><path d="m11 28 11-16h10L21 28z" fill="#53efcb"/><path d="m0 18 11 10h10l-11-10z" fill="#7260ff"/></svg>Fixture Ledger</a>
+    <a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Fixture Ledger</a>
     <div class="modebar" role="group" aria-label="Choose an exercise">
      <button id="show-replay" aria-controls="replay-view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18 M7 8V17"/></svg>Score replay</button>
      <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Signature</button>
      <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Blind review</button>
     </div>
-    <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Simulated Solana</span></div>
+    <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Fictional matches</span></div>
   </nav>
-  <div class="hero" id="replay-hero"><canvas aria-hidden="true" class="ribbon mint"></canvas>
-   <svg class="pitch" viewBox="0 0 600 380" width="575" aria-hidden="true" fill="none" stroke="#a9c4df" stroke-width="2"><path d="M8 8H592V372H8ZM300 8V372M8 82H98V298H8M592 82H502V298H592M592 145H553V235H592M8 145H47V235H8M98 148A53 53 0 0 1 98 232M502 148A53 53 0 0 0 502 232"/><circle cx="300" cy="190" r="56"/><circle cx="300" cy="190" r="4"/></svg>
-   <div><p class="eyebrow">Forecast replay &nbsp; / &nbsp; Four fictional matches</p><h1>One correction.<br><em>Two scores.</em></h1></div>
+  <div class="hero" id="replay-hero">
+
+   <div><h1>Silver Elm’s corrected result</h1><p class="description">The scorekeeper reversed the home and away scores in the fourth match. Switch between the two versions to see how that changes the average loss across all four games.</p></div>
    <div class="board">
     <div class="rail" role="group" aria-label="Compare mean Brier loss">
      <button id="initial" aria-pressed="false" disabled><span class="label">Original</span><strong id="old">—</strong></button>
@@ -252,24 +257,21 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
    </div>
   </div>
 
-  <div class="hero" id="signed-hero" hidden><canvas aria-hidden="true" class="ribbon mint"></canvas>
+  <div class="hero" id="signed-hero" hidden>
     <div>
-     <p class="eyebrow">Solana Memo &nbsp; / &nbsp; Devnet · Signed transaction</p>
-     <h1>Verify a signed<br><em>forecast.</em></h1>
+     <h1>Forecast signature</h1>
+     <p class="description">A test key signed the hash of four match predictions. Changing one prediction leaves the signature intact, but the new file no longer matches the signed hash.</p>
     </div>
     <div class="summary-board">
       <div class="flex"><span>Ed25519 signature</span><strong id="sig-summary">Checking…</strong></div>
       <div class="flex"><span>Forecast digest</span><strong id="hash-summary">Checking…</strong></div>
-      <div class="flex"><span>Devnet slot</span><strong>532239333</strong></div>
+
     </div>
   </div>
-  <div class="hero" id="blind-hero" hidden><canvas aria-hidden="true" class="ribbon mint"></canvas>
+  <div class="hero" id="blind-hero" hidden>
    <div>
-    <p class="eyebrow">Independent review &nbsp; / &nbsp; Fictional fixtures</p>
-    <h1>Spot the<br><em>missing match.</em></h1>
-   </div>
-   <div class="summary-board">
-    <p>Match each scheduled game to a forecast. The order may differ. Choose the missing game, or mark the record complete if every game is present.</p>
+    <h1>Schedule check</h1>
+    <p class="description">Compare the fixtures against the forecast sheet. One match may be missing. The lists are in a different order.</p>
    </div>
   </div>
  </div>
@@ -286,7 +288,7 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
    <div id="change" aria-live="polite"></div>
   </section>
   <section class="panel" id="tests">
-   <div class="flex"><h2><label for="scenario">Test the evidence</label></h2><button id="reset">Reset</button></div>
+   <div class="flex"><h2><label for="scenario">Check the record</label></h2><button id="reset">Reset</button></div>
    <div class="controls"><select id="scenario"></select><button id="next" class="next" aria-label="Try the next test case" title="Try the next test case">→</button></div>
    <div role="status" class="status" id="state"><span class="flag" id="flag">Checking records…</span><p id="reason"></p></div>
    <ul id="checks" aria-label="Verification checks"></ul>
@@ -306,17 +308,17 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
 
  <div class="aux" id="signed-view" hidden>
   <section class="anchor panel">
-   <div><span class="kicker">Original transaction · Solana Devnet</span>
+   <div><span class="kicker">Solana Devnet · Slot 532239333</span>
    <h2>12 Dec 2026 · 10:53:39 UTC</h2>
-   <p class="note">Estimated block time · Slot 532239333 · Finalized when recorded</p></div>
+   <p class="note">Estimated block time. The transaction was final when recorded.</p></div>
    <div class="chainActions"><a target="_blank" rel="noreferrer" href="https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet">Open Explorer ↗</a>
    <button id="chain-read" class="primary">Check live status</button></div>
-   <p class="note" role="status" id="chain-out">Optional check queries Solana’s public Devnet RPC with the original transaction ID. Local edits stay in this tab. <a href="#batch">Test conflicting forecasts ↓</a></p>
+   <p class="note" role="status" id="chain-out">The checks above use a saved transaction. “Check live status” asks Solana’s public Devnet RPC for the original record. Your edits stay here.</p>
   </section>
   <div class="columns">
    <section class="panel">
-    <div class="flex"><h2>Signed forecast</h2><button id="sig-restore">Restore</button></div>
-    <p class="notice">A test key signed the digest of four fictional forecasts. Change one prediction or alter the signed bytes and compare the two checks.</p>
+    <div class="flex"><h2>Test the saved forecast</h2><button id="sig-restore">Restore</button></div>
+    <p class="notice">“Edit forecast” changes Amber Pine’s home-win probability from 80% to 99%. “Alter one byte” changes the signed message instead.</p>
     <div class="actions" role="group" aria-label="Signature tests">
      <button id="sig-original" aria-pressed="true">Original</button>
      <button id="sig-edit" aria-pressed="false">Edit forecast</button>
@@ -329,10 +331,10 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
     </div>
    </section>
    <section class="panel">
-    <h2>Verification</h2>
+    <h2>Local checks</h2>
     <div class="status" id="sig-state" role="status"><b id="sig-title" class="flag"></b><p id="sig-text"></p></div>
     <ul id="sig-checks" aria-label="Signed message checks"></ul>
-    <p class="notice">The signature covers the memo. The block time comes from the network. Neither proves when readers could access the full forecast.</p>
+    <p class="notice">The signature cannot tell you whether the publisher posted a second forecast. <a href="#batch">Compare two competing forecasts</a>.</p>
    </section>
   </div>
   <details>
@@ -345,14 +347,14 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
 
   <section class="panel" id="batch-lab">
     <span class="kicker">Simulated receipts · v2 policy experiment</span>
-    <h2>Could a publisher hide a losing forecast?</h2>
-    <p class="notice">A single signed prediction can match perfectly even if its publisher also posted a different prediction. Look at every receipt for the same publisher and round before accepting the result.</p>
+    <h2>Two forecasts for the same matches</h2>
+    <p class="notice">Suppose a publisher signs two predictions and only shares the winner. The reader needs the other receipts for that round to catch it.</p>
     <div class="actions" id="batch-cases" role="group" aria-label="Simulate a publication history"></div>
     <div id="batch-bench">
      <div id="batch-ledger"></div>
      <div id="batch-result" role="status"><b id="batch-verdict"></b><h3 id="batch-heading"></h3><p id="batch-why"></p></div>
     </div>
-    <p class="note">This exercise assumes an authenticated publisher, a fixed round and a known search window. The receipts and coverage are simulated. The real Devnet memo above contains a digest only. It cannot establish that the publisher made a single commitment.</p>
+    <p class="note">This example uses simulated receipts for a designated publisher and a fixed range of slots. The actual Devnet memo contains only a hash. It has no round identifier.</p>
     <div class="batch-links"><a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/BATCH.md" target="_blank" rel="noreferrer">Read the policy ↗</a> <a href="#blind">Try a blind review →</a></div>
   </section>
   <footer class="note">The original transaction is on Devnet. All edits here are local. The blind review and score replay use fictional data. <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/DEVNET.md" target="_blank" rel="noreferrer">Reproduce from source ↗</a></footer>
@@ -360,8 +362,8 @@ a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
  <div class="aux" id="blind-view" hidden>
   <section class="panel" id="start-panel">
    <div>
-    <h2>Review a fresh schedule</h2>
-    <p class="notice">Each round draws four or five fictional matches. You’ll see the schedule and a shuffled forecast record, with at most one omission. Your first choice ends the round.</p>
+    <h2>Four or five fictional matches</h2>
+    <p class="notice">Choose the missing match or mark the sheet complete. Your first choice counts.</p>
     <p class="notice">Timing starts when you begin and includes time away from this page. There’s no time limit. You can download your own answer after each round.</p>
    </div>
    <button id="begin-review" class="primary">Begin review →</button>
@@ -823,7 +825,7 @@ const add=(parent,tag,cls='',txt='')=>{
 };
 const time=t=>Number.isSafeInteger(t)?new Date(t*1000).toISOString().slice(11,19):'unavailable';
 const colors=['#cf8026','#1f8a81','#5775ab','#94406e','#796f9e'];
-let revision='corrected',current=null,version=0;
+let revision=new URLSearchParams(location.search).get('result')==='initial'?'initial':'corrected',current=null,version=0;
 function draw(){
  const {inputs,report,example}=current;
  const ok=report.verdict==='PASS', changed=revision==='corrected';
@@ -1099,7 +1101,7 @@ for(const k of BatchPolicy.cases){
  b.onclick=()=>runBatch(k);get('batch-cases').append(b);
 }
 runBatch('conflict');
-const exercises={replay:'Simulated Solana',signed:'Devnet',blind:'Fictional data'};
+const exercises={replay:'Fictional matches',signed:'Devnet',blind:'Fictional data'};
 function chooseExercise(){
  const name=location.hash.slice(1);
  const mode=name==='batch'?'signed':Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
@@ -1119,38 +1121,6 @@ chooseExercise();
 
 </script>
 
-<script>
-/* Draw a ruled surface with two interleaved strands. No animation or network. */
-;(()=>{
- const paint=c=>{
-   const w=c.clientWidth,h=c.clientHeight
-   if(!w||!h)return
-   const d=Math.min(window.devicePixelRatio||1,2),ctx=c.getContext('2d')
-   c.width=w*d;c.height=h*d;ctx.scale(w*d/720,h*d/320)
-   const mode=c.classList[1],mint=mode==='mint'
-   const g=ctx.createLinearGradient(70,20,650,260)
-   g.addColorStop(0,'#4f4cc8');g.addColorStop(.32,mint?'#34ecda':'#9c7aff')
-   g.addColorStop(.59,mode==='violet'?'#c7bdff':'#8b9eff')
-   g.addColorStop(.81,mode==='violet'?'#8771ff':'#5cf4d3')
-   g.addColorStop(1,'#3580c1')
-   ctx.strokeStyle=g
-   for(let i=0;i<=48;i++){
-     const t=i/48
-     ctx.lineWidth=mode==='full'?1.15:1.55
-     ctx.globalAlpha=.46+.48*Math.sin(.2+Math.PI*t)
-     ctx.beginPath()
-     ctx.moveTo(-40,190+74*t)
-     ctx.bezierCurveTo(148,282-144*t,166,9+94*t,273+102*t,87+145*t)
-     ctx.bezierCurveTo(438+55*t,212+168*t,513-35*t,395-500*t,780,58+83*t)
-     ctx.stroke()
-   }
- }
- const surfaces=document.querySelectorAll('canvas.ribbon')
- const draw=()=>surfaces.forEach(paint)
- if('ResizeObserver' in window){const ro=new ResizeObserver(draw);surfaces.forEach(x=>ro.observe(x))}
- else window.addEventListener('resize',draw)
- window.addEventListener('hashchange',draw);draw()
-})()
-</script>
+
 </body>
 </html>
