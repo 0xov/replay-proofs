@@ -26,6 +26,7 @@ def build():
     template = (ROOT / "view.template.html").read_text(encoding="utf-8")
     code = (ROOT / "signed.js").read_text(encoding="utf-8")
     code += "\n;\n" + (ROOT / "chain.js").read_text(encoding="utf-8")
+    code += "\n;\n" + (ROOT / "batch.js").read_text(encoding="utf-8")
     if re.search(r"</script", code, re.I):
         raise ValueError("Unexpected closing script tag")
     values = {

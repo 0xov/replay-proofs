@@ -6,11 +6,18 @@ What happens to an alert or a published score when one record goes missing? Thes
 
 [Download both demos and their Python checks](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip). Extract the ZIP and open either folder’s `index.html` in a modern browser. Each page works by itself, without a server, wallet or account.
 
+## Two checks in a minute
+
+1. [Replay three crashes](https://0xov.github.io/replay-proofs/funding-replay/#restart). Choose **No receipt**, then **Retry**. Compare 15 delivery attempts with 14 saved alerts. Check the [public SDK comparison](funding-replay/SDK.md) to see why page boundaries overlap.
+2. [Test a competing forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#batch). Switch from **Two forecasts** to **Missing history**. A proven conflict fails. Partial history leaves the question open. These examples are simulated. The [Devnet receipt](fixture-ledger/DEVNET.md) authenticates one separate message.
+
+To reproduce both projects offline, run `python3 -B reproduce.py` from the extracted repository with Python 3.9+ and Node.js 22.13+. The command checks the saved reports, runs the tests in temporary copies and rebuilds both demo pages byte for byte. It makes no live checks.
+
 ## [Funding Replay](funding-replay/)
 
 One missing dYdX record can invent a jump or hide two opposing moves. Test three markets and four thresholds with the original week of public Indexer data, then compare a [second week](funding-replay/HOLDOUT.md) and longer delays across 3,000 trials. The original data is complete. Each omission is simulated.
 
-[![Two weeks of controlled funding gaps and the effect on hourly alerts](funding-replay/preview.png)](funding-replay/)
+[![Local replay after three deliberate exits and a retried funding alert](funding-replay/preview.png)](funding-replay/)
 
 ## [Fixture Ledger](fixture-ledger/)
 
@@ -25,6 +32,7 @@ From the extracted repository root, run the following with Python 3.9 or later. 
 ```sh
 python3 -B funding-replay/benchmark.py
 python3 -B funding-replay/holdout.py
+python3 -B funding-replay/restart_demo.py
 python3 -B -m unittest discover -s funding-replay -q
 python3 -B fixture-ledger/verify.py
 python3 -B -m unittest discover -s fixture-ledger -q
@@ -33,7 +41,7 @@ python3 -B -m unittest discover -s fixture-ledger -q
 To check the signatures, saved transaction and browser helpers offline, run the following with Node.js 22.13 or later.
 
 ```sh
-node --test funding-replay/test_inspect.js fixture-ledger/test_signed.js fixture-ledger/test_devnet_signed.js fixture-ledger/test_chain.js
+node --test funding-replay/test_inspect.js fixture-ledger/test_signed.js fixture-ledger/test_devnet_signed.js fixture-ledger/test_chain.js fixture-ledger/test_batch.js
 node fixture-ledger/signed.js fixture-ledger/devnet.json fixture-ledger/manifest.json
 ```
 

@@ -1,0 +1,30 @@
+{
+  "endpoint": "https://indexer.dydx.trade",
+  "cutoff": "2026-12-12T10:59:59.999Z",
+  "markets": [
+    {
+      "market": "BTC-USD",
+      "fetched": 169,
+      "distinct": 168,
+      "repeatedHeight": "117065855",
+      "pairs": 167,
+      "sha256": "9a23f9d696b030d4971530d69ec206ed03dcc5054d1d4edc3a7b931ab38b576e"
+    },
+    {
+      "market": "ETH-USD",
+      "fetched": 169,
+      "distinct": 168,
+      "repeatedHeight": "117065855",
+      "pairs": 167,
+      "sha256": "380a86fd33ab98b7fd010ce6eee4c8662bbd1ccef9064ecf623211ecb49436fe"
+    },
+    {
+      "market": "SOL-USD",
+      "fetched": 169,
+      "distinct": 168,
+      "repeatedHeight": "117065855",
+      "pairs": 167,
+      "sha256": "03b2e1f1370528c155f6aca113aa8d3bcd3a089a24bf2c50ebf69bb014dc5807"
+    }
+  ]
+}

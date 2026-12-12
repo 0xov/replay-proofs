@@ -10,7 +10,8 @@ report = json.loads(reference)
 study = json.loads(holdout)
 if report["schema"] != 2 or study["schema"] != 3:
     raise ValueError("Unsupported source data")
-data = dict(sha256=hashlib.sha256(reference).hexdigest(),
+data = dict(recovery=json.loads((root/"restart.json").read_bytes()),
+            sha256=hashlib.sha256(reference).hexdigest(),
             holdoutSha=hashlib.sha256(holdout).hexdigest(),
             rows={m: obj["rows"] for m, obj in report["markets"].items()},
             prior={m: obj["rows"] for m, obj in study["windows"]["holdout"]["markets"].items()},
@@ -23,4 +24,4 @@ for tag, value in (("DATA", json.dumps(data, separators=(",", ":")).replace("<",
     if source.count(token) != 1:
         raise ValueError(token)
     source = source.replace(token, value)
-(root/"index.html").write_text(source)
+(root/"index.html").write_bytes(source.encode("utf-8"))

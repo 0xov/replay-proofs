@@ -6,10 +6,12 @@
 
 This optional lookup contacts `api.devnet.solana.com` with the public transaction ID, cluster and slot queries. The RPC operator can see your IP address. Edits and review answers stay in your tab. The page makes no automatic RPC calls. A network failure leaves current status unconfirmed.
 
+**What if the losing forecast is missing?** [Compare two competing commitments](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) in a [simulated publication history](BATCH.md). Partial coverage keeps the outcome open. Readers can also [try a blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind), export an answer and [recheck it offline](PILOT.md). A valid export cannot establish how many people participated.
+
 ### Three ways to review a forecast
 
 - **Score replay** checks what happens when the source corrects a result. It uses synthetic receipt data in 16 scenarios.
-- **Verify a signature** checks the original Ed25519 signature on the saved Devnet message in your browser. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the Devnet check](DEVNET.md) or [inspect a separate never-broadcast example](SIGNED.md).
+- **Signature** checks the original Ed25519 signature on the saved Devnet message in your browser. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the Devnet check](DEVNET.md) or [inspect a separate never-broadcast example](SIGNED.md).
 - **Blind review** randomizes a fictional schedule and a forecast sheet. Identify a missing match or mark the set complete. The first answer is locked before the explanation appears. You can export your own result. There is no collection service or participant counter.
 
 ### Score replay

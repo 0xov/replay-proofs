@@ -166,23 +166,83 @@ nav{padding:15px 0}
 #chain-out[data-result=verified]{color:#006648;font-weight:600}
 #chain-out[data-result=unconfirmed]{color:#864400}
 @media(max-width:750px){.anchor{grid-template-columns:1fr;gap:10px}.chainActions{justify-content:space-between;gap:5px;flex-wrap:wrap}.anchor h2{font-size:20px}.chainActions a,.chainActions button{font-size:13px}}
+
+#batch-lab{margin-top:18px;scroll-margin-top:14px;border-top:4px solid #d6a441}
+#batch-lab h2{font:400 clamp(25px,3vw,36px)/1.1 var(--font);letter-spacing:-.035em;margin-top:7px}
+#batch-lab .notice{max-width:830px}
+#batch-bench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid #c9d6e0;border-radius:8px;margin-top:15px;overflow:hidden}
+#batch-ledger{padding:12px 19px;background:#f4f7f9;min-width:0}
+#batch-ledger p{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:9px 0;color:#38526a;font-size:14px;line-height:1.45}
+#batch-ledger p+p{border-top:1px solid var(--line)}
+#batch-ledger b{font:600 14px/1.45 var(--mono);color:var(--ink)}
+#batch-result{background:var(--navy);color:white;padding:21px 23px}
+#batch-result b{color:var(--gold);font:600 13px/1.5 var(--mono);letter-spacing:.06em}
+#batch-result[data-verdict=PASS] b{color:#8de4c8}
+#batch-result[data-verdict=REJECTED] b{color:#ffbc9a}
+#batch-result h3{font:400 26px/1.2 var(--font);margin:8px 0}
+#batch-result p{color:#e0e8ef;font-size:14px;line-height:1.55}
+#batch-lab .note{margin-top:14px;max-width:890px}
+#pilot-note{margin-top:12px}.batch-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+@media(max-width:780px){#batch-bench{grid-template-columns:1fr}#batch-ledger,#batch-result{padding:14px}#batch-ledger b,#batch-ledger p{font-size:12px}#batch-ledger p{gap:5px}#batch-lab .actions button{font-size:12px;padding:10px 9px}}
+
+:root{--sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--dark:#101116;--quiet:#656877;--fine:#dedfe6;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;background:#f6f7fa;font-variant-numeric:tabular-nums}
+.ribbon{position:absolute;display:block;top:0;right:0;width:54%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 27%);z-index:-1}
+.logotype,.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fafaff;font:650 19px/1.15 var(--sans);letter-spacing:-.8px}
+.logotype svg,.brand svg{width:29px;height:29px}
+button,a,select{touch-action:manipulation}
+button,a{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
+a:focus-visible,button:focus-visible{outline:3px solid #5979ed;outline-offset:3px}
+@media(max-width:540px){.logotype,.brand{font-size:17px}.logotype svg,.brand svg{width:24px;height:24px}}
+
+:root{--navy:#131720;--gold:#69f1cc;--pitch:#242937;--ink:#171c24;--soft:#606976;--line:#dfe2ea;--good:#006955;--font:var(--sans)}
+header{background:#0e0f15;border:0}nav{padding:0;height:70px;border-color:#2c2e38}nav .brand{font-style:normal}
+.meta #scope{color:#99edd7!important}.meta span:first-child,.meta b{display:none}
+.modebar button{color:#b5b7c4;font-weight:500;padding:12px;border:0;border-radius:0}
+.modebar button:hover{color:white;background:transparent}
+.modebar button[aria-pressed=true]{color:white;background:transparent;box-shadow:0 2px #69f1cc}
+.modebar svg{display:none}
+.eyebrow,.label,.meta,.kicker{font-size:10.5px;font-weight:590;letter-spacing:.07em}
+.hero{padding:32px 0 35px;grid-template-columns:minmax(0,1fr) minmax(345px,36%)}.hero .ribbon{width:57%;right:17%;mask-image:linear-gradient(90deg,transparent 4%,#000 54%,transparent 97%);opacity:.76}
+.hero .pitch{display:none}
+.hero h1{font:555 clamp(38px,4vw,54px)/1.04 var(--sans);letter-spacing:-.043em}
+.hero h1 em{font-style:normal;font-weight:inherit;color:#a0f0db}
+.rail,.summary-board{background:#16181ff7;border:1px solid #343643;border-radius:13px}
+.summary-board .flex+.flex{border-color:#2c303a}.summary-board strong,.summary-board strong[data-ok=true]{color:#75ebce;font-weight:500}
+.summary-board span,.summary-board p{color:#ccceda}.rail button[aria-pressed=true]{background:#75ebce}
+.rail strong{font-family:var(--sans);font-weight:560;letter-spacing:-.041em}
+.panel,details{border-radius:15px;box-shadow:0 3px 9px #22154c04}.panel h2,#batch-lab h2,#batch-result h3{font-weight:580;letter-spacing:-.046em}
+.panel h2{font-size:22px}.panel .kicker{color:#566674}.notice,.note{color:#5d6676;line-height:1.55}
+.anchor{background:#fff;border-left:1px solid var(--line)}
+.anchor h2{font-family:var(--sans);font-size:22px}.anchor .kicker{color:#04705f}
+.chainActions .primary,.primary,#review-list button:enabled:last-child,.actions button[aria-pressed=true]{background:#076452;color:white;border-color:#076452}
+.chainActions button,.actions button,.primary{border-radius:8px;font-weight:550}
+.chainActions .primary:hover,.primary:hover,.primary:enabled:hover{background:#084d41}
+a{color:#006451;text-underline-offset:3px}.status{border-radius:9px}
+#batch-lab{border:1px solid var(--line);padding:28px}#batch-lab .kicker{color:#006855}
+#batch-ledger{background:#f7f8fb}#batch-result{background:#191b26}
+#batch-lab .batch-links a,.anchor a{color:#086453}
+#signed-view code{background:#f5f6fa;color:#384058;border:1px solid #ebeef2;font:13px/1.7 var(--mono)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) 305px;gap:12px}.modebar button{background:none;padding:10px 6px;font-size:13px}.hero h1{font-size:36px}nav{height:auto;padding:16px 0 0}.modebar{gap:4px}.hero .ribbon{opacity:.42}.panel h2{font-size:20px}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:24px 0 23px;gap:18px}.hero .ribbon{width:72%;height:135px;top:10px;right:-4%;opacity:.42;mask-image:linear-gradient(90deg,transparent,#000)}.hero h1{font-size:clamp(33px,8vw,44px)}.hero .summary-board{padding:12px 16px}.modebar button{font-size:12px;padding:10px 0}.meta{font-size:9px}.eyebrow{font-size:10px}.panel,#batch-lab{padding:17px}.chainActions .primary{font-size:13px}.summary-board .flex+.flex{margin-top:4px;padding-top:7px}#signed-view code{font-size:12px}.rail strong{font-size:35px}main{padding-top:16px}}
+@media(max-width:365px){.modebar button{font-size:10.5px}.panel,#batch-lab{padding:13px}nav .brand{font-size:16px}.rail strong{font-size:29px}.hero .eyebrow{font-size:9px}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
   <nav aria-label="Demo information">
-    <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" width="29" height="33" fill="none"><path d="M2 2H30V19Q29 27 16 34Q3 27 2 19Z" stroke="#ffd36a" stroke-width="2.3"/><path d="M7 7H25L22 12H7ZM7 15H20L17 20H7ZM8 23H15L13 27Z" fill="#ffd36a"/></svg>Fixture Ledger</div>
+    <a href="../index.html" class="brand" aria-label="Replay Proofs home"><svg aria-hidden="true" width="31" height="30" viewBox="0 0 32 30"><path d="M0 18 11 2h10L10 18z" fill="#a69aff"/><path d="m11 28 11-16h10L21 28z" fill="#53efcb"/><path d="m0 18 11 10h10l-11-10z" fill="#7260ff"/></svg>Fixture Ledger</a>
     <div class="modebar" role="group" aria-label="Choose an exercise">
      <button id="show-replay" aria-controls="replay-view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18 M7 8V17"/></svg>Score replay</button>
-     <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Verify a signature</button>
-     <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Try a blind review</button>
+     <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Signature</button>
+     <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Blind review</button>
     </div>
     <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Simulated Solana</span></div>
   </nav>
-  <div class="hero" id="replay-hero">
+  <div class="hero" id="replay-hero"><canvas aria-hidden="true" class="ribbon mint"></canvas>
    <svg class="pitch" viewBox="0 0 600 380" width="575" aria-hidden="true" fill="none" stroke="#a9c4df" stroke-width="2"><path d="M8 8H592V372H8ZM300 8V372M8 82H98V298H8M592 82H502V298H592M592 145H553V235H592M8 145H47V235H8M98 148A53 53 0 0 1 98 232M502 148A53 53 0 0 0 502 232"/><circle cx="300" cy="190" r="56"/><circle cx="300" cy="190" r="4"/></svg>
-   <div><p class="eyebrow">Forecast replay &nbsp; / &nbsp; Four fictional matches</p><h1>The result changed.<br><em>Did the forecast?</em></h1></div>
+   <div><p class="eyebrow">Forecast replay &nbsp; / &nbsp; Four fictional matches</p><h1>One correction.<br><em>Two scores.</em></h1></div>
    <div class="board">
     <div class="rail" role="group" aria-label="Compare mean Brier loss">
      <button id="initial" aria-pressed="false" disabled><span class="label">Original</span><strong id="old">—</strong></button>
@@ -192,10 +252,10 @@ nav{padding:15px 0}
    </div>
   </div>
 
-  <div class="hero" id="signed-hero" hidden>
+  <div class="hero" id="signed-hero" hidden><canvas aria-hidden="true" class="ribbon mint"></canvas>
     <div>
      <p class="eyebrow">Solana Memo &nbsp; / &nbsp; Devnet · Signed transaction</p>
-     <h1>What did the key<br><em>actually sign?</em></h1>
+     <h1>Verify a signed<br><em>forecast.</em></h1>
     </div>
     <div class="summary-board">
       <div class="flex"><span>Ed25519 signature</span><strong id="sig-summary">Checking…</strong></div>
@@ -203,10 +263,10 @@ nav{padding:15px 0}
       <div class="flex"><span>Devnet slot</span><strong>532239333</strong></div>
     </div>
   </div>
-  <div class="hero" id="blind-hero" hidden>
+  <div class="hero" id="blind-hero" hidden><canvas aria-hidden="true" class="ribbon mint"></canvas>
    <div>
     <p class="eyebrow">Independent review &nbsp; / &nbsp; Fictional fixtures</p>
-    <h1>Can you spot<br><em>a missing match?</em></h1>
+    <h1>Spot the<br><em>missing match.</em></h1>
    </div>
    <div class="summary-board">
     <p>Match each scheduled game to a forecast. The order may differ. Choose the missing game, or mark the record complete if every game is present.</p>
@@ -251,7 +311,7 @@ nav{padding:15px 0}
    <p class="note">Estimated block time · Slot 532239333 · Finalized when recorded</p></div>
    <div class="chainActions"><a target="_blank" rel="noreferrer" href="https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet">Open Explorer ↗</a>
    <button id="chain-read" class="primary">Check live status</button></div>
-   <p class="note" role="status" id="chain-out">Optional check queries Solana’s public Devnet RPC with the original transaction ID. Local edits stay in this tab.</p>
+   <p class="note" role="status" id="chain-out">Optional check queries Solana’s public Devnet RPC with the original transaction ID. Local edits stay in this tab. <a href="#batch">Test conflicting forecasts ↓</a></p>
   </section>
   <div class="columns">
    <section class="panel">
@@ -282,6 +342,19 @@ nav{padding:15px 0}
     <pre id="sig-record" tabindex="0" aria-label="Signature check data"></pre>
    </div>
   </details>
+
+  <section class="panel" id="batch-lab">
+    <span class="kicker">Simulated receipts · v2 policy experiment</span>
+    <h2>Could a publisher hide a losing forecast?</h2>
+    <p class="notice">A single signed prediction can match perfectly even if its publisher also posted a different prediction. Look at every receipt for the same publisher and round before accepting the result.</p>
+    <div class="actions" id="batch-cases" role="group" aria-label="Simulate a publication history"></div>
+    <div id="batch-bench">
+     <div id="batch-ledger"></div>
+     <div id="batch-result" role="status"><b id="batch-verdict"></b><h3 id="batch-heading"></h3><p id="batch-why"></p></div>
+    </div>
+    <p class="note">This exercise assumes an authenticated publisher, a fixed round and a known search window. The receipts and coverage are simulated. The real Devnet memo above contains a digest only. It cannot establish that the publisher made a single commitment.</p>
+    <div class="batch-links"><a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/BATCH.md" target="_blank" rel="noreferrer">Read the policy ↗</a> <a href="#blind">Try a blind review →</a></div>
+  </section>
   <footer class="note">The original transaction is on Devnet. All edits here are local. The blind review and score replay use fictional data. <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/DEVNET.md" target="_blank" rel="noreferrer">Reproduce from source ↗</a></footer>
  </div>
  <div class="aux" id="blind-view" hidden>
@@ -305,6 +378,7 @@ nav{padding:15px 0}
    <div id="blind-actions" hidden><button id="review-export" class="download">Download trial ↓</button><button id="again" class="primary">New round →</button></div>
   </section>
   <p class="note">Your answers stay in this browser tab. No telemetry, cookies or identifiers. The optional JSON contains the fictional task, first answer, outcome and elapsed time. Each new round replaces the last.</p>
+  <p class="note" id="pilot-note">Select <b>Download trial</b> after answering. <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/PILOT.md" target="_blank" rel="noreferrer">Recheck the file offline ↗</a> to reconstruct the missing match and flag duplicate files. Files alone cannot prove how many people took part.</p>
  </div>
  <noscript>Enable JavaScript to replay the local data.</noscript>
 </main>
@@ -742,10 +816,41 @@ get('again').onclick=startReview;
 get('review-export').onclick=()=>{
  if(activeReview?.result)download(activeReview.result,'fixture-ledger-blind-review.json');
 };
+
+const casesV2={
+ clean:['One forecast','One matching forecast','Only one digest appears for this publisher and round in the complete sample. The revealed forecast matches.'],
+ conflict:['Two forecasts','Two incompatible forecasts','The reveal matches the first receipt. The second receipt commits to a different digest for the same round. Neither forecast qualifies.'],
+ incomplete:['Missing history','No verdict yet','A missing section could contain another commitment. Get the remaining history before accepting the forecast.'],
+ changed:['Changed reveal','The reveal changed','The revealed forecast has a different digest from the only commitment for this round.'],
+ other:['Different round','The second round is separate','The later receipt belongs to round 05. It has no bearing on the forecast for round 04.']
+};
+function runBatch(name){
+ const input=BatchPolicy.example(name),result=BatchPolicy.evaluate(input);
+ for(const b of get('batch-cases').children)b.setAttribute('aria-pressed',String(b.dataset.case===name));
+ const ledger=get('batch-ledger');ledger.replaceChildren();
+ const detail=(k,v)=>{const line=document.createElement('p'),item=document.createElement('b');item.textContent=v;line.append(k,item);ledger.append(line)};
+ const brief=d=>d.slice(0,8)+'…';
+ const s=input.scope;
+ detail('Round 04 · slots '+s.firstSlot+'–'+s.lastSlot,input.coverageComplete?'Complete':'Partial');
+ for(const r of input.receipts){
+   const fields=r.memo.split(':');
+   detail('Slot '+r.slot+' · '+fields[2],brief(fields[4]));
+ }
+ detail('Revealed digest',brief(input.revealedHash));
+ detail('Distinct digests in scope',String(result.distinctHashes));
+ get('batch-result').dataset.verdict=result.verdict;
+ get('batch-verdict').textContent=result.verdict+' / SIMULATION';
+ get('batch-heading').textContent=casesV2[name][1];get('batch-why').textContent=casesV2[name][2];
+}
+for(const k of BatchPolicy.cases){
+ const b=document.createElement('button');b.dataset.case=k;b.textContent=casesV2[k][0];
+ b.onclick=()=>runBatch(k);get('batch-cases').append(b);
+}
+runBatch('conflict');
 const exercises={replay:'Simulated Solana',signed:'Devnet',blind:'Fictional data'};
 function chooseExercise(){
  const name=location.hash.slice(1);
- const mode=Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
+ const mode=name==='batch'?'signed':Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
  for(const k of Object.keys(exercises)){
   const chosen=k===mode;
   get('show-'+k).setAttribute('aria-pressed',String(chosen));
@@ -754,12 +859,46 @@ function chooseExercise(){
  }
  get('scope').textContent=exercises[mode];
  if(mode==='signed')signatureReplay(signatureCase);
- window.scrollTo(0,0);
+ if(name==='batch')get('batch-lab').scrollIntoView();else window.scrollTo(0,0);
 }
 for(const k of Object.keys(exercises))get('show-'+k).onclick=()=>{location.hash=k};
 window.addEventListener('hashchange',chooseExercise);
 chooseExercise();
 
+</script>
+
+<script>
+/* Draw a ruled surface with two interleaved strands. No animation or network. */
+;(()=>{
+ const paint=c=>{
+   const w=c.clientWidth,h=c.clientHeight
+   if(!w||!h)return
+   const d=Math.min(window.devicePixelRatio||1,2),ctx=c.getContext('2d')
+   c.width=w*d;c.height=h*d;ctx.scale(w*d/720,h*d/320)
+   const mode=c.classList[1],mint=mode==='mint'
+   const g=ctx.createLinearGradient(70,20,650,260)
+   g.addColorStop(0,'#4f4cc8');g.addColorStop(.32,mint?'#34ecda':'#9c7aff')
+   g.addColorStop(.59,mode==='violet'?'#c7bdff':'#8b9eff')
+   g.addColorStop(.81,mode==='violet'?'#8771ff':'#5cf4d3')
+   g.addColorStop(1,'#3580c1')
+   ctx.strokeStyle=g
+   for(let i=0;i<=48;i++){
+     const t=i/48
+     ctx.lineWidth=mode==='full'?1.15:1.55
+     ctx.globalAlpha=.46+.48*Math.sin(.2+Math.PI*t)
+     ctx.beginPath()
+     ctx.moveTo(-40,190+74*t)
+     ctx.bezierCurveTo(148,282-144*t,166,9+94*t,273+102*t,87+145*t)
+     ctx.bezierCurveTo(438+55*t,212+168*t,513-35*t,395-500*t,780,58+83*t)
+     ctx.stroke()
+   }
+ }
+ const surfaces=document.querySelectorAll('canvas.ribbon')
+ const draw=()=>surfaces.forEach(paint)
+ if('ResizeObserver' in window){const ro=new ResizeObserver(draw);surfaces.forEach(x=>ro.observe(x))}
+ else window.addEventListener('resize',draw)
+ window.addEventListener('hashchange',draw);draw()
+})()
 </script>
 </body>
 </html>
