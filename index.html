@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Replay Proofs · Two interactive checks</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f2ee;color:#102c36;margin:0;padding:0 5vw 32px;font:16px/1.5 -apple-system,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto}a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #dc732d;outline-offset:4px}header,footer,.rail{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:23px 0;border-bottom:1px solid #b9c7c7}header b{font-size:20px;letter-spacing:-.8px;display:flex;align-items:center;gap:11px}header a,footer{font-size:14px}h1,h2,p{margin:0}h1{font:400 clamp(38px,4.7vw,69px)/1.04 Georgia,serif;letter-spacing:-.05em;max-width:1120px;text-wrap:balance}h1 em{color:#006c59}.intro{padding:37px 0 32px}.intro p{color:#465e63;margin-top:12px;font-size:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{padding:28px 32px;border-radius:16px;min-width:0;display:flex;flex-direction:column;gap:13px;--ink:#103a36;--accent:#006c59;--label:#43615e;--line:#d2e1d9;--back:#fff;--face:#fff;--btn:#103a36;color:var(--ink);background:var(--back);border:1px solid var(--line)}
+article+article{--ink:#fff;--accent:#ffd570;--label:#c2d2e3;--back:#102842;--face:#102842;--line:#33516c;--btn:#ffd570}small,.rail button,.plot{font:600 12px/1.45 ui-monospace,monospace}small{color:var(--accent);text-transform:uppercase;letter-spacing:.08em}h2{font:400 35px/1.1 Georgia,serif;letter-spacing:-1.1px}article p{font-size:16px;color:var(--label);min-height:48px}article .rail{min-height:38px}button{cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 13px}.plot{position:relative;border-block:1px solid var(--line);padding:12px 0;min-height:172px;display:grid;align-content:center;gap:8px;color:var(--label);margin-top:auto}.plot svg{max-width:100%;height:104px;width:100%;display:block}.read{display:flex;justify-content:space-between;gap:8px;align-items:center}.read b{color:var(--accent);font-size:17px}.word{display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:104px}.team{font:400 24px/1.35 Georgia,serif;color:#fff}.team span{display:block;color:var(--label)}.result{font:600 clamp(47px,5.5vw,78px)/1 Georgia,serif;color:var(--accent)}.go{color:var(--face);background:var(--btn);padding:12px 18px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;font-weight:650;text-decoration:none}.go:hover{filter:brightness(1.1)}.links{display:flex;gap:18px;font-size:14px;color:var(--label)}footer{margin-top:24px;color:#49605f}button:hover{background:#80999020}
+@media(max-width:970px){article{padding:21px}.team{font-size:20px}.read b{font-size:14px}.rail{gap:4px}small{font-size:10px}.rail button{font-size:11px;padding:7px}.links{font-size:13px}}
+@media(max-width:775px){.pair{grid-template-columns:1fr}header{padding:15px 0}.intro{padding:24px 0}.intro p{font-size:15px}article p{min-height:0;font-size:15px}h2{font-size:31px}.read{flex-wrap:wrap}.team{font-size:22px}footer{flex-wrap:wrap;gap:6px;font-size:13px}}@media(max-width:360px){article{padding:16px}.team{font-size:18px}small{letter-spacing:0}.links{gap:10px}}
+</style>
+</head>
+<body>
+<header><b><svg width="31" height="28" viewBox="0 0 31 28" aria-hidden="true"><path d="M14 5H3v18h11M18 5h10v18H18" fill="none" stroke="#103a36" stroke-width="3"/><path d="M7 14h6l3-5 3 10 3-5h3" fill="none" stroke="#00886a" stroke-width="2.2"/></svg>Replay Proofs</b><a href="https://github.com/0xov/replay-proofs" rel="noreferrer">Source code ↗</a></header>
+<main>
+<div class="intro"><h1>Change one record. <em>Replay the result.</em></h1><p>Try a missing hour or a corrected score. Both demos run in your browser without a wallet or an account.</p></div>
+<div class="pair">
+<article>
+<div class="rail"><small>dYdX · Public data</small><button id="restore" aria-pressed="false">Restore 05:00</button></div>
+<h2>Funding Replay</h2><p>Would an alert fire if a chart treated two hours of change as one? Test all three markets or check your own file.</p>
+<div class="plot">
+<svg viewBox="0 0 378 104" role="img" aria-label="BTC-USD hourly funding in basis points, December 12, 2026, at 04:00, 05:00 and 06:00 UTC">
+<path d="M14 18H364M14 51H364M14 84H364" stroke="#d5e4de" stroke-dasharray="3 4"/>
+<path id="trace" d="M26 13L352 79" stroke="#aa4917" stroke-dasharray="6 5" stroke-width="3" fill="none"/>
+<circle cx="26" cy="13" r="5" fill="#006c59"/><circle cx="352" cy="79" r="5" fill="#006c59"/>
+<circle id="point" cx="189" cy="40.79" r="5.5" fill="#006c59" visibility="hidden"/>
+<g font-family="monospace" font-size="12" fill="#43615e" text-anchor="middle"><text x="26" y="101">04:00</text><text x="189" y="101">05:00</text><text x="352" y="101">06:00</text><text id="middle" x="189" y="21">Missing</text></g>
+</svg>
+<div class="read" aria-live="polite"><span id="verdict">False alert</span><b id="delta">−0.16625 bp</b></div></div>
+<a class="go" href="funding-replay/index.html">Replay an hour <span>→</span></a><div class="links"><a href="funding-replay/index.html#stress">3,000 gap tests</a><a href="funding-replay/index.html#inspect">Check a file</a></div>
+</article>
+<article>
+<div class="rail"><small>Solana · Fictional matches</small><button aria-pressed="false" id="correct">Correct score</button></div>
+<h2>Fixture Ledger</h2><p>Did a forecaster change a prediction or did the result change? Trace a correction and check a signature.</p>
+<div class="plot"><div class="word"><div class="team">Silver Elm<span>Indigo Dune</span></div><div class="result" id="score">1–2</div></div>
+<div class="read" aria-live="polite"><span>Home win forecast 70%</span><b id="mean">Brier 0.245</b></div></div>
+<a class="go" href="fixture-ledger/index.html">Review the scorecard <span>→</span></a><div class="links"><a href="fixture-ledger/index.html#signed">Verify a signature</a><a href="fixture-ledger/index.html#blind">Try a blind review</a></div>
+</article>
+</div>
+</main>
+<footer><span>The gaps and match results are simulated. No files leave your browser.</span><a href="https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip">Download for offline use ↓</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+function toggle(id,change){const b=el(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);change(on)}}
+toggle('restore',on=>{
+  el('restore').textContent=on?'Hide 05:00':'Restore 05:00'
+  el('trace').setAttribute('d',on?'M26 13L189 40.79L352 79':'M26 13L352 79')
+  el('trace').setAttribute('stroke',on?'#006c59':'#aa4917')
+  el('trace').setAttribute('stroke-dasharray',on?'none':'6 5')
+  el('middle').textContent=on?'0.34625 bp':'Missing'
+  el('point').setAttribute('visibility',on?'visible':'hidden')
+  el('verdict').textContent=on?'No alert':'False alert'
+  el('delta').textContent=on?'−0.07000 / −0.09625 bp':'−0.16625 bp'
+})
+toggle('correct',on=>{
+  el('correct').textContent=on?'Original score':'Correct score'
+  el('score').textContent=on?'2–1':'1–2'
+  el('mean').textContent=on?'Brier 0.145':'Brier 0.245'
+})
+</script>
+</body></html>
