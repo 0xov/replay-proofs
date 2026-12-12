@@ -1,29 +1,59 @@
-# Fixture Ledger | Offline forecast replay
+# Fixture Ledger
 
-Can an independent reviewer reproduce a forecast score after a result correction? This example uses four fictional matches, invented probabilities and one deliberately transposed result. Open `index.html` in a modern browser with Web Crypto support to switch revisions and test an omission. The standalone viewer embeds the sample files. Use Python 3.9+ and its standard library for an independent replay of the files on disk.
+Can a reviewer detect a missing forecast and reproduce a score after an official result changes? This offline prototype uses four invented fixtures and one synthetic correction. The Solana responses are **unsigned simulations**. Nothing was sent to a network.
+
+**[Download the demo](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip)** and open `fixture-ledger/index.html` after extracting the ZIP. The HTML file contains the full example.
+
+1. Switch between **Original** and **Corrected**. M4's home-win forecast stays at 70% while its recorded score changes from 1–2 to 2–1.
+2. Under **Test the evidence**, choose **Omit a scheduled match**. The score disappears because the forecast set is incomplete.
+3. Choose **Remove the block time**. The verdict becomes inconclusive. Expand the verification record to inspect the simulated inputs or download it for a Python recheck.
+
+![Fixture Ledger showing the same four forecasts before and after a result correction](preview.png)
+
+## Run locally
+
+Use Python 3.9+ with the standard library. The commands read the bundled JSON and modify only in-memory copies.
 
 ```sh
 python3 -B verify.py
 python3 -B -m unittest -v
+python3 -B verify.py --help
 ```
 
-## What to inspect
+| Example argument | Expected outcome | What changed |
+| --- | --- | --- |
+| `--case PASS` | PASS · exit 0 | All four forecasts and both score snapshots agree with the supplied records. |
+| `--case MISSING_FIXTURE` | REJECTED · exit 1 | The separate schedule includes one additional match. |
+| `--case CONFLICT` | REJECTED · exit 1 | A second eligible receipt contains a competing digest for this batch. |
+| `--case LATE` | REJECTED · exit 1 | The reported time equals the exclusive cutoff. |
+| `--case MISSING_TIME` | INCONCLUSIVE · exit 2 | The estimated block time is unavailable. |
+| `--case NOT_FINALIZED` | INCONCLUSIVE · exit 2 | The status reports only confirmation. |
 
-1. `manifest.json` fixes the entire fixture list, model ID, declared cutoff, scoring rule and home-win probabilities in thousandths.
-2. `events.json` records the four initial scores as [home, away]. Event 5 corrects event 4 and retains its reason. New corrections must point to the latest event for that fixture.
-3. `pins.json` provides the expected manifest commitment and a digest for every result revision. The first digest hashes the memo and first event as an array. Each later digest hashes the previous hex digest and next event as an array. Hashing uses SHA-256 over Python JSON with sorted keys, ASCII escaping and no whitespace.
-4. `verify.py` checks coverage and history, then reports mean Brier loss over all fixtures. Each loss is (home-win probability − observed home-win indicator)². A draw counts as zero for the indicator.
+Only PASS releases scores. The 70 tests include 50 verifier tests and 20 export checks. They exercise all 16 command-line scenarios, including withheld scores and a counterexample in which replacing every local checkpoint defeats verification.
 
-**Expected replay** — 4/4 fixtures. The initial mean is 0.245000. Correcting M4 from [1, 2] to [2, 1] changes its individual loss from 0.49 to 0.09 and the revised mean to 0.145000. Both snapshots remain visible. This change reflects the synthetic correction only.
+## Recheck a downloaded record
 
-Ten tests include late edits, omissions, duplicate records, an overwritten result, a suppressed correction and the trust boundary below.
+Open `index.html` in a modern browser. Select any example, click **Download record**, and pass the saved JSON path to Python. For a conflict example the command is
 
-## Proposed Solana memo
-
-The example prints this 83-byte UTF-8 payload for the [Solana Memo program](https://www.solana-program.com/docs/memo).
-
-```text
-forecast:v1:sha256:ad72d5d4a79cec627f481c1dc4d7b15e319919cc50307bba02e4af511ab74980
+```sh
+python3 -B recheck.py ~/Downloads/fixture-ledger-conflict.json
 ```
 
-No wallet, signing, network, Devnet or Mainnet action occurs. A local digest cannot establish the original publication time. Anyone who can replace the files and checkpoints together can rewrite the history, as the last test demonstrates. An independent verifier would need a designated publisher, one externally witnessed manifest commitment per schedule before cutoff, separately retained result checkpoints and an authoritative schedule and results source. The local checks cover only the committed fixtures. They cannot establish source accuracy, complete real-world coverage or model quality.
+Expected output is `MATCH: CONFLICT | simulated verdict: REJECTED | CONFLICT`. Use `-` as the path to read standard input.
+
+A match (exit 0) means the browser record reproduces the named synthetic case, including a rejected or inconclusive outcome. A mismatch (exit 1) means the input, report or reference data failed verification. Python reconstructs each case from the five local files, checks their reference digest, then compares every input and report field including skipped stages, withheld scores, revision hashes and both result snapshots. Key order and spacing are immaterial. The 16 examples are public, so anyone can regenerate them. A match establishes neither authorship nor publication time. Use an independently trusted copy of this verifier.
+
+## Review the evidence
+
+1. **Coverage.** `schedule.json` is a separate synthetic reference for expected fixtures, home/away order, kickoffs and publisher. `manifest.json` fixes the model ID, scoring rule, declared cutoff and probabilities in thousandths. The fixture IDs and team pairs must agree exactly.
+2. **Timing.** `receipts.json` holds abbreviated parsed transaction and status responses for one batch. The verifier checks the requested signature label, matching slots, successful execution, finalized status, a writable publisher as the sole transaction signer, a read-only program account and a single top-level Memo instruction. It compares the program ID and exact memo bytes. Each estimated block time must precede both the declared cutoff and the earliest kickoff. The example uses 11:45, 12:00 and 12:15 UTC respectively on 2 April 2030. Distinct qualifying commitments conflict even if one matches.
+3. **History.** `events.json` records scores in [home, away] order. An amendment must refer to the latest event for that match and supply a reason. `pins.json` contains the original commitment and expected revision hashes. The first revision hashes the array [memo, event]. Later revisions hash [previous hex digest, event]. SHA-256 inputs use Python JSON sorted by key, ASCII escapes and compact separators. The candidate memo is `forecast:v1:sha256:` followed by the 64 lowercase hex characters of the manifest digest.
+4. **Scoring.** Mean Brier loss averages (home-win probability − outcome)² across all four matches, with 1 for a home win and 0 otherwise. Event 5 corrects M4 from [1, 2] to [2, 1]. Its individual loss falls from 0.49 to 0.09. The original **0.245000** and revised **0.145000** both remain visible. The difference reflects a result correction, with no change to the forecast.
+
+## Trust boundary
+
+The example checks consistency. It performs no cryptographic signature verification or independent time attestation. All account and signature labels are fictional. The status response is assumed to have been queried for the accompanying signature. Its slot alone cannot establish that link. A transaction signer flag describes the simulated transaction and cannot prove an instruction-level signature.
+
+A live verifier would need an independently sourced schedule, authoritative results, authenticated publisher and receipt data, coverage of competing commitments for the same batch and separately retained revision checkpoints. Solana block time is an estimate. A digest does not prove the underlying forecast was publicly available. Anyone controlling all local inputs can rewrite them together.
+
+Reference material from Solana includes [Memo](https://www.solana-program.com/docs/memo) · [transaction structure](https://solana.com/docs/core/transactions/transaction-structure) · [parsed JSON](https://solana.com/docs/rpc/json-structures) · [getTransaction](https://solana.com/docs/rpc/http/gettransaction) · [getSignatureStatuses](https://solana.com/docs/rpc/http/getsignaturestatuses) · [estimated block time](https://solana.com/docs/rpc/http/getblocktime).

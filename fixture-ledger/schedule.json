@@ -1,0 +1,9 @@
+{
+  "publisher": "SIMULATED_PUBLISHER",
+  "fixtures": [
+    {"id": "M1", "home": "Amber Pine", "away": "Copper Ridge", "kickoff": 1901362500},
+    {"id": "M2", "home": "Cedar Quay", "away": "Flint Meadow", "kickoff": 1901364300},
+    {"id": "M3", "home": "Juniper Vale", "away": "Coral Birch", "kickoff": 1901366100},
+    {"id": "M4", "home": "Silver Elm", "away": "Indigo Dune", "kickoff": 1901367900}
+  ]
+}

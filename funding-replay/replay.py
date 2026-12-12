@@ -20,30 +20,36 @@ def snapshot():
     return json.loads(raw)["historicalFunding"]
 
 
-def bucket(row):
+def bucket(row, market="BTC-USD"):
     t = datetime.fromisoformat(row["effectiveAt"].replace("Z", "+00:00"))
-    if t.tzinfo is None or row["ticker"] != "BTC-USD":
-        raise ValueError("Expected a BTC-USD timestamp with a timezone")
+    if t.tzinfo is None or row["ticker"] != market:
+        raise ValueError("Unexpected market or timezone missing")
     return t.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
 
 
-def reconcile(rows):
+def reconcile(rows, market="BTC-USD", slots=SLOTS):
     # Never use arrival order to infer time intervals.
+    allowed = set(slots)
     by_slot = {}
     for row in rows:
-        slot = bucket(row)
-        if slot not in SLOTS or not Decimal(row["rate"]).is_finite():
+        slot = bucket(row, market)
+        if slot not in allowed or not Decimal(row["rate"]).is_finite():
             raise ValueError("Unexpected observation")
         if row != by_slot.setdefault(slot, row):
             raise ValueError("Conflicting observations in one UTC hour")
-    missing = [t for t in SLOTS if t not in by_slot]
+    missing = [t for t in slots if t not in by_slot]
+    last_height = 0
+    for slot in slots:
+        if slot in by_slot:
+            height = int(by_slot[slot]["effectiveAtHeight"])
+            if height <= last_height:
+                raise ValueError("Non-increasing effective height")
+            last_height = height
     changes = {}
-    for t in SLOTS[1:]:
+    for t in slots[1:]:
         if t not in by_slot or t - HOUR not in by_slot:
             continue
         a, b = by_slot[t - HOUR], by_slot[t]
-        if int(a["effectiveAtHeight"]) >= int(b["effectiveAtHeight"]):
-            raise ValueError("Non-increasing effective height")
         changes[t] = (Decimal(b["rate"]) - Decimal(a["rate"])) * 10000
     return missing, changes
 

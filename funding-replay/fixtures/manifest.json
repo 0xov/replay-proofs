@@ -1,0 +1,26 @@
+{
+  "BTC-USD.1.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/BTC-USD?limit=100&effectiveBeforeOrAt=2026-12-12T10%3A59%3A59.999Z",
+    "sha256": "51439d1e22c29bee45c656db538aeca663ddaf9c6dde7482701eab3a49654902"
+  },
+  "BTC-USD.2.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/BTC-USD?limit=68&effectiveBeforeOrAt=2026-12-08T06%3A59%3A59.999Z",
+    "sha256": "f28c2e7eeb00265df33a74c576dd7aa8b733117d0b8e06edbc831fd9e05db833"
+  },
+  "ETH-USD.1.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/ETH-USD?limit=100&effectiveBeforeOrAt=2026-12-12T10%3A59%3A59.999Z",
+    "sha256": "df699161647ca49d771f8932a847c2a0212a629b80c925d39ecc0fcf3bc59568"
+  },
+  "ETH-USD.2.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/ETH-USD?limit=68&effectiveBeforeOrAt=2026-12-08T06%3A59%3A59.999Z",
+    "sha256": "a413544a776b9c3b92b094381a622f44118e8219dbfc6b72d685096abedd0e26"
+  },
+  "SOL-USD.1.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/SOL-USD?limit=100&effectiveBeforeOrAt=2026-12-12T10%3A59%3A59.999Z",
+    "sha256": "b29c6003eccc59b53c36af8231d44e2a79e5a791b7b010468ad08cbcd9f0e03d"
+  },
+  "SOL-USD.2.json": {
+    "url": "https://indexer.dydx.trade/v4/historicalFunding/SOL-USD?limit=68&effectiveBeforeOrAt=2026-12-08T06%3A59%3A59.999Z",
+    "sha256": "20ce2cd38116ea59c4db3c29c6fdfbd7aca865a56946c4ca52ac5a5f8cbca13c"
+  }
+}
