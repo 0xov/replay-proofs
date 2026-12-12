@@ -4,9 +4,9 @@
 
 A delayed funding record can make two ordinary hourly moves look like one large move. It can also hide two large moves that cancel out. The browser checker and reproducible benchmark use two disjoint weeks of public dYdX data.
 
-**What happens after restart?** [Try the six recorded steps](https://0xov.github.io/replay-proofs/funding-replay/#restart) or [reproduce the SQLite recovery](RESTART.md). Three forced process exits produce 15 delivery attempts for 14 alerts. A receiver with a durable event key matches the complete control. [Compare with the dYdX SDK](SDK.md) to see six public queries recover all 504 distinct source rows through a different pagination path.
+[Inspect six runs of the same worker](https://0xov.github.io/replay-proofs/funding-replay/#restart) or [reproduce the SQLite recovery](RESTART.md). Three forced process exits produce 15 delivery attempts for 14 alerts. A receiver with a durable event key matches the complete control. [Compare with the dYdX SDK](SDK.md) to see six public queries recover all 504 distinct source rows through a different pagination path.
 
-**The week matters.** At the same 0.10 bp threshold, withholding a single hour produced 13 false alerts in the original week and 30 in the earlier week. Each week had 498 trials with observations on both sides of the omission. Both source weeks were complete.
+At the same 0.10 bp threshold, withholding a single hour produced 13 false alerts in the original week and 30 in the earlier week. Each week had 498 trials with observations on both sides of the omission. Both source weeks were complete.
 
 - [Stress test](HOLDOUT.md) covers 1,008 source observations, three markets and interruptions of one, two and four hours. All 3,000 controlled gaps were detected, and every backfill restored the reference comparisons. Inspect any trial or export the full matrix.
 - [Check a file](https://0xov.github.io/replay-proofs/funding-replay/#inspect) processes a saved single-market Indexer JSON response of up to 4 MiB in the browser. Choose the expected UTC interval and export missing slots without uploading the input. Try **Add a conflict** to see a rejected input.

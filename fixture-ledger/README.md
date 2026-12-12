@@ -2,11 +2,11 @@
 
 [**Open Fixture Ledger**](https://0xov.github.io/replay-proofs/fixture-ledger/) · [Verify a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Take a blind test](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
 
-**One real Devnet receipt.** [Inspect the signed forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#signed), then select **Check live status** to compare the saved transaction bytes with Solana’s public Devnet RPC. [Explorer](https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet) shows the Memo transaction in slot 532239333. The predictions are fictional.
+[Inspect the signed forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#signed), then select **Check live status** to compare the saved transaction bytes with Solana’s public Devnet RPC. [Explorer](https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet) shows the Memo transaction in slot 532239333. The predictions are fictional.
 
 This optional lookup contacts `api.devnet.solana.com` with the public transaction ID, cluster and slot queries. The RPC operator can see your IP address. Edits and review answers stay in your tab. The page makes no automatic RPC calls. A network failure leaves current status unconfirmed.
 
-**What if the losing forecast is missing?** [Compare two competing commitments](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) in a [simulated publication history](BATCH.md). Partial coverage keeps the outcome open. Readers can also [try a blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind), export an answer and [recheck it offline](PILOT.md). A valid export cannot establish how many people participated.
+[Compare two competing commitments](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) in a [simulated publication history](BATCH.md). Partial coverage keeps the outcome open. Readers can also [try a blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind), export an answer and [recheck it offline](PILOT.md). A valid export cannot establish how many people participated.
 
 ### Three ways to review a forecast
 

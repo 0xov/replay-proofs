@@ -1,31 +1,30 @@
-# Replay proofs
+# Replay Proofs
 
-[**Open the interactive demos**](https://0xov.github.io/replay-proofs/) · [Funding stress test](https://0xov.github.io/replay-proofs/funding-replay/#stress) · [Check a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed)
-
-What happens to an alert or a published score when one record goes missing? These two browser demonstrations let you change an input and independently reproduce the result.
-
-[Download both demos and their Python checks](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip). Extract the ZIP and open either folder’s `index.html` in a modern browser. Each page works by itself, without a server, wallet or account.
-
-## Two checks in a minute
-
-1. [Replay three crashes](https://0xov.github.io/replay-proofs/funding-replay/#restart). Choose **No receipt**, then **Retry**. Compare 15 delivery attempts with 14 saved alerts. Check the [public SDK comparison](funding-replay/SDK.md) to see why page boundaries overlap.
-2. [Test a competing forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#batch). Switch from **Two forecasts** to **Missing history**. A proven conflict fails. Partial history leaves the question open. These examples are simulated. The [Devnet receipt](fixture-ledger/DEVNET.md) authenticates one separate message.
-
-To reproduce both projects offline, run `python3 -B reproduce.py` from the extracted repository with Python 3.9+ and Node.js 22.13+. The command checks the saved reports, runs the tests in temporary copies and rebuilds both demo pages byte for byte. It makes no live checks.
+[Open the examples](https://0xov.github.io/replay-proofs/) or [download the ZIP](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip) and open `index.html` locally.
 
 ## [Funding Replay](funding-replay/)
 
-One missing dYdX record can invent a jump or hide two opposing moves. Test three markets and four thresholds with the original week of public Indexer data, then compare a [second week](funding-replay/HOLDOUT.md) and longer delays across 3,000 trials. The original data is complete. Each omission is simulated.
+At 06:00 UTC on 12 December, the BTC-USD funding rate was 0.16625 basis points lower than at 04:00. An alert set for a 0.10 bp move in one hour would have fired if it had compared those two readings. [Put the 05:00 rate back](https://0xov.github.io/replay-proofs/funding-replay/) and neither hourly change reaches the threshold.
 
-[![Local replay after three deliberate exits and a retried funding alert](funding-replay/preview.png)](funding-replay/)
+The original dYdX data was complete. The [gap tests](funding-replay/HOLDOUT.md) deliberately omit one, two or four hours at a time. The [SDK check](funding-replay/SDK.md) takes a second pass over the same week using overlapping pages.
+
+In the [recovery log](https://0xov.github.io/replay-proofs/funding-replay/#restart), compare runs 4 and 5. A worker stops after the receiver saves an alert. When the worker retries, one receiver logs a duplicate and the other recognizes the alert ID.
+
+[![Two receivers after a retry](funding-replay/preview.png)](https://0xov.github.io/replay-proofs/funding-replay/#restart)
 
 ## [Fixture Ledger](fixture-ledger/)
 
-The forecast stays fixed while a corrected match result changes the score. Try a missing forecast, conflicting publication records or a missing timestamp. Review four fictional matches, verify a [finalized Solana Devnet Memo](fixture-ledger/DEVNET.md) and try to spot a missing forecast in a [blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind).
+A forecaster gives Silver Elm a 70% chance of winning. Correcting the final score from 1–2 to 2–1 changes the [average Brier loss](https://0xov.github.io/replay-proofs/fixture-ledger/) from 0.245 to 0.145. All four forecasts stay the same.
 
-[![Verifying the Devnet signature and matching its forecast digest](fixture-ledger/preview.png)](fixture-ledger/)
+The teams and results are fictional. A [Solana Devnet Memo](fixture-ledger/DEVNET.md) records the hash of the forecast file. You can [check its signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) without a wallet. A separate [simulation](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) shows what happens if a publisher commits to two different files for the same round.
+
+[![Comparing the signed and calculated hashes](fixture-ledger/preview.png)](https://0xov.github.io/replay-proofs/fixture-ledger/#signed)
 
 ## Reproduce the results
+
+Run `python3 -B reproduce.py` in the repository root with Python 3.9+ and Node.js 22.13+. It checks the reports, runs the tests and rebuilds both tool pages in temporary directories without network access.
+
+### Individual checks
 
 From the extracted repository root, run the following with Python 3.9 or later. All checks use the standard library and local files.
 
