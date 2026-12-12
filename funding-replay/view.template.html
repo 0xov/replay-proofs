@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Funding Replay · dYdX hourly data</title>
+<style>
+:root{--paper:#f5f5ef;--ink:#122f2e;--sub:#506663;--edge:#d3dcd6;--teal:#006c59;--mint:#d7f2e6;--rust:#a53f15;--gold:#f9e9d8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1220px;padding:0 44px 38px}
+p,h1,h2,h3{margin:0}button,input,select{font:inherit;accent-color:var(--teal)}button,select{cursor:pointer;color:inherit;background:none;border:none;padding:0}button:disabled{cursor:default;opacity:.54}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2171ab;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}
+header,.flex,.brand,.legend,.actions,.cases,.tabbar,.threshold,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between,header{justify-content:space-between}header{padding:21px 0 17px;border-bottom:1px solid #b5c3bd}.brand{letter-spacing:-.5px;font-size:18px;font-weight:680;gap:9px}.eyebrow,header small,.tag{font:600 11px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}.eyebrow,header small{color:var(--sub)}header small{display:flex;align-items:center;gap:8px}header small:before{content:"";width:7px;height:7px;background:var(--teal);border-radius:50%}
+.intro{padding:26px 0 21px}.intro h1{font:400 clamp(38px,4.6vw,61px)/1.06 Georgia,serif;letter-spacing:-.045em}.intro em{color:var(--teal);font-weight:400}.intro p{margin-top:8px;color:var(--sub);max-width:800px}
+.tools{margin-bottom:14px}.tabbar{gap:3px;border:1px solid #cad4ce;border-radius:8px;padding:3px;background:#e9ede8}.tabbar button{font-weight:620;font-size:14px;min-height:34px;border-radius:5px;padding:4px 17px}.tabbar button[aria-pressed=true]{color:white;background:var(--ink)}.tabbar button:hover:not([aria-pressed=true]){background:white}.threshold{font-size:14px;gap:10px}.threshold select,.secondary,.cases button{border:1px solid #bfcec8;padding:8px 13px;min-height:38px;border-radius:6px;font-size:14px;font-weight:550;background:white}.threshold select{font:600 14px var(--mono)}
+.pane{border:1px solid var(--edge);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 4px 9px #102e2705}.experiment{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr)}.plot{min-width:0;display:flex;flex-direction:column}.top{padding:20px 22px 0;gap:6px}h2{font-size:18px;letter-spacing:-.025em;line-height:1.36}h3{font-size:15px;font-weight:620}.sub,.legend,footer,.foot{color:var(--sub);font-size:13px}.legend{font-size:12px;gap:14px}.legend span{display:flex;align-items:center;gap:6px}.legend span:before{content:"";width:18px;border-top:2px solid var(--teal)}.legend span+span:before{border-color:var(--rust);border-top-style:dashed}
+.graph{padding:5px 13px 0 10px;flex:1;display:flex;min-height:226px}#chart{display:block;width:100%;cursor:crosshair;overflow:visible;min-height:218px;flex:1}
+.controls{border-top:1px solid var(--edge);padding:15px 21px;background:#f7faf6;display:grid;grid-template-columns:auto minmax(80px,1fr);align-items:center;gap:20px}output{font:600 15px/1.6 var(--mono);display:block}input{margin:0;width:100%;cursor:pointer;height:30px}.cases{gap:6px;padding:0 21px 16px;background:#f7faf6}.cases span{margin-right:5px;font-size:13px;color:var(--sub)}.cases button{padding:5px 11px;font-size:13px;min-height:33px}.cases button:hover:not(:disabled),.secondary:hover{background:var(--mint)}
+aside{background:#103a36;color:#f3fbf3;display:flex;flex-direction:column;padding:24px;gap:14px}aside .eyebrow{color:#bbd4cd}.tag{display:inline-block;color:#fcce9c;letter-spacing:.06em}.tag.ok{color:#8cede0}aside h2{font:400 32px/1.06 Georgia,serif;letter-spacing:-.03em;margin-top:4px}aside p{font-size:14px;color:#d1e5dd}aside .reading{padding-top:12px;border-top:1px solid #39605c}aside strong{display:block;font:500 clamp(18px,1.62vw,23px)/1.4 var(--mono);letter-spacing:-.04em;margin-top:4px}.actions{margin-top:auto}.primary{color:var(--ink);background:#a4efce;border-radius:6px;min-height:44px;font-weight:650;font-size:15px;width:100%}.primary:hover{background:#c3ffdc}
+.caption{padding:10px 0 0;font-size:13px;color:var(--sub)}.benchmark{margin-top:27px}.benchmark h2{font:400 32px/1.14 Georgia,serif;letter-spacing:-.035em}.summary{margin-top:13px;padding:17px 0;border-block:1px solid #b5c3bd;display:grid;grid-template-columns:repeat(4,1fr)}.summary>div{padding:0 20px;border-left:1px solid #c3cfc9}.summary>div:first-child{padding-left:0;border:0}.summary b{font:400 33px/1.1 Georgia,serif;letter-spacing:-.04em}.summary span{display:block;font-size:14px;margin-top:4px;color:var(--sub)}.summary small{font:400 16px var(--mono);color:var(--sub);letter-spacing:0}
+details{border-bottom:1px solid #c2d0ca;padding:14px 0}summary{cursor:pointer;list-style:none;font-size:15px;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{float:right;content:"+";font-size:19px;line-height:1}details[open]>summary:after{content:"−"}details p{font-size:14px;margin:9px 0;color:var(--sub);max-width:880px}.table{overflow:auto;margin-top:13px}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:9px 12px;border-bottom:1px solid var(--edge)}td{font:13px var(--mono)}th:first-child,td:first-child{text-align:left}tr.active{background:#e1eee5}code{font:13px var(--mono);overflow-wrap:anywhere}footer{padding-top:17px}footer p{max-width:830px}
+@media(max-width:930px){main{padding:0 23px 32px}.experiment{grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr)}aside{padding:18px;gap:13px}.top{padding:14px 17px 0}.controls{padding:12px 16px;gap:10px}.cases{padding:0 16px 13px}.cases span{display:none}.cases button{padding:6px 8px}.summary>div{padding:0 12px}}
+@media(max-width:760px){main{padding:0 16px 24px}header{padding:16px 0 12px;gap:6px}header small{font-size:10px}.intro{padding:19px 0 16px}.intro p{font-size:14px}.tools{gap:10px}.tabbar{flex:1}.tabbar button{padding:4px 10px;flex:1;white-space:nowrap}.threshold{justify-content:space-between;font-size:13px}.experiment{grid-template-columns:1fr}.graph{min-height:178px;padding:0 6px 0 3px}#chart{min-height:178px}.cases button{font-size:12px;min-height:35px;flex:auto}.legend{gap:10px}.top{gap:4px}.controls{padding:10px 14px}output{font-size:14px}.cases{padding:0 14px 12px}aside{gap:11px}aside h2{font-size:27px}aside strong{font-size:20px}.summary{grid-template-columns:1fr 1fr;row-gap:20px}.summary>div:nth-child(odd){padding-left:0;border:0}.summary span{font-size:13px}.summary b{font-size:28px}.benchmark h2{font-size:28px}.benchmark{margin-top:22px}.secondary{font-size:13px}}
+@media(max-width:530px){.threshold{width:100%}.brand{font-size:16px}.brand svg{width:24px}.intro h1{max-width:355px}.tabbar button{font-size:13px}.top h2{font-size:16px}.legend{width:100%;margin-top:4px}.legend span{font-size:11px}header small{font-size:9px}.cases{gap:4px}.cases button{padding:6px}.summary>div{padding:0 8px}.summary small{font-size:13px}}
+[hidden]{display:none!important}#replay,#stress,#inspect{scroll-margin-top:160px}
+header small:before{display:none}header small a{display:inline-block;text-transform:none;letter-spacing:0;font:600 13px system-ui}
+#nav{display:flex;gap:26px;align-items:center;align-self:stretch}
+#nav a{display:flex;align-items:center;position:relative;color:var(--sub);font-weight:600;text-decoration:none;font-size:14px}
+#nav a[aria-current]{color:var(--teal)}#nav a[aria-current]:after{position:absolute;content:"";width:100%;bottom:-18px;height:3px;background:var(--teal)}
+.gapBox{padding:22px}.gapBox h2{margin-bottom:4px}.gapBox h3{margin-top:18px}.keyset{display:flex;gap:16px;font-size:12px;color:var(--sub);flex-wrap:wrap}.keyset span{display:flex;align-items:center;gap:6px}
+[data-kind]{--tint:#d9e6e1}[data-kind=masked]{--tint:#b34014}[data-kind=false]{--tint:#a186e6}[data-kind=corroborated]{--tint:#428779}[data-kind=edge]{--tint:#eeeae1}
+.keyset span:before{content:"";width:11px;height:11px;border-radius:2px;background:var(--tint)}
+.gridRow{display:grid;grid-template-columns:78px repeat(56,minmax(0,1fr));gap:3px;align-items:center;margin-top:8px}
+.gridRow b{font:600 13px var(--mono);grid-row:1/4;align-self:center}.gridRow button{height:15px;background:var(--tint);border-radius:2px;min-width:0}.gridRow button:is(:hover,[aria-pressed=true]){outline:2px solid var(--ink);outline-offset:1px}
+#heatmap{margin-top:20px}.weeks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.weeks button{background:#fff;border:1px solid var(--edge);border-radius:10px;text-align:left;padding:15px 20px}.weeks button[aria-pressed=true]{background:#123e39;color:#fff;border-color:#123e39}.weeks button .weekTitle{font:600 13px var(--mono)}.weeks button p{font-size:14px;margin:10px 0}.weeks button p b{font:400 29px Georgia;margin-right:4px}.weeks button p span+span{margin-left:24px}.weeks button small{font-size:13px;opacity:.9}.weeks button:hover{border-color:var(--teal)}
+#caseDetail{background:#ecf2ef;padding:16px 19px;margin-top:16px;border-radius:6px}
+#caseDetail b{display:block;font:600 15px var(--mono);margin-bottom:6px}#caseDetail p{font-size:14px}
+#gapRange{width:200px;max-width:100%}.tools h2{margin:0 0 4px}.smallBtn{font-size:13px;font-weight:600;padding:8px 12px;border:1px solid #b4c3bf;background:#fff;border-radius:6px}
+.inspector{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr)}.inputs{padding:22px;min-width:0}.inputs label{font-size:13px;font-weight:600}.fields{display:grid;grid-template-columns:1fr 1.65fr .65fr;gap:12px;margin:15px 0}
+.fields input,textarea{padding:9px;font:14px var(--mono);border:1px solid #b8c7c3;background:white;border-radius:6px;width:100%;min-width:0;display:block;color:var(--ink);cursor:text}
+.fields input{height:40px;margin-top:5px}.fields label{min-width:0}.inputs textarea{height:164px;resize:vertical;margin:6px 0 10px;line-height:1.45;white-space:pre;font-size:12px}
+.inputs .primary{width:auto;padding:10px 18px;background:#123e39;color:white}.inputs .primary:hover{background:var(--teal)}.inputs .smallBtn{cursor:pointer}
+#checkReport pre{max-height:230px;white-space:pre-wrap;overflow:auto;font:13px/1.6 var(--mono);color:#e8f3ed;margin:0;overflow-wrap:anywhere}
+#checkReport h2{overflow-wrap:anywhere}.checkLinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.checkLinks button{font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#inspect,#stress{padding-bottom:20px}
+@media(max-width:860px){#nav{gap:18px}.gridRow{grid-template-columns:72px repeat(28,minmax(0,1fr))}.gridRow b{grid-row:1/7}.gridRow button{height:11px}.weeks button{padding:14px}.weeks button p b{font-size:23px}.fields{grid-template-columns:1fr 1fr}.fields label:nth-child(2){grid-area:2/1/3/3}.inspector{grid-template-columns:1fr}}
+@media(max-width:690px){#nav{order:3;width:100%;justify-content:start;gap:20px;margin-top:8px}#nav a{font-size:13px;min-height:34px}#nav a[aria-current]:after{bottom:-9px}header{padding-bottom:8px;gap:4px}.weeks{gap:8px}.weeks button{padding:12px}.weeks button p b{font-size:22px}.weeks button p span+span{margin-left:0}.weeks button p{font-size:12px}.weeks button .weekTitle{font-size:11px}.weeks button small{font-size:11px}.weeks button p span{display:block}.gapBox,.inputs{padding:14px}.gridRow{grid-template-columns:42px repeat(24,minmax(0,1fr));gap:2px}.gridRow b{font-size:11px;grid-row:1/8}.gridRow button{height:10px}#caseDetail{padding:12px}#caseDetail b{font-size:13px}.keyset{gap:7px 12px}#gapRange{width:100%}.intro p{line-height:1.4}.fields input{font-size:13px}.smallBtn{font-size:12px}.gapBox h2{font-size:16px}}
+@media(max-width:365px){#nav{gap:13px}#nav a{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path fill="none" stroke="#006c59" stroke-width="3.8" d="M2 23V9m8 14V2m9 21v-4m8 4V5"/><path d="M14 10h9" stroke="#b24e18" stroke-width="2.5"/></svg>Funding Replay</span><nav id="nav" aria-label="Funding tools"><a href="#replay">Replay an hour</a><a href="#stress">Stress test</a><a href="#inspect">Check a file</a></nav><small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small></header>
+<div id="replay"><div class="intro"><h1>What did the missing hour <em>change?</em></h1>
+<p>Hide one dYdX funding record. See when comparing consecutive rows creates a false alert or hides a real one.</p></div>
+<noscript>Enable JavaScript to run this offline replay.</noscript>
+<div class="tools between">
+<div class="tabbar" role="group" aria-label="Market" id="markets"><button>BTC-USD</button><button>ETH-USD</button><button>SOL-USD</button></div>
+<label class="threshold">Alert on absolute change ≥ <select id="limit" aria-label="Alert threshold in basis points"><option>0.05 bp</option><option selected>0.10 bp</option><option>0.20 bp</option><option>0.50 bp</option></select></label>
+</div>
+<section class="pane experiment" aria-label="Replaying a single missing hour">
+<div class="plot">
+<div class="top between"><div><h2 id="plotTitle"></h2><div class="sub" id="window"></div></div>
+<div class="legend"><span>Observed</span><span id="key">Two-hour span</span></div></div>
+<div class="graph"><svg role="img" id="chart"></svg></div>
+<div class="controls">
+<label for="slot"><span class="eyebrow" id="state"></span><output for="slot" id="date"></output></label>
+<input id="slot" type="range" min="0" max="167" step="1" value="162" aria-label="Choose an hour from the seven-day window">
+</div>
+<div class="cases"><span>Jump to</span><button id="false">False alert</button><button id="masked">Missed alert</button><button id="corroborated">True crossing</button><button id="reset">Reset</button></div>
+</div>
+<aside aria-live="polite" aria-atomic="true">
+<div><span class="tag" id="tag"></span><h2 id="verdict"></h2></div>
+<div class="reading"><div class="eyebrow" id="leftTitle"></div><strong id="naive"></strong></div>
+<div class="reading"><div class="eyebrow" id="rightTitle"></div><strong id="truth"></strong></div>
+<p id="story"></p>
+<div class="actions"><button id="toggle" class="primary">Backfill record</button></div>
+</aside>
+</section>
+<p class="caption">5–12 Dec 2026 · Public hourly rates in basis points (bp). The gap is simulated. Click a point or use the slider to move it. The full source window had no missing hours.</p>
+<section class="benchmark">
+<div class="between"><h2>Every hour, tested once</h2><button class="secondary" id="export">Export replay ↓</button></div>
+<div class="summary">
+<div><b id="recovered"></b><span>Omissions restored</span></div>
+<div><b id="falseCount"></b><span>False alert cases</span></div>
+<div><b id="missedCount"></b><span>Missed alert cases</span></div>
+<div><b id="crossings"></b><span>Real hourly crossings</span></div>
+</div>
+<p class="caption" id="denominator"></p>
+<details><summary>Compare markets and thresholds</summary><div class="table"><table><thead><tr><th>Market</th><th>Threshold</th><th>False</th><th>Missed</th><th>Crossings</th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+<p>Each trial hides one of 168 rows in one market. An alert is false if the two-hour change meets the threshold while both hourly changes fall below it. A missed alert means the two-hour change is below the threshold and at least one hourly change reaches it. A single trial can conceal two crossings.</p>
+<p>Every market has two boundary hours without a two-sided comparison. We include those in the restoration check only. These overlapping trials measure sensitivity to missing data. They cannot estimate the frequency of delays or alerts in production.</p></details>
+<details><summary>Inspect the source rows and the calculation</summary><div class="table"><table><thead><tr><th>UTC timestamp</th><th>Block height</th><th>Rate</th><th>Rate in bp</th><th>Role</th></tr></thead><tbody id="source"></tbody></table></div>
+<p>The clock defines the expected hour. Only consecutive UTC hours can form an hourly change. When the missing hour returns, calculate each adjacent difference again. The complete fixture is visible here for comparison.</p>
+<p>One basis point equals 0.0001 in fractional rate units. All differences are computed in integer hundred-thousandths of a basis point. The default threshold of 0.10 bp is illustrative.</p><p>Reference report SHA-256<br><code id="digest"></code></p></details>
+</section>
+</div>
+<div id="stress" hidden>
+<div class="intro"><h1>One missing hour <em>or four?</em></h1><p>Compare two complete weeks of dYdX data. Hide a run of consecutive hours at every possible start time and count how often the 0.10 bp alert changes.</p></div>
+<div class="between tools">
+<div><h2>Length of the gap</h2><div class="sub">Fixed threshold · absolute change ≥ 0.10 bp</div></div>
+<div id="length" class="tabbar" role="group" aria-label="Consecutive missing hours"><button data-size="1">1 hour</button><button data-size="2">2 hours</button><button data-size="4">4 hours</button></div></div>
+<div class="weeks" role="group" aria-label="Week to examine"><button id="priorWeek"></button><button id="recentWeek"></button></div>
+<section class="pane gapBox">
+<div class="between"><div><h2 id="heatTitle"></h2><p id="heatSub" class="sub"></p></div>
+<div class="keyset"><span data-kind="false">False alert</span><span data-kind="masked">Missed alert</span><span data-kind="corroborated">Both flag</span><span data-kind="quiet">Neither flags</span><span data-kind="edge">Edge</span></div></div>
+<div id="heatmap"></div>
+<div id="caseDetail" aria-live="polite"></div>
+<div class="between" style="margin-top:12px">
+<div class="flex"><button class="smallBtn" id="nextFalse">Next false alert</button><button class="smallBtn" id="nextMasked">Next missed alert</button></div>
+<input id="gapRange" type="range" min="0" max="503" aria-label="Move through gap experiments">
+</div>
+</section>
+<div class="between" style="margin-top:15px"><span id="note" class="sub"></span><button id="saveStudy" class="secondary">Export all 3,000 trials ↓</button></div>
+<details><summary>How to read the experiment</summary><p>Every square hides a different sequence of hours in one market. Read left to right, then down. Moving from one market to another resets the clock. A false alert means only the combined change reaches 0.10 bp. A missed alert means only the underlying hourly changes reach it.</p>
+<p>Each market contributes two boundary cases per gap length. They have just one neighbor, so the alert comparison excludes them. The two weeks are disjoint and use the same fixed rule. Trials overlap within a week. The results describe these controlled omissions and cannot estimate how often live feeds fail.</p>
+<p><a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/HOLDOUT.md" target="_blank" rel="noreferrer">Method and reproducible inputs ↗</a></p></details>
+</div>
+<div id="inspect" hidden>
+<div class="intro"><h1>Check your own <em>funding file.</em></h1><p>Open a saved dYdX Indexer response. Tell the checker which hours you expected, including any at the edges. The file stays in this tab.</p></div>
+<section class="pane inspector"><div class="inputs">
+<h2>Expected window</h2>
+<div class="fields">
+<label>Market<input id="ticker" value="BTC-USD" maxlength="48" autocomplete="off"></label>
+<label>First hour · UTC<input type="datetime-local" step="3600" value="2026-12-11T11:00" id="startHour"></label>
+<label>Hours<input id="duration" type="number" min="1" max="8784" value="24"></label>
+</div>
+<label for="paste">Indexer JSON · historicalFunding</label>
+<textarea spellcheck="false" id="paste" autocapitalize="off" autocomplete="off" placeholder="Paste a historicalFunding response or open a JSON file."></textarea>
+<div class="between"><button class="secondary" id="open">Open JSON file</button><input type="file" id="file" accept=".json,application/json" hidden><button class="primary" id="run">Check window →</button></div>
+<div class="checkLinks"><button id="pristine">Complete example</button><button id="omit">Hide an hour</button><button id="bad">Add a conflict</button><button id="clear">Clear</button></div>
+</div>
+<aside id="checkReport" aria-live="polite"><span class="tag" id="fileFlag"></span><h2 id="fileVerdict"></h2><p id="fileDesc"></p><pre id="fileDetail"></pre><div class="actions"><button id="saveFile" class="primary">Export check ↓</button></div></aside>
+</section>
+<p class="caption">Read-only check of your file against a UTC hour grid. Exact duplicates are ignored. A conflict or an invalid timestamp stops the check. No files are uploaded or saved automatically.</p>
+</div>
+<footer class="between"><p>Source data from the <a href="https://indexer.dydx.trade/docs/" target="_blank" rel="noreferrer">dYdX Indexer</a>. The Python benchmark checks the fixed inputs, duplicates, conflicts and reordering. This replay evaluates data quality only.</p><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" rel="noreferrer" target="_blank">Inspect the code ↗</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {sha256, rows} = JSON.parse($('data').textContent)
+const markets = Object.keys(rows)
+const thresholds = [5000, 10000, 20000, 50000]
+const two = n => (n/1e5).toFixed(2)
+const fmt = n => n == null ? null : (n/1e5).toFixed(5)
+const signed = n => (n > 0 ? '+' : '') + fmt(n).replace('-', '−')
+const stamp = r => Number(r.hour.slice(8,10))+' Dec · '+r.hour.slice(11,16)
+const bp = row => Number(row.bp.replace('.', ''))
+const entries = Object.fromEntries(markets.map(m=>[m, rows[m].map(bp)]))
+let market = markets[0], limit = 10000, index = 162, restored = false
+function trial(m,i,t){
+  const values = entries[m], current = values[i]
+  const l = i === 0 ? null : current - values[i-1]
+  const r = i === values.length-1 ? null : values[i+1] - current
+  const bridge = l === null || r === null ? null : l+r
+  const hit = [l,r].some(n => n!==null && Math.abs(n) >= t)
+  const naive = bridge!==null && Math.abs(bridge) >= t
+  const kind = bridge===null ? 'edge' : naive ? (hit?'corroborated':'false') : (hit?'masked':'quiet')
+  return {index:i, prevBp:fmt(l), nextBp:fmt(r), bridgeBp:fmt(bridge), kind}
+}
+function count(m,t){
+  const trials = entries[m].map((_,i)=>trial(m,i,t))
+  return {market:m, thresholdBp:two(t), false:trials.filter(a=>a.kind==='false').length,
+    missed:trials.filter(a=>a.kind==='masked').length,
+    crossings:trials.filter(a=>a.prevBp!==null && Math.abs(Number(a.prevBp.replace('.','')))>=t).length}
+}
+const sensitivity = thresholds.flatMap(t=>markets.map(m=>count(m,t)))
+// Re-index the observations by time for each trial. Check exact recovery on late arrival.
+function replay(m){
+  const data=rows[m], start=Date.parse(data[0].hour)
+  const toIndex=r=>(Date.parse(r.hour)-start)/3600000
+  const originals=data.map((r,i)=>i ? bp(r)-bp(data[i-1]) : null)
+  return data.reduce((n,row,i)=>{
+    const available=new Map(data.filter((_,j)=>j!==i).map(r=>[toIndex(r),bp(r)]))
+    const diff=j=>available.has(j)&&available.has(j-1)?available.get(j)-available.get(j-1):null
+    if(available.has(i)||!originals.every((x,j)=>diff(j)===(j===i||j===i+1?null:x))) return n
+    available.set(toIndex(row),bp(row))
+    return n+Number(originals.every((x,j)=>diff(j)===x))
+  },0)
+}
+const total=markets.reduce((n,m)=>n+rows[m].length,0)
+const ok=markets.reduce((n,m)=>n+replay(m),0)
+$('recovered').innerHTML=ok+'<small> / '+total+'</small>'
+$('digest').textContent=sha256
+function matrix(){
+  const table=sensitivity.filter(s=>s.thresholdBp===two(limit))
+  const sum=key=>table.reduce((n,a)=>n+a[key],0)
+  $('falseCount').innerHTML=sum('false')+'<small> / 498</small>'
+  $('missedCount').innerHTML=sum('missed')+'<small> / 498</small>'
+  $('crossings').innerHTML=sum('crossings')+'<small> / 501</small>'
+  $('denominator').textContent='All three markets at '+two(limit)+' bp. Only the 498 interior gaps have two neighbors. The 501 hourly changes come from the complete records.'
+  $('sensitivity').innerHTML=sensitivity.map(s=>'<tr class="'+(s.thresholdBp===two(limit)?'active':'')+'">'+[s.market,s.thresholdBp+' bp',s.false,s.missed,s.crossings].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+}
+function draw(){
+  const svg=$('chart'), w=svg.clientWidth,h=svg.clientHeight
+  if(w<100||h<100) return
+  const small=w<490, first=Math.max(0,Math.min(index-11,144)), last=first+23
+  const data=rows[market], frame=entries[market].slice(first,last+1)
+  const left=small?47:58,right=w-18,top=39,base=h-32
+  const step=(right-left)/23
+  const lo=Math.min(...frame), hi=Math.max(...frame), span=Math.max(hi-lo,1000)
+  const lower=lo-span*.09,upper=hi+span*.09
+  const x=i=>left+(i-first)*step
+  const y=i=>top+(upper-entries[market][i])/(upper-lower)*(base-top)
+  $('window').textContent=stamp(data[first]).replace(' · ',' ')+' – '+stamp(data[last]).replace(' · ',' ')+' UTC'
+  const teal='#006c59', accent=restored?teal:'#ad4516'
+  const a=[]
+  const label=(xx,yy,str,anchor='middle',color='#506663',size=11)=>a.push('<text text-anchor="'+anchor+'" x="'+xx+'" y="'+yy+'" fill="'+color+'" font-family="monospace" font-size="'+size+'">'+str+'</text>')
+  for(let n=0;n<=4;n++){
+    const yy=top+(base-top)*n/4
+    const val=upper-(upper-lower)*n/4
+    a.push('<path d="M'+left+' '+yy+'H'+right+'" stroke="#dfe6e2" stroke-dasharray="3 3"/>')
+    label(left-8,yy+4,(val/1e5).toFixed(span<3000?3:2),'end','#506663',small?10:11)
+  }
+  const cx=x(index), labelX=Math.min(right-25,Math.max(left+25,cx))
+  a.push('<rect x="'+(cx-step*.55)+'" width="'+step*1.1+'" y="34" height="'+(base-34)+'" fill="'+accent+'" opacity=".075"/>')
+  a.push('<path d="M'+cx+' 33V'+base+'" stroke="'+accent+'" stroke-dasharray="3 4" opacity=".74"/>')
+  a.push('<rect x="'+(labelX-29)+'" y="5" width="58" height="23" fill="'+accent+'" rx="5"/>')
+  label(labelX,21,data[index].hour.slice(11,16),'middle','white',12)
+  let line=''
+  for(let i=first;i<=last;i++){
+    if((i-first)%(small?6:4)===0) label(x(i),h-9,data[i].hour.slice(11,16),'middle','#506663',small?10:11)
+    if(!restored&&i===index)continue
+    line+=(!line||(!restored&&i===index+1)?'M':'L')+x(i)+' '+y(i)
+  }
+  a.push('<path d="'+line+'" fill="none" stroke="'+teal+'" stroke-linejoin="round" stroke-width="2.4"/>')
+  if(!restored&&index>first&&index<last) a.push('<path d="M'+x(index-1)+' '+y(index-1)+'L'+x(index+1)+' '+y(index+1)+'" fill="none" stroke="'+accent+'" stroke-width="2.6" stroke-dasharray="5 3"/>')
+  for(let i=first;i<=last;i++){
+    if(!restored&&i===index)continue
+    const focus=restored?i===index:Math.abs(i-index)===1
+    a.push('<circle cx="'+x(i)+'" cy="'+y(i)+'" r="'+(focus?4.5:(small?2.1:3.1))+'" fill="'+(focus?accent:'white')+'" stroke="'+(focus?accent:teal)+'" stroke-width="1.6"><title>'+stamp(data[i])+' UTC · '+data[i].bp+' bp</title></circle>')
+  }
+  svg.setAttribute('aria-label',market+' hourly funding rates, '+$('window').textContent+'. '+$('state').textContent+' '+stamp(data[index])+' UTC.')
+  svg.innerHTML=a.join('')
+  svg.onclick=e=>{const i=first+Math.round((e.clientX-svg.getBoundingClientRect().left-left)/step); if(i>=first&&i<=last) choose(i)}
+}
+function render(){
+  const d=rows[market], r=d[index], q=trial(market,index,limit)
+  const edge=q.kind==='edge', label={false:'False alert',masked:'Missed alert',corroborated:'Threshold crossed',quiet:'Below threshold',edge:'Boundary hour'}
+  const diffs=[q.prevBp,q.nextBp].filter(v=>v!==null).map(s=>Number(s.replace('.','')))
+  const hits=diffs.filter(n=>Math.abs(n)>=limit).length
+  const threshold=two(limit)+' bp'
+  $('date').textContent=stamp(r)+' UTC'
+  $('state').textContent=restored?'Restored hour':'Withheld hour'
+  $('slot').value=index
+  $('slot').setAttribute('aria-valuetext',$('date').textContent)
+  $('plotTitle').textContent=market+' · Funding rate (bp)'
+  $('key').style.display=restored||edge?'none':'flex'
+  $('tag').textContent=restored?'Backfill complete': 'Gap detected · '+(edge?'1 pair':'2 pairs')+' withheld'
+  $('tag').className='tag'+(restored?' ok':'')
+  $('verdict').textContent=restored?(hits===0?'No hourly alert':hits===1?'One hourly alert':'Two hourly alerts'):label[q.kind]
+  $('leftTitle').textContent=edge?'Boundary comparison':'Naive change over 2 hours'
+  $('naive').textContent=edge?'No two-sided span':signed(Number(q.bridgeBp.replace('.','')))+' bp'
+  $('rightTitle').textContent=restored?'Recomputed hourly '+(edge?'change':'changes'):'Complete source · hourly '+(edge?'change':'changes')
+  $('truth').textContent=diffs.map(signed).join(' / ')+' bp'
+  const recovery=edge?(hits?'The recovered change reaches ':'The recovered change falls below '):(hits===2?'Both recovered changes reach ':hits===1?'One recovered change reaches ':'Neither recovered change reaches ')
+  $('story').textContent=restored?'All 167 hourly comparisons are restored for '+market+'. '+recovery+threshold+'.':({
+    false:'The two-hour move reaches '+threshold+'. Both individual hours fall short. Wait for the missing row before issuing an hourly alert.',
+    masked:'The combined move falls below '+threshold+'. At least one hour crosses it. Backfill to recover the timing.',
+    corroborated:'Both methods flag a move. Only the complete record tells you which hour reached '+threshold+'.',
+    quiet:'All changes fall below '+threshold+'. With one row absent, the two hourly comparisons still have to wait.',
+    edge:'The requested window defines its first and last hours. The missing endpoint leaves one hourly change unknown.'
+  })[q.kind]
+  $('toggle').textContent=restored?'Withhold again':'Backfill record'
+  for(const el of $('markets').children) el.setAttribute('aria-pressed',el.textContent===market)
+  for(const k of ['false','masked','corroborated']){
+    const el=$(k)
+    el.disabled=!d.some((_,i)=>trial(market,i,limit).kind===k)
+    el.title=el.disabled?'No such trial for this market and threshold':'Show the next matching trial'
+  }
+  $('source').innerHTML=[index-1,index,index+1].filter(i=>d[i]).map(i=>'<tr class="'+(i===index?'active':'')+'">'+[d[i].effectiveAt,d[i].height,d[i].rate,d[i].bp,i===index?(restored?'Restored':'Withheld'):i<index?'Previous':'Next'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+  draw()
+}
+function choose(i){index=i;restored=false;render()}
+$('slot').oninput=e=>choose(Number(e.target.value))
+$('toggle').onclick=()=>{restored=!restored;render()}
+$('limit').onchange=()=>{limit=thresholds[$('limit').selectedIndex];matrix();render()}
+function jump(k){
+  for(let step=1;step<=168;step++){
+    const i=(index+step)%168
+    if(trial(market,i,limit).kind===k){choose(i);return}
+  }
+}
+for(const btn of $('markets').children) btn.onclick=()=>{
+  market=btn.textContent
+  const trials=rows[market].map((_,i)=>trial(market,i,limit))
+  const pick=trials.find(t=>t.kind==='false')||trials.find(t=>t.kind==='masked')
+  choose(market==='BTC-USD'&&limit===10000?162:pick?pick.index:84)
+}
+for(const k of ['false','masked','corroborated'])$(k).onclick=()=>jump(k)
+$('reset').onclick=()=>{market=markets[0];limit=10000;$('limit').selectedIndex=1;matrix();choose(162)}
+$('export').onclick=()=>{
+  const result={schema:1,source:'dYdX historicalFunding',evidenceSha256:sha256,
+    experiment:'Simulated single omission from complete fixed data',market,thresholdBp:two(limit),
+    hour:rows[market][index].hour,restored,comparisonsHeld:restored?0:index===0||index===167?1:2,
+    originalRows:rows[market].slice(Math.max(0,index-1),index+2),trial:trial(market,index,limit),sensitivity}
+  const link=document.createElement('a')
+  link.download='funding-'+market+'-'+index+'.json'
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}))
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+matrix();render()
+new ResizeObserver(draw).observe($('chart'))
+
+</script>
+<script>
+@@INSPECT@@
+</script>
+<script>
+@@LAB@@
+</script>
+</body>
+</html>

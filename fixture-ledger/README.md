@@ -1,6 +1,16 @@
 # Fixture Ledger
 
-Can a reviewer detect a missing forecast and reproduce a score after an official result changes? This offline prototype uses four invented fixtures and one synthetic correction. The Solana responses are **unsigned simulations**. Nothing was sent to a network.
+[**Open Fixture Ledger**](https://0xov.github.io/replay-proofs/fixture-ledger/) · [Verify a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Take a blind test](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
+
+### Three ways to review a forecast
+
+- **Score replay** checks what happens when the source corrects a result. It uses synthetic receipt data in 16 scenarios.
+- **Verify a signature** tests a real Ed25519 signature on a local Solana-format message. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the local signature check](SIGNED.md) or [inspect a separately supplied Devnet receipt](DEVNET.md).
+- **Blind review** randomizes a fictional schedule and a forecast sheet. Identify a missing match or mark the set complete. The first answer is locked before the explanation appears. You can export your own result. There is no collection service or participant counter.
+
+### Score replay
+
+Can a reviewer detect a missing forecast and reproduce a score after an official result changes? This offline prototype uses four invented fixtures and one synthetic correction. The responses in the score replay are **unsigned simulations**. This replay makes no network requests.
 
 **[Download the demo](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip)** and open `fixture-ledger/index.html` after extracting the ZIP. The HTML file contains the full example.
 
@@ -8,11 +18,11 @@ Can a reviewer detect a missing forecast and reproduce a score after an official
 2. Under **Test the evidence**, choose **Omit a scheduled match**. The score disappears because the forecast set is incomplete.
 3. Choose **Remove the block time**. The verdict becomes inconclusive. Expand the verification record to inspect the simulated inputs or download it for a Python recheck.
 
-![Fixture Ledger showing the same four forecasts before and after a result correction](preview.png)
+![Verifying the local Solana signature and matching its forecast digest](preview.png)
 
 ## Run locally
 
-Use Python 3.9+ with the standard library. The commands read the bundled JSON and modify only in-memory copies.
+Use Python 3.9+ with the standard library. Rebuild the web demo with `python3 -B build_view.py`. The commands read the bundled JSON and modify only in-memory copies.
 
 ```sh
 python3 -B verify.py
@@ -29,7 +39,7 @@ python3 -B verify.py --help
 | `--case MISSING_TIME` | INCONCLUSIVE · exit 2 | The estimated block time is unavailable. |
 | `--case NOT_FINALIZED` | INCONCLUSIVE · exit 2 | The status reports only confirmation. |
 
-Only PASS releases scores. The 70 tests include 50 verifier tests and 20 export checks. They exercise all 16 command-line scenarios, including withheld scores and a counterexample in which replacing every local checkpoint defeats verification.
+Only PASS releases scores. The 100 Python tests include 50 verifier tests, 20 export checks and 30 checks of the read-only Devnet utility using mocked responses. They exercise all 16 command-line scenarios, including withheld scores and a counterexample in which replacing every local checkpoint defeats verification.
 
 ## Recheck a downloaded record
 

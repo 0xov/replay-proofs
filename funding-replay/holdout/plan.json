@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "markets": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+  ],
+  "holdout": {
+    "start": "2026-11-28T11:00:00Z",
+    "end": "2026-12-05T10:00:00Z"
+  },
+  "reference": {
+    "start": "2026-12-05T11:00:00Z",
+    "end": "2026-12-12T10:00:00Z"
+  },
+  "hours": 168,
+  "thresholdBp": "0.10",
+  "burstLengths": [
+    1,
+    2,
+    4
+  ],
+  "comparison": "absolute change >= threshold",
+  "trials": "Exhaustive contiguous omissions per market, no cross-window comparisons. Interior bridge false iff flagged with no flagged hourly leg, masked iff unflagged with at least one flagged hourly leg. Boundary omissions have no bridge. Never silently fill missing source hours."
+}

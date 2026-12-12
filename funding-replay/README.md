@@ -1,6 +1,16 @@
 # dYdX funding history replay
 
-A delayed funding record can make two ordinary hourly moves look like one large move. It can also hide two large moves that cancel out. This offline benchmark checks both failure modes against a fixed seven-day public snapshot.
+[**Open Funding Replay**](https://0xov.github.io/replay-proofs/funding-replay/) · [Compare weeks](https://0xov.github.io/replay-proofs/funding-replay/#stress) · [Check your own file](https://0xov.github.io/replay-proofs/funding-replay/#inspect)
+
+A delayed funding record can make two ordinary hourly moves look like one large move. It can also hide two large moves that cancel out. The browser checker and reproducible benchmark use two disjoint weeks of public dYdX data.
+
+**The week matters.** At the same 0.10 bp threshold, withholding a single hour produced 13 false alerts in the original week and 30 in the earlier week. Each week had 498 trials with observations on both sides of the omission. Both source weeks were complete.
+
+- [Stress test](HOLDOUT.md) covers 1,008 source observations, three markets and interruptions of one, two and four hours. All 3,000 controlled gaps were detected, and every backfill restored the reference comparisons. Inspect any trial or export the full matrix.
+- [Check a file](https://0xov.github.io/replay-proofs/funding-replay/#inspect) processes a saved single-market Indexer JSON response of up to 4 MiB in the browser. Choose the expected UTC interval and export missing slots without uploading the input. Try **Add a conflict** to see a rejected input.
+- The original replay below starts in the second week. Its threshold selector tests four different alert rules. The comparison across weeks uses a single fixed threshold.
+
+## Replay the original week
 
 **[Download the demo](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip)** and open `funding-replay/index.html` after extracting the ZIP. It runs offline as a single file.
 
@@ -8,7 +18,7 @@ A delayed funding record can make two ordinary hourly moves look like one large 
 2. Select **Missed alert**. A gain of 0.13375 bp and a drop of 0.13250 bp now appear to be a change of just 0.00125 bp.
 3. Select **Backfill record** to restore both hourly comparisons. Switch to ETH-USD or SOL-USD and vary the threshold to challenge the result.
 
-![Funding Replay showing a false alert in BTC-USD and the complete hourly changes](preview.png)
+![Two weeks of controlled funding gaps and the effect on hourly alerts](preview.png)
 
 ## Reproduce the result
 
@@ -38,7 +48,7 @@ A match requires the selected source rows, withheld pair count, classification, 
 | 0.20 bp | 7 | 6 | 42 |
 | 0.50 bp | 8 | 1 | 12 |
 
-When refreshing the bundled data, run `python3 -B build_view.py` after regenerating the report. This updates only the embedded data block of `index.html`.
+When refreshing the bundled data, run `python3 -B build_view.py` after regenerating the report. This regenerates `index.html` from the template, both reports, example data and local scripts.
 
 ## Check your own saved data
 

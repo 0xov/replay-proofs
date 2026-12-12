@@ -1,20 +1,22 @@
 # Replay proofs
 
+[**Open the interactive demos**](https://0xov.github.io/replay-proofs/) · [Funding stress test](https://0xov.github.io/replay-proofs/funding-replay/#stress) · [Check a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed)
+
 What happens to an alert or a published score when one record goes missing? These two offline demonstrations let you change an input and independently reproduce the result.
 
 [Download both demos and their Python checks](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip). Extract the ZIP and open either folder’s `index.html` in a modern browser. Each page works by itself, without a server, wallet or account.
 
 ## [Funding Replay](funding-replay/)
 
-One missing dYdX record can invent a jump or hide two opposing moves. Test three markets and four thresholds with seven days of public Indexer data. The original data is complete. Each omission is simulated.
+One missing dYdX record can invent a jump or hide two opposing moves. Test three markets and four thresholds with the original week of public Indexer data, then compare a [second week](funding-replay/HOLDOUT.md) and longer delays across 3,000 trials. The original data is complete. Each omission is simulated.
 
-[![Funding Replay showing a false alert at the 0.10 bp threshold](funding-replay/preview.png)](funding-replay/)
+[![Two weeks of controlled funding gaps and the effect on hourly alerts](funding-replay/preview.png)](funding-replay/)
 
 ## [Fixture Ledger](fixture-ledger/)
 
-The forecast stays fixed while a corrected match result changes the score. Try a missing forecast, conflicting publication records or a missing timestamp. Four fictional matches and unsigned Solana examples illustrate what a local check can establish.
+The forecast stays fixed while a corrected match result changes the score. Try a missing forecast, conflicting publication records or a missing timestamp. Review four fictional matches, inspect an [Ed25519 signature](fixture-ledger/SIGNED.md) and try to spot a missing forecast in a [blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind).
 
-[![Fixture Ledger showing original and corrected Brier losses for the same four forecasts](fixture-ledger/preview.png)](fixture-ledger/)
+[![Verifying the local Solana signature and matching its forecast digest](fixture-ledger/preview.png)](fixture-ledger/)
 
 ## Reproduce the results
 
@@ -22,6 +24,7 @@ From the extracted repository root, run the following with Python 3.9 or later. 
 
 ```sh
 python3 -B funding-replay/benchmark.py
+python3 -B funding-replay/holdout.py
 python3 -B -m unittest discover -s funding-replay -q
 python3 -B fixture-ledger/verify.py
 python3 -B -m unittest discover -s fixture-ledger -q

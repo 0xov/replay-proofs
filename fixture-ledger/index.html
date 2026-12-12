@@ -77,6 +77,86 @@ details{padding:0 16px;margin-top:14px}summary{font-size:14px}summary span{font-
 footer.flex{flex-direction:column;align-items:stretch}.note{font-size:12px}
 }
 @media(max-width:370px){.brand{font-size:18px}.mId,.strip,summary span{display:none}.panel{padding:14px 12px}#change{align-items:start;flex-direction:column}.meta{font-size:8px}.rail strong{font-size:29px}.kicker{font-size:10px}}
+
+[hidden]{display:none!important}
+.modebar{display:flex;align-items:center;justify-content:center;gap:4px}
+.modebar button{border-radius:6px;padding:10px 14px;font-size:14px;font-weight:650;color:#d6e3f0;white-space:nowrap}
+.modebar button:hover{background:#244a6d}
+.modebar button[aria-pressed=true]{background:#ffe2a1;color:#09233b}
+.modebar svg{vertical-align:-3px;width:16px;height:16px;margin-right:7px}
+.brand{flex-shrink:0;justify-content:flex-start}
+nav{padding:15px 0}
+.notice{font-size:14px;line-height:1.55;color:#455c73;margin:12px 0}
+.aux{min-width:0}.aux .hero{padding-bottom:31px}
+.summary-board{background:#07192b;border:1px solid #314e67;border-radius:9px;padding:16px 21px}
+.summary-board .flex{padding:5px 0}.summary-board .flex+.flex{border-top:1px solid #314e67;margin-top:6px;padding-top:12px}
+.summary-board span,.summary-board .label{color:#c6d5e2}
+.summary-board strong{color:var(--gold);font:700 17px/1.4 var(--mono);text-align:right}
+.summary-board p{font-size:14px;line-height:1.5;color:#daebf8}
+.summary-board strong[data-ok="false"]{color:#ffbbaa}
+.summary-board strong[data-ok="true"]{color:#8de4c8}
+#signed-view .columns{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
+#signed-view h3{margin:17px 0 6px}
+#signed-view ul{padding:0}
+#signed-view li{padding:12px 0;gap:6px}
+#signed-view li span{font-size:14px}
+#signed-view .status{margin-top:16px}
+#signed-view .status p{font-size:14px}
+#signed-view .status[data-state=warn]{color:#684606}
+#signed-view code{font-size:14px;letter-spacing:.3px;word-break:break-all;margin:5px 0 10px;line-height:1.42}
+#signed-view mark{background:#ffc3ae;color:#651f05;border-radius:2px}
+#signed-view .kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions button,.primary{border-radius:6px;padding:11px 14px;line-height:1.45;font-size:14px;font-weight:650;color:var(--navy);border:1px solid #b9c9d8}
+.actions button:hover,.actions button:focus{border-color:#214967}
+.actions button[aria-pressed=true],.primary{background:var(--navy);border-color:var(--navy);color:white}
+.primary:enabled:hover{background:#194c7b}
+#sig-restore{font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:#194f73}
+#sig-restore:disabled{visibility:hidden}
+#sig-payload{padding-bottom:1px}
+#start-panel{display:flex;align-items:center;gap:22px;justify-content:space-between}
+#start-panel .notice{margin-bottom:0;max-width:790px}
+#start-panel .primary{flex-shrink:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+#blind-view .panel{margin-bottom:14px}
+.compare h3{margin-bottom:8px;font-size:14px}
+.compare li,.compare button{display:flex;align-items:center;width:100%;padding:13px 14px;gap:13px;font-size:15px;font-weight:550;line-height:1.4;text-align:left;border-radius:6px}
+.compare button{margin:0 0 6px;border:1px solid #bfcedd;color:var(--ink)}
+.compare button:enabled:hover,.compare button:focus-visible{background:#f1f7fd;border-color:var(--ink)}
+.compare li{margin-bottom:6px;border:1px solid #eef3f6;background:#eef3f6}
+.compare .choice,.compare .forecast-p{font:700 13px/1.3 var(--mono);color:#335772}
+.compare .forecast-p{margin-left:auto}
+.compare ul{padding:0}
+.compare button:disabled{color:var(--soft)}
+.compare button:disabled[data-truth=true]{border-color:var(--good);background:#e2f4ed;color:#065038}
+.compare button:disabled[data-answer=true][data-truth=false]{border-color:#bb472e;color:#923522;background:#ffebe5}
+#blind-outcome{margin-top:13px}
+#blind-outcome b{font-size:16px}#blind-outcome p{font-size:14px}
+#review-list button:last-child{font-weight:650;justify-content:center;background:#edf2f5;border-color:#dae3e9}
+#review-list button:enabled:last-child{background:var(--navy);color:white}
+#review-list button:enabled:last-child:hover{background:#194c7b}
+#review-list button:last-child[data-truth=true]{color:#065038;border-color:var(--good);background:#e2f4ed}
+#blind-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;margin:14px 0 0}
+#blind-title:focus,#blind-outcome:focus{outline:none}
+#blind-intro p{margin-top:9px}
+@media(max-width:1050px){.modebar button{padding:10px;font-size:13px}.meta b{display:none}.meta span{display:block}.brand{font-size:23px}.actions button{font-size:13px;padding:10px}.summary-board{padding:13px 16px}}
+@media(max-width:930px){.modebar svg{display:none}.modebar button{padding:10px 9px}.summary-board strong{font-size:15px}.hero .summary-board span{font-size:13px}.actions{gap:5px}}
+@media(max-width:860px){nav{display:grid;grid-template-columns:1fr auto;gap:10px}.modebar{grid-area:2/1/3/3;justify-content:start}.modebar button{flex:1;background:var(--pitch)}.modebar svg{display:inline-block}#signed-view .columns{grid-template-columns:1fr}.meta b,.meta span{display:inline}.compare li,.compare button{padding:11px 10px;gap:9px;font-size:14px}#start-panel{align-items:start;flex-direction:column;gap:16px}}
+@media(max-width:700px){
+ .hero{padding-top:18px}.modebar svg{display:none}.modebar button{font-size:12px;line-height:1.22;white-space:normal;height:43px;padding:4px 6px}.meta span{display:block}.meta b{display:none}.brand{font-size:21px}
+ .summary-board{padding:10px 14px}.summary-board .flex{padding:3px 0}.summary-board .flex+.flex{padding-top:8px}.summary-board p{font-size:13px}
+ .aux p.notice{font-size:13px}#signed-view .kicker{font-size:10px}#signed-view code{font-size:12px;padding:9px}
+ .actions{display:grid;grid-template-columns:1fr 1fr 1fr}.actions button{font-size:12px;padding:7px 4px;min-height:46px}
+ #signed-view .status p,#signed-view li span{font-size:13px}
+ .compare{gap:8px}.compare li,.compare button{font-size:12px;gap:3px;min-height:64px;padding:8px 6px;flex-direction:column;align-items:start;justify-content:center;line-height:1.3}
+ .compare button:last-child{min-height:46px;align-items:center;text-align:center}
+ .compare li{align-items:start}.compare .choice,.compare .forecast-p{font-size:11px;margin-left:0}.compare h3{font-size:12px}
+ .compare .teams{display:flex;flex-direction:column}.compare .vs{display:none}.compare .away-label{font-size:11.5px;font-weight:400}
+ #blind-actions{justify-content:stretch}#blind-actions button{flex:1;font-size:13px;padding:10px 7px}
+ #start-panel .primary{width:100%}
+}
+@media(max-width:370px){.brand{font-size:18px}.modebar button{font-size:11px}.panel h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -84,9 +164,14 @@ footer.flex{flex-direction:column;align-items:stretch}.note{font-size:12px}
  <div class="wrap">
   <nav aria-label="Demo information">
     <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" width="29" height="33" fill="none"><path d="M2 2H30V19Q29 27 16 34Q3 27 2 19Z" stroke="#ffd36a" stroke-width="2.3"/><path d="M7 7H25L22 12H7ZM7 15H20L17 20H7ZM8 23H15L13 27Z" fill="#ffd36a"/></svg>Fixture Ledger</div>
-    <div class="meta"><span>Offline demo</span><b> &nbsp; / &nbsp; </b> Simulated Solana</div>
+    <div class="modebar" role="group" aria-label="Choose an exercise">
+     <button id="show-replay" aria-controls="replay-view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18 M7 8V17"/></svg>Score replay</button>
+     <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Verify a signature</button>
+     <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Try a blind review</button>
+    </div>
+    <div class="meta"><span>Offline demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Simulated Solana</span></div>
   </nav>
-  <div class="hero">
+  <div class="hero" id="replay-hero">
    <svg class="pitch" viewBox="0 0 600 380" width="575" aria-hidden="true" fill="none" stroke="#a9c4df" stroke-width="2"><path d="M8 8H592V372H8ZM300 8V372M8 82H98V298H8M592 82H502V298H592M592 145H553V235H592M8 145H47V235H8M98 148A53 53 0 0 1 98 232M502 148A53 53 0 0 0 502 232"/><circle cx="300" cy="190" r="56"/><circle cx="300" cy="190" r="4"/></svg>
    <div><p class="eyebrow">Forecast replay &nbsp; / &nbsp; Four fictional matches</p><h1>The result changed.<br><em>Did the forecast?</em></h1></div>
    <div class="board">
@@ -97,9 +182,31 @@ footer.flex{flex-direction:column;align-items:stretch}.note{font-size:12px}
     <p class="legend" id="legend">Mean Brier loss · Lower is better</p>
    </div>
   </div>
+
+  <div class="hero" id="signed-hero" hidden>
+    <div>
+     <p class="eyebrow">Solana Memo &nbsp; / &nbsp; Offline test key</p>
+     <h1>What did the key<br><em>actually sign?</em></h1>
+    </div>
+    <div class="summary-board">
+      <div class="flex"><span>Ed25519 signature</span><strong id="sig-summary">Checking…</strong></div>
+      <div class="flex"><span>Forecast digest</span><strong id="hash-summary">Checking…</strong></div>
+      <div class="flex"><span>On-chain publication time</span><strong>Unknown</strong></div>
+    </div>
+  </div>
+  <div class="hero" id="blind-hero" hidden>
+   <div>
+    <p class="eyebrow">Independent review &nbsp; / &nbsp; Fictional fixtures</p>
+    <h1>Can you spot<br><em>a missing match?</em></h1>
+   </div>
+   <div class="summary-board">
+    <p>Match each scheduled game to a forecast. The order may differ. Choose the missing game, or mark the record complete if every game is present.</p>
+   </div>
+  </div>
  </div>
 </header>
 <main>
+ <div id="replay-view">
  <div class="columns">
   <section class="panel">
    <div class="flex"><h2>Match scorecard</h2><span class="kicker" id="count"></span></div>
@@ -126,8 +233,182 @@ footer.flex{flex-direction:column;align-items:stretch}.note{font-size:12px}
   </div>
  </details>
  <footer class="flex"><p class="note">All matches and Solana receipts are simulated. No transaction was sent. Local checks cannot prove publication time or result accuracy. Replacing all inputs and checkpoints could defeat them.</p><button id="export" class="download" disabled>Download record ↓</button></footer>
+ </div>
+
+ <div class="aux" id="signed-view" hidden>
+  <div class="columns">
+   <section class="panel">
+    <div class="flex"><h2>Signed example</h2><button id="sig-restore">Restore</button></div>
+    <p class="notice">A one-time test key signed a Solana message containing the forecast’s SHA-256 digest. Change the forecast or the message and watch which checks fail.</p>
+    <div class="actions" role="group" aria-label="Signature tests">
+     <button id="sig-original" aria-pressed="true">Original</button>
+     <button id="sig-edit" aria-pressed="false">Edit forecast</button>
+     <button id="sig-byte" aria-pressed="false">Alter one byte</button>
+    </div>
+    <div id="sig-payload">
+     <h3 class="kicker">Digest in the memo</h3><code id="read-digest"></code>
+     <h3 class="kicker">Recomputed forecast digest</h3><code id="test-digest"></code>
+     <p class="note" id="sig-change"></p>
+    </div>
+   </section>
+   <section class="panel">
+    <h2>Verification</h2>
+    <div class="status" id="sig-state" role="status"><b id="sig-title" class="flag"></b><p id="sig-text"></p></div>
+    <ul id="sig-checks" aria-label="Signed message checks"></ul>
+    <p class="notice">The message contains an all-zero blockhash. It was never broadcast. Its signature alone cannot establish a submission before kickoff.</p>
+   </section>
+  </div>
+  <details>
+   <summary>Inspect the signed message <span>Ed25519</span></summary>
+   <div class="evidence">
+    <p>Web Crypto checks a 64-byte signature against the exact 188-byte message and the embedded test public key. The signed memo commits to the forecast only. Scores and corrections belong to the separate replay.</p>
+    <pre id="sig-record" tabindex="0" aria-label="Signature check data"></pre>
+   </div>
+  </details>
+  <footer class="note">This example verifies a local test signature. It does not authenticate a real person or prove that the forecast was published on Solana.</footer>
+ </div>
+ <div class="aux" id="blind-view" hidden>
+  <section class="panel" id="start-panel">
+   <div>
+    <h2>Review a fresh schedule</h2>
+    <p class="notice">Each round draws four or five fictional matches. You’ll see the schedule and a shuffled forecast record, with at most one omission. Your first choice ends the round.</p>
+    <p class="notice">Timing starts when you begin and includes time away from this page. There’s no time limit. You can download your own answer after each round.</p>
+   </div>
+   <button id="begin-review" class="primary">Begin review →</button>
+  </section>
+  <section class="panel" id="blind-round" hidden>
+   <div class="flex"><h2 tabindex="-1" id="blind-title">Which match is missing?</h2></div>
+   <div class="compare">
+    <div><h3>Schedule · choose one</h3><div id="review-list" role="group" aria-label="Select the omitted match or a complete record"></div></div>
+    <div><h3>Record · home win %</h3><ul id="review-forecasts" aria-label="Forecasts submitted"></ul></div>
+   </div>
+   <div class="status" id="blind-outcome" role="status" tabindex="-1" hidden>
+    <b id="blind-verdict"></b><p id="blind-result"></p>
+   </div>
+   <div id="blind-actions" hidden><button id="review-export" class="download">Download trial ↓</button><button id="again" class="primary">New round →</button></div>
+  </section>
+  <p class="note">Your answers stay in this browser tab. No telemetry, cookies or identifiers. The optional JSON contains the fictional task, first answer, outcome and elapsed time. Each new round replaces the last.</p>
+ </div>
  <noscript>Enable JavaScript to replay the local data.</noscript>
 </main>
+<script>
+// Verify only the narrow, offline Fixture Ledger profile. No wallet or RPC access.
+(() => {
+  'use strict';
+  const KIND = 'fixture-ledger-local-v1';
+  const PUBLISHER = '8TRRh3fkyw1Dt7cxXRXbmKSW1dHFqgA5CXm2Pj13ve36';
+  const PROGRAM = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
+  const PREFIX = 'forecast:v1:sha256:';
+  const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  const isNode = typeof module !== 'undefined' && !!module.exports;
+  const subtle = globalThis.crypto?.subtle || (isNode && require('node:crypto').webcrypto.subtle);
+
+  function base58(bytes) {
+    let n = 0n, result = '';
+    for (const b of bytes) n = 256n * n + BigInt(b);
+    while (n) {
+      result = alphabet[Number(n % 58n)] + result;
+      n /= 58n;
+    }
+    for (const b of bytes) {
+      if (b !== 0) break;
+      result = '1' + result;
+    }
+    return result;
+  }
+
+  function decode(input, size) {
+    if (typeof input !== 'string' || input.length !== Math.ceil(size / 3) * 4)
+      throw Error('invalid length');
+    const raw = atob(input);
+    if (raw.length !== size || btoa(raw) !== input) throw Error('noncanonical base64');
+    return Uint8Array.from(raw, ch => ch.charCodeAt(0));
+  }
+
+  // The bundled manifest uses only printable ASCII, arrays, records and safe integers.
+  function canonical(v) {
+    if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+    if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype)
+      return '{' + Object.keys(v).sort().map(k => canonical(k) + ':' + canonical(v[k])).join(',') + '}';
+    if (Number.isSafeInteger(v) || (typeof v === 'string' && /^[ -~]*$/.test(v)))
+      return JSON.stringify(v);
+    throw Error('outside fixture profile');
+  }
+
+  async function verify(fixture, manifest) {
+    const result = {ok:false, code:'INVALID_MESSAGE', publisher:'', programId:'', memo:'',
+                    signatureValid:null, manifestMatches:null, messageBytes:0};
+    const reject = code => ({...result,code});
+    let message, signature, canonicalBytes;
+    try {
+      if (fixture.profile !== KIND || Object.keys(fixture).sort().join(',') !==
+        'messageBase64,profile,publisher,signatureBase64') return result;
+      message = decode(fixture.messageBase64, 188);
+      result.messageBytes = message.length;
+      signature = decode(fixture.signatureBase64, 64);
+      // Legacy header [one signer, zero read-only signers, one read-only unsigned]
+      // followed by compact account count 2, payer, Memo program and dummy blockhash.
+      if (!([1,0,1,2].every((v,i) => message[i] === v))) return result;
+      result.publisher = base58(message.slice(4,36));
+      result.programId = base58(message.slice(36,68));
+      if (result.publisher !== PUBLISHER || fixture.publisher !== PUBLISHER)
+        return reject('WRONG_PUBLISHER');
+      if (result.programId !== PROGRAM || message.slice(68,100).some(Boolean)) return result;
+      // Exactly one instruction, program index 1, one signer at index 0, 83 data bytes.
+      if (!([1,1,1,0,83].every((v,i) => message[100+i] === v))) return result;
+      result.memo = String.fromCharCode(...message.slice(105));
+      if (!/^forecast:v1:sha256:[0-9a-f]{64}$/.test(result.memo)) return result;
+      canonicalBytes = new TextEncoder().encode(canonical(manifest));
+    } catch { return result; }
+
+    if (!subtle) return reject('UNAVAILABLE');
+    try {
+      const digest = new Uint8Array(await subtle.digest('SHA-256', canonicalBytes));
+      const hex = Array.from(digest, b => b.toString(16).padStart(2,'0')).join('');
+      result.manifestMatches = result.memo === PREFIX + hex;
+      const key = await subtle.importKey('raw', message.slice(4,36), 'Ed25519', false, ['verify']);
+      result.signatureValid = await subtle.verify('Ed25519', key, signature, message);
+    } catch { return reject('UNAVAILABLE'); }
+    if (!result.signatureValid) return reject('INVALID_SIGNATURE');
+    if (!result.manifestMatches) return reject('DIGEST_MISMATCH');
+    return {...result, ok:true, code:'PASS'};
+  }
+
+  function corrupt(fixture, target) {
+    const out = {...fixture};
+    if (target === 'publisher') {
+      out.publisher = '1' + out.publisher.slice(1);
+    } else if (target === 'signature' || target === 'message') {
+      const field = target + 'Base64';
+      const bytes = decode(out[field], target === 'signature' ? 64 : 188);
+      if (target === 'signature') bytes[0] ^= 1;
+      else bytes[187] = bytes[187] === 48 ? 49 : 48;
+      out[field] = btoa(String.fromCharCode(...bytes));
+    } else throw Error('unknown corruption case');
+    return out;
+  }
+
+  const api = Object.freeze({verify, corrupt});
+  if (isNode) {
+    module.exports = api;
+    if (require.main === module) {
+      const path = require('node:path');
+      const fs = require('node:fs');
+      const read = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
+      const main = async () => {
+        const [file=path.join(__dirname,'signed.json'), source=path.join(__dirname,'manifest.json')] =
+          process.argv.slice(2);
+        const result = await verify(read(file), read(source));
+        console.log('OFFLINE TEST KEY | zero blockhash | no chain timestamp');
+        console.log(JSON.stringify(result, null, 2));
+        process.exitCode = result.ok ? 0 : result.code === 'UNAVAILABLE' ? 2 : 1;
+      };
+      main().catch(() => { console.error('Invalid local input.'); process.exitCode = 1; });
+    }
+  } else globalThis.FixtureSignature = api;
+})();
+
+</script>
 <script>
 'use strict';
 const source={"events":[{"id":"M1","score":[3,1]},{"id":"M2","score":[1,2]},{"id":"M3","score":[1,1]},{"id":"M4","score":[1,2]},{"id":"M4","reason":"Synthetic source transposed the two scores.","replaces":4,"score":[2,1]}],"manifest":{"declared_cutoff_utc":"2030-04-02T12:00:00Z","fixtures":[{"away":"Copper Ridge","home":"Amber Pine","home_win":800,"id":"M1"},{"away":"Flint Meadow","home":"Cedar Quay","home_win":300,"id":"M2"},{"away":"Coral Birch","home":"Juniper Vale","home_win":600,"id":"M3"},{"away":"Indigo Dune","home":"Silver Elm","home_win":700,"id":"M4"}],"model":"synthetic-baseline-v1","rule":"brier-home-win-permille-v1","version":1},"pins":{"memo":"forecast:v1:sha256:ad72d5d4a79cec627f481c1dc4d7b15e319919cc50307bba02e4af511ab74980","result_revisions":["21ee8de821cbdbfa31fc700898cb8534d872df45d7e10a50a70b0b99d4ecf3e0","9d88cfbe5a400518a4108c6d0a25ee45858de258e1f71b987e1da0fdaf6f5e14","6d8a94191a1adf0db8619ae31ef04e7590194a7087a32e7ccf5aba10a0a8617a","bec8acdc561db820024d25029a57ea4d62ef1456a5101bc98ef1dab5487e5a47","868a5f21f657849bd888bd463603a210796d5a20d567fd83c46fbee904cb2446"]},"receipts":[{"getSignatureStatuses":{"result":{"value":[{"confirmationStatus":"finalized","err":null,"slot":8123}]}},"getTransaction":{"result":{"blockTime":1901360700,"meta":{"err":null},"slot":8123,"transaction":{"message":{"accountKeys":[{"pubkey":"SIMULATED_PUBLISHER","signer":true,"writable":true},{"pubkey":"MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr","signer":false,"writable":false}],"instructions":[{"parsed":"forecast:v1:sha256:ad72d5d4a79cec627f481c1dc4d7b15e319919cc50307bba02e4af511ab74980","program":"spl-memo","programId":"MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"}]},"signatures":["SIMULATED_TX_1"]}}},"signature":"SIMULATED_TX_1"}],"schedule":{"fixtures":[{"away":"Copper Ridge","home":"Amber Pine","id":"M1","kickoff":1901362500},{"away":"Flint Meadow","home":"Cedar Quay","id":"M2","kickoff":1901364300},{"away":"Coral Birch","home":"Juniper Vale","id":"M3","kickoff":1901366100},{"away":"Indigo Dune","home":"Silver Elm","id":"M4","kickoff":1901367900}],"publisher":"SIMULATED_PUBLISHER"}};
@@ -383,12 +664,189 @@ get('reset').onclick=()=>{revision='corrected';replay('PASS')};
 for(const key of ['initial','corrected'])get(key).onclick=()=>{
  revision=key;get('reset').disabled=key==='corrected';draw();
 };
-get('export').onclick=()=>{
- const blob=new Blob([JSON.stringify(current,null,2)+'\n'],{type:'application/json'});
- const a=document.createElement('a');a.download='fixture-ledger-'+current.example.toLowerCase()+'.json';
+function download(data,name){
+ const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+ const a=document.createElement('a');a.download=name;
  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-};
+}
+get('export').onclick=()=>download(current,'fixture-ledger-'+current.example.toLowerCase()+'.json');
 replay('PASS');
+
+// Exercise 2 uses the signed test message, independent of all simulated RPC receipts.
+const signedFixture={"messageBase64":"AQABAm7GhxpDdo0TXCKD6JnmSVU88rnmKQGDZxAkC7QU0iGVBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQBTZm9yZWNhc3Q6djE6c2hhMjU2OmFkNzJkNWQ0YTc5Y2VjNjI3ZjQ4MWMxZGM0ZDdiMTVlMzE5OTE5Y2M1MDMwN2JiYTAyZTRhZjUxMWFiNzQ5ODA=","profile":"fixture-ledger-local-v1","publisher":"8TRRh3fkyw1Dt7cxXRXbmKSW1dHFqgA5CXm2Pj13ve36","signatureBase64":"830F1ARXFQCB+IIDrQfcrqvm4safePXSsAhzNYuMZVlwQuzwIimMg/gztZrZtQChSCvrTRS6Thr4AIdVPACkAA=="};
+const explanations={
+ PASS:['Signature and digest match','The test key signed this exact message. Its memo contains the digest of the current forecast.'],
+ DIGEST_MISMATCH:['Forecast changed','The signature still verifies for the original message. The edited forecast produces a different digest.'],
+ INVALID_SIGNATURE:['Signature invalid','The original signature no longer verifies the altered message. The digest in its memo also differs.'],
+ WRONG_PUBLISHER:['Unexpected key','The public key differs from the pinned test publisher.'],
+ INVALID_MESSAGE:['Invalid message','The message does not match the format used in this example.'],
+ UNAVAILABLE:['Check unavailable','Open this file in a modern browser with Ed25519 support in Web Crypto, or use the offline Node verifier.']
+};
+let signedRun=0,signatureCase='original';
+function showSummary(id,value,yes,no){
+ const target=get(id);
+ target.textContent=value==null?'Unknown':value?yes:no;
+ target.dataset.ok=String(value);
+}
+function compareDigest(id,value,reference){
+ const line=get(id);line.replaceChildren();
+ if(!value){line.textContent='Unavailable';return}
+ let part=null;
+ for(let n=0;n<value.length;n++){
+  const differs=reference&&reference[n]!==value[n];
+  const tag=differs?'MARK':'SPAN';
+  if(part?.tagName!==tag)part=add(line,tag.toLowerCase());
+  part.textContent+=value[n];
+ }
+}
+async function signatureReplay(key){
+ const request=++signedRun;
+ signatureCase=key;
+ for(const k of ['original','edit','byte'])get('sig-'+k).setAttribute('aria-pressed',String(key===k));
+ get('sig-restore').disabled=key==='original';
+ const forecast=copy(source.manifest);
+ let signed=copy(signedFixture);
+ if(key==='edit')forecast.fixtures[0].home_win=990;
+ let proof,recomputed='';
+ try{
+  if(key==='byte')signed=FixtureSignature.corrupt(signedFixture,'message');
+  proof=await FixtureSignature.verify(signed,forecast);
+  if(globalThis.crypto?.subtle)recomputed=await hash(forecast);
+ }catch{
+  proof={code:'UNAVAILABLE',ok:false,signatureValid:null,manifestMatches:null};
+ }
+ if(request!==signedRun)return;
+ const extracted=proof.memo?.startsWith(prefix)?proof.memo.slice(prefix.length):'';
+ compareDigest('read-digest',extracted,recomputed);
+ compareDigest('test-digest',recomputed,extracted);
+ showSummary('sig-summary',proof.signatureValid,'Valid','Invalid');
+ showSummary('hash-summary',proof.manifestMatches,'Match','Mismatch');
+ get('sig-change').textContent={
+  original:'All four probabilities are unchanged. Amber Pine’s home-win forecast is 80%.',
+  edit:'Amber Pine changed from 80% to 99%. The signed message and signature are untouched.',
+  byte:'Only the last memo character changed. The forecast and signature are untouched.'
+ }[key];
+ const [title,detail]=explanations[proof.code]||explanations.INVALID_MESSAGE;
+ const state=get('sig-state');
+ state.dataset.state=proof.ok?'pass':proof.code==='UNAVAILABLE'?'warn':'bad';
+ state.dataset.code=proof.code;
+ get('sig-title').textContent=title;
+ get('sig-text').textContent=detail;
+ const checks=get('sig-checks');checks.replaceChildren();
+ for(const [label,answer] of [
+   ['Pinned publisher key',proof.publisher?proof.publisher===signedFixture.publisher:null],
+   ['Ed25519 signature',proof.signatureValid],
+   ['Memo matches forecast',proof.manifestMatches],
+   ['On-chain publication time',null]
+ ]){
+  const row=add(checks,'li');row.dataset.state=answer==null?'warn':answer?'pass':'bad';
+  add(row,'i');add(row,'span','',label);add(row,'b','',answer==null?'Unknown':answer?'Pass':'Fail');
+ }
+ get('sig-record').textContent=JSON.stringify({offline:true,publicationTime:null,verification:proof,recomputedDigest:recomputed||null,signed,forecast},null,2);
+}
+for(const k of ['original','edit','byte'])get('sig-'+k).onclick=()=>signatureReplay(k);
+get('sig-restore').onclick=()=>signatureReplay('original');
+
+// Exercise 3 never loads an answer key until a participant commits their first choice.
+const clubs=['Beacon Cove','Raven Moor','Cascade Hill','Bay Alder','Cobalt Glen','Canyon Peak','Harvest Bay','White Cedar','Fox Valley','Birch Downs','Eagle Point','Frost Ridge'];
+const pick=n=>Math.floor(Math.random()*n);
+function shuffle(items){
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){
+  const j=pick(i+1);[out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+function makeTask(){
+ const pool=shuffle(clubs),count=4+pick(2);
+ const schedule=Array.from({length:count},(_,i)=>({code:'ABCDE'[i],home:pool[2*i],away:pool[2*i+1]}));
+ const order=shuffle(schedule);
+ const record=order.slice(0,count-pick(2)).map(({home,away})=>({home,away,homeWinPercent:20+5*pick(13)}));
+ return {question:'Which scheduled match is missing from the forecast record, if any?',schedule,record};
+}
+function teamPair(el,game){
+ const names=add(el,'span','teams');
+ add(names,'span','',game.home);add(names,'span','vs',' vs ');add(names,'span','away-label',game.away);
+}
+let activeReview=null;
+function startReview(){
+ const task=makeTask();
+ const session={task,answer:null};
+ activeReview=session;
+ const choices=get('review-list'),record=get('review-forecasts');
+ choices.replaceChildren();record.replaceChildren();
+ for(const game of task.schedule){
+  const choose=add(choices,'button');
+  choose.dataset.code=game.code;
+  choose.setAttribute('aria-label',game.code+' · '+game.home+' vs '+game.away);
+  add(choose,'span','choice',game.code); teamPair(choose,game);
+ }
+ add(choices,'button','','Record complete').dataset.code='COMPLETE';
+ for(const button of choices.children)button.onclick=()=>finishReview(session,button.dataset.code);
+ for(const game of task.record){
+  const row=add(record,'li');
+  row.setAttribute('aria-label',game.home+' vs '+game.away+', '+game.homeWinPercent+'% home win');
+  teamPair(row,game);add(row,'span','forecast-p',game.homeWinPercent+'%');
+ }
+ get('start-panel').hidden=true;get('blind-round').hidden=false;
+ get('blind-outcome').hidden=true;get('blind-actions').hidden=true;
+ get('blind-verdict').textContent='';get('blind-result').textContent='';
+ get('blind-title').textContent='Which match is missing?';
+ get('blind-title').focus({preventScroll:true});
+ get('blind-title').scrollIntoView({block:'nearest'});
+ session.start=performance.now();
+}
+function finishReview(session,answer){
+ if(session!==activeReview||session.answer!==null)return;
+ const elapsedMs=Math.max(0,Math.round(performance.now()-session.start));
+ session.answer=answer;
+ const {task}=session;
+ const missing=task.schedule.find(g=>!task.record.some(r=>g.home===r.home&&g.away===r.away));
+ const truth=missing?missing.code:'COMPLETE';
+ const correct=truth===answer;
+ session.result={
+  format:'fixture-ledger-blind-review-v1',fictional:true,task,firstAnswer:answer,
+  expectedAnswer:truth,correct,elapsedMs
+ };
+ for(const option of get('review-list').children){
+  option.disabled=true;
+  option.dataset.answer=String(option.dataset.code===answer);
+  option.dataset.truth=String(option.dataset.code===truth);
+ }
+ const outcome=get('blind-outcome');
+ get('blind-title').textContent='Review complete';
+ get('blind-verdict').textContent=(correct?'Correct':'Incorrect')+' · '+(elapsedMs/1000).toFixed(2)+' seconds';
+ const picked=answer==='COMPLETE'?'a complete record':'match '+answer;
+ const finding=missing?'Match '+missing.code+' ('+missing.home+' vs '+missing.away+') is absent.':'Every scheduled match appears in the record.';
+ get('blind-result').textContent='You chose '+picked+'. '+finding;
+ outcome.dataset.state=correct?'pass':'bad';outcome.hidden=false;
+ get('blind-actions').hidden=false;
+ outcome.focus({preventScroll:true});
+ outcome.scrollIntoView({block:'nearest'});
+}
+get('begin-review').onclick=startReview;
+get('again').onclick=startReview;
+get('review-export').onclick=()=>{
+ if(activeReview?.result)download(activeReview.result,'fixture-ledger-blind-review.json');
+};
+const exercises={replay:'Simulated Solana',signed:'Local signing',blind:'Fictional data'};
+function chooseExercise(){
+ const name=location.hash.slice(1);
+ const mode=Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
+ for(const k of Object.keys(exercises)){
+  const chosen=k===mode;
+  get('show-'+k).setAttribute('aria-pressed',String(chosen));
+  get(k+'-view').hidden=!chosen;
+  get(k+'-hero').hidden=!chosen;
+ }
+ get('scope').textContent=exercises[mode];
+ if(mode==='signed')signatureReplay(signatureCase);
+ window.scrollTo(0,0);
+}
+for(const k of Object.keys(exercises))get('show-'+k).onclick=()=>{location.hash=k};
+window.addEventListener('hashchange',chooseExercise);
+chooseExercise();
+
 </script>
 </body>
 </html>

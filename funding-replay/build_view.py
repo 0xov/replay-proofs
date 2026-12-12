@@ -1,17 +1,26 @@
-"""Refresh the browser's self-contained data block after running benchmark.py."""
+"""Embed both weeks and the local file reader in one portable web page."""
 from pathlib import Path
 import hashlib
 import json
 
 root = Path(__file__).resolve().parent
-source = (root / "evidence.json").read_bytes()
-report = json.loads(source)
-assert report["schema"] == 2
-data = dict(sha256=hashlib.sha256(source).hexdigest(),
-            rows={m: obj["rows"] for m, obj in report["markets"].items()})
-encoded = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
-target = root / "index.html"
-start = '<script type="application/json" id="data">'
-prefix, rest = target.read_text().split(start)
-_, suffix = rest.split('</script>', 1)
-target.write_text(prefix + start + encoded + '</script>' + suffix)
+reference = (root / "evidence.json").read_bytes()
+holdout = (root / "holdout.json").read_bytes()
+report = json.loads(reference)
+study = json.loads(holdout)
+if report["schema"] != 2 or study["schema"] != 3:
+    raise ValueError("Unsupported source data")
+data = dict(sha256=hashlib.sha256(reference).hexdigest(),
+            holdoutSha=hashlib.sha256(holdout).hexdigest(),
+            rows={m: obj["rows"] for m, obj in report["markets"].items()},
+            prior={m: obj["rows"] for m, obj in study["windows"]["holdout"]["markets"].items()},
+            example=json.loads((root/"funding.json").read_bytes()))
+source = (root/"view.template.html").read_text()
+for tag, value in (("DATA", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")),
+                   ("INSPECT", (root/"inspect.js").read_text()),
+                   ("LAB", (root/"lab.js").read_text())):
+    token = "@@" + tag + "@@"
+    if source.count(token) != 1:
+        raise ValueError(token)
+    source = source.replace(token, value)
+(root/"index.html").write_text(source)
