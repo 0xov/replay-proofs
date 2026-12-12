@@ -2,10 +2,14 @@
 
 [**Open Fixture Ledger**](https://0xov.github.io/replay-proofs/fixture-ledger/) · [Verify a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Take a blind test](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
 
+**One real Devnet receipt.** [Inspect the signed forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#signed), then select **Check live status** to compare the saved transaction bytes with Solana’s public Devnet RPC. [Explorer](https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet) shows the Memo transaction in slot 532239333. The predictions are fictional.
+
+This optional lookup contacts `api.devnet.solana.com` with the public transaction ID, cluster and slot queries. The RPC operator can see your IP address. Edits and review answers stay in your tab. The page makes no automatic RPC calls. A network failure leaves current status unconfirmed.
+
 ### Three ways to review a forecast
 
 - **Score replay** checks what happens when the source corrects a result. It uses synthetic receipt data in 16 scenarios.
-- **Verify a signature** tests a real Ed25519 signature on a local Solana-format message. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the local signature check](SIGNED.md) or [inspect a separately supplied Devnet receipt](DEVNET.md).
+- **Verify a signature** checks the original Ed25519 signature on the saved Devnet message in your browser. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the Devnet check](DEVNET.md) or [inspect a separate never-broadcast example](SIGNED.md).
 - **Blind review** randomizes a fictional schedule and a forecast sheet. Identify a missing match or mark the set complete. The first answer is locked before the explanation appears. You can export your own result. There is no collection service or participant counter.
 
 ### Score replay

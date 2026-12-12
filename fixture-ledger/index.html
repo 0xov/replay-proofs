@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.devnet.solana.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Fixture Ledger · Forecast replay</title>
 <style>
 :root{--navy:#0c243d;--gold:#ffd36a;--pitch:#143857;--ink:#122a43;--soft:#506579;--line:#d7e1e8;--good:#0b684e;--font:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -157,6 +158,14 @@ nav{padding:15px 0}
 }
 @media(max-width:370px){.brand{font-size:18px}.modebar button{font-size:11px}.panel h2{font-size:19px}}
 
+.anchor{display:grid;grid-template-columns:1fr auto;gap:9px 20px;align-items:center;margin-bottom:16px}
+.anchor h2{font-size:23px;letter-spacing:-.5px;margin:3px 0}
+.anchor .kicker{margin:0}.chainActions{display:flex;align-items:center;gap:18px}
+.chainActions a,.note a{color:#14496f;font-size:14px;text-underline-offset:3px;font-weight:600}
+#chain-out{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line);margin:0}
+#chain-out[data-result=verified]{color:#006648;font-weight:600}
+#chain-out[data-result=unconfirmed]{color:#864400}
+@media(max-width:750px){.anchor{grid-template-columns:1fr;gap:10px}.chainActions{justify-content:space-between;gap:5px;flex-wrap:wrap}.anchor h2{font-size:20px}.chainActions a,.chainActions button{font-size:13px}}
 </style>
 </head>
 <body>
@@ -169,7 +178,7 @@ nav{padding:15px 0}
      <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Verify a signature</button>
      <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Try a blind review</button>
     </div>
-    <div class="meta"><span>Offline demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Simulated Solana</span></div>
+    <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Simulated Solana</span></div>
   </nav>
   <div class="hero" id="replay-hero">
    <svg class="pitch" viewBox="0 0 600 380" width="575" aria-hidden="true" fill="none" stroke="#a9c4df" stroke-width="2"><path d="M8 8H592V372H8ZM300 8V372M8 82H98V298H8M592 82H502V298H592M592 145H553V235H592M8 145H47V235H8M98 148A53 53 0 0 1 98 232M502 148A53 53 0 0 0 502 232"/><circle cx="300" cy="190" r="56"/><circle cx="300" cy="190" r="4"/></svg>
@@ -185,13 +194,13 @@ nav{padding:15px 0}
 
   <div class="hero" id="signed-hero" hidden>
     <div>
-     <p class="eyebrow">Solana Memo &nbsp; / &nbsp; Offline test key</p>
+     <p class="eyebrow">Solana Memo &nbsp; / &nbsp; Devnet · Signed transaction</p>
      <h1>What did the key<br><em>actually sign?</em></h1>
     </div>
     <div class="summary-board">
       <div class="flex"><span>Ed25519 signature</span><strong id="sig-summary">Checking…</strong></div>
       <div class="flex"><span>Forecast digest</span><strong id="hash-summary">Checking…</strong></div>
-      <div class="flex"><span>On-chain publication time</span><strong>Unknown</strong></div>
+      <div class="flex"><span>Devnet slot</span><strong>532239333</strong></div>
     </div>
   </div>
   <div class="hero" id="blind-hero" hidden>
@@ -232,14 +241,22 @@ nav{padding:15px 0}
    <pre id="record" tabindex="0" aria-label="Full verification record"></pre>
   </div>
  </details>
- <footer class="flex"><p class="note">All matches and Solana receipts are simulated. No transaction was sent. Local checks cannot prove publication time or result accuracy. Replacing all inputs and checkpoints could defeat them.</p><button id="export" class="download" disabled>Download record ↓</button></footer>
+ <footer class="flex"><p class="note">The matches and receipts in this score replay are fictional. The separate <a href="#signed">Devnet signature</a> commits to the four predictions. It cannot authenticate match results.</p><button id="export" class="download" disabled>Download record ↓</button></footer>
  </div>
 
  <div class="aux" id="signed-view" hidden>
+  <section class="anchor panel">
+   <div><span class="kicker">Original transaction · Solana Devnet</span>
+   <h2>12 Dec 2026 · 10:53:39 UTC</h2>
+   <p class="note">Estimated block time · Slot 532239333 · Finalized when recorded</p></div>
+   <div class="chainActions"><a target="_blank" rel="noreferrer" href="https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet">Open Explorer ↗</a>
+   <button id="chain-read" class="primary">Check live status</button></div>
+   <p class="note" role="status" id="chain-out">Optional check queries Solana’s public Devnet RPC with the original transaction ID. Local edits stay in this tab.</p>
+  </section>
   <div class="columns">
    <section class="panel">
-    <div class="flex"><h2>Signed example</h2><button id="sig-restore">Restore</button></div>
-    <p class="notice">A one-time test key signed a Solana message containing the forecast’s SHA-256 digest. Change the forecast or the message and watch which checks fail.</p>
+    <div class="flex"><h2>Signed forecast</h2><button id="sig-restore">Restore</button></div>
+    <p class="notice">A test key signed the digest of four fictional forecasts. Change one prediction or alter the signed bytes and compare the two checks.</p>
     <div class="actions" role="group" aria-label="Signature tests">
      <button id="sig-original" aria-pressed="true">Original</button>
      <button id="sig-edit" aria-pressed="false">Edit forecast</button>
@@ -255,7 +272,7 @@ nav{padding:15px 0}
     <h2>Verification</h2>
     <div class="status" id="sig-state" role="status"><b id="sig-title" class="flag"></b><p id="sig-text"></p></div>
     <ul id="sig-checks" aria-label="Signed message checks"></ul>
-    <p class="notice">The message contains an all-zero blockhash. It was never broadcast. Its signature alone cannot establish a submission before kickoff.</p>
+    <p class="notice">The signature covers the memo. The block time comes from the network. Neither proves when readers could access the full forecast.</p>
    </section>
   </div>
   <details>
@@ -265,7 +282,7 @@ nav{padding:15px 0}
     <pre id="sig-record" tabindex="0" aria-label="Signature check data"></pre>
    </div>
   </details>
-  <footer class="note">This example verifies a local test signature. It does not authenticate a real person or prove that the forecast was published on Solana.</footer>
+  <footer class="note">The original transaction is on Devnet. All edits here are local. The blind review and score replay use fictional data. <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/DEVNET.md" target="_blank" rel="noreferrer">Reproduce from source ↗</a></footer>
  </div>
  <div class="aux" id="blind-view" hidden>
   <section class="panel" id="start-panel">
@@ -292,10 +309,14 @@ nav{padding:15px 0}
  <noscript>Enable JavaScript to replay the local data.</noscript>
 </main>
 <script>
-// Verify only the narrow, offline Fixture Ledger profile. No wallet or RPC access.
+// Verify only two fixed Fixture Ledger profiles offline. No wallet or RPC access.
 (() => {
   'use strict';
   const KIND = 'fixture-ledger-local-v1';
+  const DEVNET = 'fixture-ledger-devnet-v1';
+  const DEVNET_PUBLISHER = '8sD6G1SWqUKQHZECqc8hS54a4XkjfgErrg7QtfYUyXwe';
+  const DEVNET_SIGNATURE = '2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL';
+  const DEVNET_BLOCKHASH = 'Gey6PHuZEV5JozaN6VMmSU2iC1kCLo2iFAWsbfA4iK89';
   const PUBLISHER = '8TRRh3fkyw1Dt7cxXRXbmKSW1dHFqgA5CXm2Pj13ve36';
   const PROGRAM = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
   const PREFIX = 'forecast:v1:sha256:';
@@ -339,21 +360,26 @@ nav{padding:15px 0}
     const result = {ok:false, code:'INVALID_MESSAGE', publisher:'', programId:'', memo:'',
                     signatureValid:null, manifestMatches:null, messageBytes:0};
     const reject = code => ({...result,code});
-    let message, signature, canonicalBytes;
+    let message, signature, canonicalBytes, devnet;
     try {
-      if (fixture.profile !== KIND || Object.keys(fixture).sort().join(',') !==
+      const profile = fixture.profile;
+      devnet = profile === DEVNET;
+      const publisher = devnet ? DEVNET_PUBLISHER : PUBLISHER;
+      if ((!devnet && profile !== KIND) || Object.keys(fixture).sort().join(',') !==
         'messageBase64,profile,publisher,signatureBase64') return result;
       message = decode(fixture.messageBase64, 188);
       result.messageBytes = message.length;
       signature = decode(fixture.signatureBase64, 64);
       // Legacy header [one signer, zero read-only signers, one read-only unsigned]
-      // followed by compact account count 2, payer, Memo program and dummy blockhash.
+      // followed by compact account count 2, payer, Memo program and profile-specific blockhash.
       if (!([1,0,1,2].every((v,i) => message[i] === v))) return result;
       result.publisher = base58(message.slice(4,36));
       result.programId = base58(message.slice(36,68));
-      if (result.publisher !== PUBLISHER || fixture.publisher !== PUBLISHER)
+      if (result.publisher !== publisher || fixture.publisher !== publisher)
         return reject('WRONG_PUBLISHER');
-      if (result.programId !== PROGRAM || message.slice(68,100).some(Boolean)) return result;
+      const blockhash = message.slice(68,100);
+      if (result.programId !== PROGRAM) return result;
+      if (devnet ? base58(blockhash) !== DEVNET_BLOCKHASH : blockhash.some(Boolean)) return result;
       // Exactly one instruction, program index 1, one signer at index 0, 83 data bytes.
       if (!([1,1,1,0,83].every((v,i) => message[100+i] === v))) return result;
       result.memo = String.fromCharCode(...message.slice(105));
@@ -370,6 +396,11 @@ nav{padding:15px 0}
       result.signatureValid = await subtle.verify('Ed25519', key, signature, message);
     } catch { return reject('UNAVAILABLE'); }
     if (!result.signatureValid) return reject('INVALID_SIGNATURE');
+    if (devnet) {
+      const id = base58(signature);
+      if (id !== DEVNET_SIGNATURE) return reject('UNEXPECTED_TRANSACTION');
+      result.transactionId = id;
+    }
     if (!result.manifestMatches) return reject('DIGEST_MISMATCH');
     return {...result, ok:true, code:'PASS'};
   }
@@ -398,8 +429,11 @@ nav{padding:15px 0}
       const main = async () => {
         const [file=path.join(__dirname,'signed.json'), source=path.join(__dirname,'manifest.json')] =
           process.argv.slice(2);
-        const result = await verify(read(file), read(source));
-        console.log('OFFLINE TEST KEY | zero blockhash | no chain timestamp');
+        const fixture = read(file);
+        const result = await verify(fixture, read(source));
+        console.log(fixture.profile === DEVNET
+          ? 'OFFLINE DEVNET COPY | use verify_devnet.py for the current RPC status'
+          : 'OFFLINE TEST KEY | zero blockhash | no chain timestamp');
         console.log(JSON.stringify(result, null, 2));
         process.exitCode = result.ok ? 0 : result.code === 'UNAVAILABLE' ? 2 : 1;
       };
@@ -407,6 +441,56 @@ nav{padding:15px 0}
     }
   } else globalThis.FixtureSignature = api;
 })();
+
+;
+// Read public Devnet records only on explicit request. Never send a forecast or local edit.
+(() => {
+  'use strict'
+  const txid='2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL'
+  const publisher='8sD6G1SWqUKQHZECqc8hS54a4XkjfgErrg7QtfYUyXwe'
+  const genesis='EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG'
+  const slot=532239333, time=1797072819
+  const endpoint='https://api.devnet.solana.com/'
+  const check=(ok,message)=>{if(!ok)throw new Error(message)}
+  const offline='Live status unavailable. Try the Explorer or the Python check.'
+  async function rpc(method,params,signal){
+    const reply=await fetch(endpoint,{
+      method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+      redirect:'error',cache:'no-store',signal,
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})
+    })
+    check(reply.ok,offline)
+    const data=await reply.json()
+    check(data?.jsonrpc==='2.0'&&data.id===1&&!data.error&&data.result!=null,offline)
+    return data.result
+  }
+  async function observe(fixture,manifest,verify,transport=rpc){
+    const proof=await verify(fixture,manifest)
+    check(proof?.ok===true && proof.transactionId===txid&&proof.publisher===publisher,'Signed forecast did not match.')
+    const wire=btoa(String.fromCharCode(1)+atob(fixture.signatureBase64)+atob(fixture.messageBase64))
+    const control=new AbortController()
+    const timeout=setTimeout(()=>control.abort(),12500)
+    const call=(method,params)=>transport(method,params,control.signal)
+    try{
+      check(await call('getGenesisHash',[])===genesis,'Unexpected network.')
+      const tx=await call('getTransaction',[txid,{commitment:'finalized',encoding:'base64',maxSupportedTransactionVersion:0}])
+      check(tx?.version==='legacy'&&tx.transaction?.[1]==='base64'&&tx.transaction[0]===wire,'Transaction bytes differ.')
+      check(tx.slot===slot&&tx.meta?.err===null&&tx.meta.fee===5000,'Transaction result differs.')
+      check(tx.blockTime===time,'Block time is missing or differs.')
+      const result=await call('getSignatureStatuses',[[txid],{searchTransactionHistory:true}])
+      const status=result?.value?.[0]
+      check(result?.value?.length===1&&status?.slot===slot&&Number.isSafeInteger(result?.context?.slot)&&result.context.slot>=slot,'Signature status is unavailable or inconsistent.')
+      check(status.confirmationStatus==='finalized'&&status.confirmations===null&&status.err===null&&
+        (status.status===undefined||JSON.stringify(status.status)==='{"Ok":null}'),'Finalized success not confirmed.')
+      check(await call('getBlockTime',[slot])===time,'Block time could not be confirmed.')
+      return {txid,slot,blockTime:time,publisher,commitment:'finalized',feeLamports:tx.meta.fee}
+    }finally{clearTimeout(timeout)}
+  }
+  const api=Object.freeze({observe,txid,publisher,slot,time,offline})
+  if(typeof module!=='undefined'&&module.exports)module.exports=api
+  else globalThis.FixtureChain=api
+})()
 
 </script>
 <script>
@@ -673,7 +757,7 @@ get('export').onclick=()=>download(current,'fixture-ledger-'+current.example.toL
 replay('PASS');
 
 // Exercise 2 uses the signed test message, independent of all simulated RPC receipts.
-const signedFixture={"messageBase64":"AQABAm7GhxpDdo0TXCKD6JnmSVU88rnmKQGDZxAkC7QU0iGVBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQBTZm9yZWNhc3Q6djE6c2hhMjU2OmFkNzJkNWQ0YTc5Y2VjNjI3ZjQ4MWMxZGM0ZDdiMTVlMzE5OTE5Y2M1MDMwN2JiYTAyZTRhZjUxMWFiNzQ5ODA=","profile":"fixture-ledger-local-v1","publisher":"8TRRh3fkyw1Dt7cxXRXbmKSW1dHFqgA5CXm2Pj13ve36","signatureBase64":"830F1ARXFQCB+IIDrQfcrqvm4safePXSsAhzNYuMZVlwQuzwIimMg/gztZrZtQChSCvrTRS6Thr4AIdVPACkAA=="};
+const signedFixture={"messageBase64":"AQABAnTehRgu4iaaeNwXnOBEnCGaexKe2G7G9hLZ3Fq4G5ppBUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI3omTfb8+qSg6mppvcX82cyTqp+E7WVYukjaJeqb7ui3gEBAQBTZm9yZWNhc3Q6djE6c2hhMjU2OmFkNzJkNWQ0YTc5Y2VjNjI3ZjQ4MWMxZGM0ZDdiMTVlMzE5OTE5Y2M1MDMwN2JiYTAyZTRhZjUxMWFiNzQ5ODA=","profile":"fixture-ledger-devnet-v1","publisher":"8sD6G1SWqUKQHZECqc8hS54a4XkjfgErrg7QtfYUyXwe","signatureBase64":"Y8QiJghlYsyWCkIhWeQYZi76KZaQveAcfyypDYhUWEBCg1XYigO1lVlI+JdX4vynvYxbTF+3+ZC5gMo9wG5lCQ=="};
 const explanations={
  PASS:['Signature and digest match','The test key signed this exact message. Its memo contains the digest of the current forecast.'],
  DIGEST_MISMATCH:['Forecast changed','The signature still verifies for the original message. The edited forecast produces a different digest.'],
@@ -736,17 +820,28 @@ async function signatureReplay(key){
  for(const [label,answer] of [
    ['Pinned publisher key',proof.publisher?proof.publisher===signedFixture.publisher:null],
    ['Ed25519 signature',proof.signatureValid],
-   ['Memo matches forecast',proof.manifestMatches],
-   ['On-chain publication time',null]
+   ['Memo matches forecast',proof.manifestMatches]
  ]){
   const row=add(checks,'li');row.dataset.state=answer==null?'warn':answer?'pass':'bad';
   add(row,'i');add(row,'span','',label);add(row,'b','',answer==null?'Unknown':answer?'Pass':'Fail');
  }
- get('sig-record').textContent=JSON.stringify({offline:true,publicationTime:null,verification:proof,recomputedDigest:recomputed||null,signed,forecast},null,2);
+ get('sig-record').textContent=JSON.stringify({mode:key,originalDevnetReference:{signature:FixtureChain.txid,slot:FixtureChain.slot,estimatedBlockTime:FixtureChain.time},verification:proof,recomputedDigest:recomputed||null,signed,forecast},null,2);
 }
 for(const k of ['original','edit','byte'])get('sig-'+k).onclick=()=>signatureReplay(k);
 get('sig-restore').onclick=()=>signatureReplay('original');
 
+get('chain-read').onclick=async()=>{
+ const b=get('chain-read'),out=get('chain-out');
+ b.disabled=true;out.dataset.result='checking';out.textContent='Reading the original Devnet transaction, status and block time…';
+ try{
+  const r=await FixtureChain.observe(signedFixture,source.manifest,FixtureSignature.verify);
+  out.dataset.result='verified';
+  out.textContent='Finalized on Devnet · Original bytes, signature, digest, slot and time match. Fee '+r.feeLamports.toLocaleString('en-US')+' test lamports. This check applies to the original only.';
+ }catch(e){
+  out.dataset.result='unconfirmed';
+  out.textContent='Live check inconclusive. '+(e.name==='Error'?e.message:FixtureChain.offline);
+ }finally{b.disabled=false}
+};
 // Exercise 3 never loads an answer key until a participant commits their first choice.
 const clubs=['Beacon Cove','Raven Moor','Cascade Hill','Bay Alder','Cobalt Glen','Canyon Peak','Harvest Bay','White Cedar','Fox Valley','Birch Downs','Eagle Point','Frost Ridge'];
 const pick=n=>Math.floor(Math.random()*n);
@@ -829,7 +924,7 @@ get('again').onclick=startReview;
 get('review-export').onclick=()=>{
  if(activeReview?.result)download(activeReview.result,'fixture-ledger-blind-review.json');
 };
-const exercises={replay:'Simulated Solana',signed:'Local signing',blind:'Fictional data'};
+const exercises={replay:'Simulated Solana',signed:'Devnet',blind:'Fictional data'};
 function chooseExercise(){
  const name=location.hash.slice(1);
  const mode=Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';

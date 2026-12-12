@@ -1,5 +1,7 @@
 # Verify an offline Ed25519 signature
 
+This document covers the separate `signed.json` control. The [browser demo](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) now uses [the Devnet transaction](DEVNET.md).
+
 A reviewer can answer two separate questions. Did the demonstration key sign these exact message bytes? Does their Memo commit to the supplied forecast? Editing the forecast alone leaves the signature intact and breaks the second check.
 
 This example uses fictional fixtures and a **local, one-use test key**. The message has an all-zero blockhash and was never submitted. It provides no evidence of publication, time, finality, identity, or network acceptance. The 16 original receipt examples remain unsigned simulations. Their publisher labels do not describe this key.

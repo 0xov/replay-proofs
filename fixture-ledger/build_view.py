@@ -25,11 +25,12 @@ def inline(data):
 def build():
     template = (ROOT / "view.template.html").read_text(encoding="utf-8")
     code = (ROOT / "signed.js").read_text(encoding="utf-8")
+    code += "\n;\n" + (ROOT / "chain.js").read_text(encoding="utf-8")
     if re.search(r"</script", code, re.I):
         raise ValueError("Unexpected closing script tag")
     values = {
         "@@DATA@@": inline({name: read(name) for name in SOURCES}),
-        "@@SIGNED_JSON@@": inline(read("signed")),
+        "@@SIGNED_JSON@@": inline(read("devnet")),
         "@@SIGNED_JS@@": code,
     }
     for key, value in values.items():

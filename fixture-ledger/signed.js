@@ -1,7 +1,11 @@
-// Verify only the narrow, offline Fixture Ledger profile. No wallet or RPC access.
+// Verify only two fixed Fixture Ledger profiles offline. No wallet or RPC access.
 (() => {
   'use strict';
   const KIND = 'fixture-ledger-local-v1';
+  const DEVNET = 'fixture-ledger-devnet-v1';
+  const DEVNET_PUBLISHER = '8sD6G1SWqUKQHZECqc8hS54a4XkjfgErrg7QtfYUyXwe';
+  const DEVNET_SIGNATURE = '2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL';
+  const DEVNET_BLOCKHASH = 'Gey6PHuZEV5JozaN6VMmSU2iC1kCLo2iFAWsbfA4iK89';
   const PUBLISHER = '8TRRh3fkyw1Dt7cxXRXbmKSW1dHFqgA5CXm2Pj13ve36';
   const PROGRAM = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
   const PREFIX = 'forecast:v1:sha256:';
@@ -45,21 +49,26 @@
     const result = {ok:false, code:'INVALID_MESSAGE', publisher:'', programId:'', memo:'',
                     signatureValid:null, manifestMatches:null, messageBytes:0};
     const reject = code => ({...result,code});
-    let message, signature, canonicalBytes;
+    let message, signature, canonicalBytes, devnet;
     try {
-      if (fixture.profile !== KIND || Object.keys(fixture).sort().join(',') !==
+      const profile = fixture.profile;
+      devnet = profile === DEVNET;
+      const publisher = devnet ? DEVNET_PUBLISHER : PUBLISHER;
+      if ((!devnet && profile !== KIND) || Object.keys(fixture).sort().join(',') !==
         'messageBase64,profile,publisher,signatureBase64') return result;
       message = decode(fixture.messageBase64, 188);
       result.messageBytes = message.length;
       signature = decode(fixture.signatureBase64, 64);
       // Legacy header [one signer, zero read-only signers, one read-only unsigned]
-      // followed by compact account count 2, payer, Memo program and dummy blockhash.
+      // followed by compact account count 2, payer, Memo program and profile-specific blockhash.
       if (!([1,0,1,2].every((v,i) => message[i] === v))) return result;
       result.publisher = base58(message.slice(4,36));
       result.programId = base58(message.slice(36,68));
-      if (result.publisher !== PUBLISHER || fixture.publisher !== PUBLISHER)
+      if (result.publisher !== publisher || fixture.publisher !== publisher)
         return reject('WRONG_PUBLISHER');
-      if (result.programId !== PROGRAM || message.slice(68,100).some(Boolean)) return result;
+      const blockhash = message.slice(68,100);
+      if (result.programId !== PROGRAM) return result;
+      if (devnet ? base58(blockhash) !== DEVNET_BLOCKHASH : blockhash.some(Boolean)) return result;
       // Exactly one instruction, program index 1, one signer at index 0, 83 data bytes.
       if (!([1,1,1,0,83].every((v,i) => message[100+i] === v))) return result;
       result.memo = String.fromCharCode(...message.slice(105));
@@ -76,6 +85,11 @@
       result.signatureValid = await subtle.verify('Ed25519', key, signature, message);
     } catch { return reject('UNAVAILABLE'); }
     if (!result.signatureValid) return reject('INVALID_SIGNATURE');
+    if (devnet) {
+      const id = base58(signature);
+      if (id !== DEVNET_SIGNATURE) return reject('UNEXPECTED_TRANSACTION');
+      result.transactionId = id;
+    }
     if (!result.manifestMatches) return reject('DIGEST_MISMATCH');
     return {...result, ok:true, code:'PASS'};
   }
@@ -104,8 +118,11 @@
       const main = async () => {
         const [file=path.join(__dirname,'signed.json'), source=path.join(__dirname,'manifest.json')] =
           process.argv.slice(2);
-        const result = await verify(read(file), read(source));
-        console.log('OFFLINE TEST KEY | zero blockhash | no chain timestamp');
+        const fixture = read(file);
+        const result = await verify(fixture, read(source));
+        console.log(fixture.profile === DEVNET
+          ? 'OFFLINE DEVNET COPY | use verify_devnet.py for the current RPC status'
+          : 'OFFLINE TEST KEY | zero blockhash | no chain timestamp');
         console.log(JSON.stringify(result, null, 2));
         process.exitCode = result.ok ? 0 : result.code === 'UNAVAILABLE' ? 2 : 1;
       };
