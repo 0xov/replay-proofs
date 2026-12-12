@@ -1,0 +1,7 @@
+[
+  {"id": "M1", "score": [3, 1]},
+  {"id": "M2", "score": [1, 2]},
+  {"id": "M3", "score": [1, 1]},
+  {"id": "M4", "score": [1, 2]},
+  {"id": "M4", "score": [2, 1], "replaces": 4, "reason": "Synthetic source transposed the two scores."}
+]

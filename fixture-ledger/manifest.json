@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "model": "synthetic-baseline-v1",
+  "rule": "brier-home-win-permille-v1",
+  "declared_cutoff_utc": "2030-04-02T12:00:00Z",
+  "fixtures": [
+    {"id": "M1", "home": "Amber Pine", "away": "Copper Ridge", "home_win": 800},
+    {"id": "M2", "home": "Cedar Quay", "away": "Flint Meadow", "home_win": 300},
+    {"id": "M3", "home": "Juniper Vale", "away": "Coral Birch", "home_win": 600},
+    {"id": "M4", "home": "Silver Elm", "away": "Indigo Dune", "home_win": 700}
+  ]
+}

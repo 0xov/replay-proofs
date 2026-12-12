@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixture Ledger | Forecast audit</title>
+<style>
+:root{color-scheme:light;--ink:#132e55;--blue:#1553a1;--sky:#eaf3fa;--gold:#ffdc67;--paper:white;--pine:#116350;--red:#a12d1a}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1050px;margin:0 auto;padding:28px 38px 42px}header,nav,.meta,.row,.ribbon,.status{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{font-weight:800;font-size:18px;letter-spacing:-.6px}header span:before{content:"";display:inline-block;width:23px;height:16px;vertical-align:-1px;margin-right:12px;background:repeating-linear-gradient(103deg,var(--blue) 0 5px,transparent 5px 8px);transform:skew(-12deg)}
+small,.number,.tag,code,.columns,.id{font:12px/1.5 ui-monospace,Menlo,"Courier New",monospace;letter-spacing:.5px}small,.columns,.tag{font-weight:600;text-transform:uppercase}
+h1{font:750 clamp(28px,4vw,43px)/1.06 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-1.7px;margin:0 0 10px}p{margin:0}
+section{margin-top:24px;border-radius:14px;overflow:hidden;background:white;box-shadow:0 2px 12px #132e550a}
+.board{background:var(--ink);color:white;padding:30px 35px;display:grid;grid-template-columns:1fr 212px;gap:30px;align-items:center}.board p{color:#c2daee;font-size:15px;max-width:580px}
+nav{justify-content:flex-start;flex-wrap:wrap;gap:5px;margin-top:21px}
+button{font:inherit;font-size:14px;font-weight:650;cursor:pointer;border:1px solid #587499;background:none;color:white;padding:9px 14px;border-radius:6px}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}button:focus-visible,summary:focus-visible{outline:3px solid #c05f16;outline-offset:3px}
+.score{text-align:center;position:relative;padding:12px 8px;border-left:1px dashed #59779a}.score strong{display:block;color:var(--gold);font:700 54px/1.2 ui-monospace,Menlo,monospace;letter-spacing:-3px;margin:2px 0}.score span{font-size:13px;color:#c2daee}
+.ribbon{background:#dfebfb;padding:12px 35px;font-size:14px;justify-content:flex-start}.ribbon b{flex-shrink:0}
+.matrix{padding:11px 35px 8px}.row,.columns{display:grid;grid-template-columns:35px 1.6fr 1fr .6fr .4fr;gap:12px;align-items:center}
+.row{min-height:64px;border-top:1px solid #e0e9f0}.row strong{font-size:15px}.id{color:#536982}.columns{color:#506684;padding:9px 0;font-size:11px}.columns :nth-last-child(-n+2),.number{text-align:right}
+i{display:inline-block;vertical-align:middle;width:65px;background:#e3eaf3;height:7px;border-radius:6px;overflow:hidden;margin-left:12px}i:before{content:"";width:var(--p);height:100%;background:var(--blue);display:block}
+.number{font-size:16px;font-weight:bold}.match span{color:#536982;font-size:14px}
+.status{padding:18px 35px;border-top:1px solid var(--sky);font-size:15px}.status button{color:var(--ink);background:var(--sky);border-color:transparent}.status b{color:var(--pine)}.status.bad b{color:var(--red)}
+footer{padding:20px 6px;color:#415979;font-size:14px}details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--blue)}code{display:block;overflow-wrap:anywhere;margin:9px 0}.edited{background:#fff3cd;border-radius:3px}
+@media(max-width:780px){main{padding:18px 12px}header{font-size:16px;padding:0 5px}header small{font-size:10px}.board{grid-template-columns:1fr;padding:20px;gap:17px}.score{text-align:left;border:0;border-top:1px dashed #7391b5;display:flex;align-items:center;justify-content:space-between;padding:10px 0 0;gap:5px}.score strong{font-size:31px;letter-spacing:-1px}.score small,.score span{font-size:11px}nav{margin-top:14px}button{font-size:13px;padding:8px 11px}.ribbon,.status{align-items:flex-start;padding:12px 16px;gap:5px;flex-direction:column}.matrix{padding:9px 15px}.row,.columns{grid-template-columns:minmax(105px,1.5fr) .65fr .5fr .45fr;gap:4px}.row{min-height:70px}.columns{font-size:9px}.row strong{font-size:13px}.number{font-size:13px}.match span{font-size:12px;display:block}.match span em{display:none}.id,.columns span:first-child,i{display:none}.prob{font-size:13px}.status button{margin-top:7px}}
+</style>
+<main>
+<header><span>Fixture Ledger</span><small>Synthetic / Offline</small></header>
+<section>
+<div class="board"><div><h1>One result changed.</h1><p>Replay a four-match forecast before and after a score correction. The original probabilities stay fixed.</p>
+<nav aria-label="Score history"><button id="initial" aria-pressed="true">Original results</button><button id="corrected" aria-pressed="false">After correction</button></nav></div>
+<div class="score" aria-live="polite"><small>Brier loss</small><strong id="loss">…</strong><span>Lower is better</span></div></div>
+<div class="ribbon"><b id="revision"></b><span id="why"></span></div>
+<div class="matrix"><div class="columns"><span>ID</span><span>Home / Away</span><span>Home win</span><span>Result</span><span>Loss</span></div><div id="list"></div></div>
+<div class="status" id="state"><b id="message" role="status"></b><button id="omit">Try omitting match 4</button></div>
+</section>
+<footer><p>The four matches and probabilities are fictional. An outcome of 1 means a home win. Each loss is the squared difference between that outcome and the forecast probability. The total is the mean over all four matches.</p>
+<details><summary>Inspect the local checks</summary><code id="pin"></code><p id="history"></p><p>This demo compares the forecast and results against local SHA-256 checkpoints. Replacing both the data and checkpoints would defeat the check. No Solana transaction has been sent. A timestamp and real event coverage require independent evidence.</p></details></footer>
+<noscript>Enable JavaScript for the local replay.</noscript>
+</main>
+<script>
+const manifest={
+  "version": 1,
+  "model": "synthetic-baseline-v1",
+  "rule": "brier-home-win-permille-v1",
+  "declared_cutoff_utc": "2030-04-02T12:00:00Z",
+  "fixtures": [
+    {"id": "M1", "home": "Amber Pine", "away": "Copper Ridge", "home_win": 800},
+    {"id": "M2", "home": "Cedar Quay", "away": "Flint Meadow", "home_win": 300},
+    {"id": "M3", "home": "Juniper Vale", "away": "Coral Birch", "home_win": 600},
+    {"id": "M4", "home": "Silver Elm", "away": "Indigo Dune", "home_win": 700}
+  ]
+}, events=[
+  {"id": "M1", "score": [3, 1]},
+  {"id": "M2", "score": [1, 2]},
+  {"id": "M3", "score": [1, 1]},
+  {"id": "M4", "score": [1, 2]},
+  {"id": "M4", "score": [2, 1], "replaces": 4, "reason": "Synthetic source transposed the two scores."}
+], pins={
+  "memo": "forecast:v1:sha256:ad72d5d4a79cec627f481c1dc4d7b15e319919cc50307bba02e4af511ab74980",
+  "result_revisions": [
+    "21ee8de821cbdbfa31fc700898cb8534d872df45d7e10a50a70b0b99d4ecf3e0",
+    "9d88cfbe5a400518a4108c6d0a25ee45858de258e1f71b987e1da0fdaf6f5e14",
+    "6d8a94191a1adf0db8619ae31ef04e7590194a7087a32e7ccf5aba10a0a8617a",
+    "bec8acdc561db820024d25029a57ea4d62ef1456a5101bc98ef1dab5487e5a47",
+    "868a5f21f657849bd888bd463603a210796d5a20d567fd83c46fbee904cb2446"
+  ]
+};
+const el=id=>document.getElementById(id);
+let corrected=false, omitted=false, revision=0;
+function canonical(x) {
+  if(Array.isArray(x)) return '['+x.map(canonical).join(',')+']';
+  if(x && typeof x==='object') return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+  return JSON.stringify(x);
+}
+async function digest(x) {
+  const bytes=new TextEncoder().encode(canonical(x));
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),c=>c.toString(16).padStart(2,'0')).join('');
+}
+async function draw(){
+ const epoch=++revision;
+ const active=events.slice(0,corrected?5:4).filter(e=>!omitted||e.id!=='M4');
+ const results=new Map(active.map(e=>[e.id,e.score]));
+ let sum=0;
+ el('list').replaceChildren();
+ for(const f of manifest.fixtures){
+  const s=results.get(f.id);
+  const loss=s?(f.home_win-1000*Number(s[0]>s[1]))**2:0;
+  sum+=loss;
+  const row=document.createElement('div');
+  row.className='row';
+  const add=(cls,value)=>{const a=document.createElement('div');a.className=cls;a.textContent=value;row.append(a);return a};
+  add('id',f.id);
+  const matchup=add('match',''),home=document.createElement('strong'),away=document.createElement('span');
+  home.textContent=f.home;away.textContent=' / '+f.away;matchup.append(home,away);
+  const prob=add('prob',f.home_win/10+'%'),bar=document.createElement('i');bar.style.setProperty('--p',f.home_win/10+'%');prob.append(bar);
+  add('number'+(f.id==='M4'&&corrected&&s?' edited':''),s?s.join('–'):'—');
+  add('number',s?(loss/1e6).toFixed(2):'—');
+  el('list').append(row);
+ }
+ const complete=results.size===manifest.fixtures.length;
+ el('loss').textContent=complete?(sum/1e6/results.size).toFixed(3):'—';
+ el('revision').textContent=!complete?'Incomplete':corrected?'Revision 5':'Revision 4';
+ el('why').textContent=!complete?'One result is missing. Scoring is suspended.':corrected?'Silver Elm won 2–1. The original report had the scores reversed.':'Silver Elm was recorded as losing 1–2. All four matches count.';
+ el('initial').setAttribute('aria-pressed',!corrected);el('corrected').setAttribute('aria-pressed',corrected);
+ el('omit').textContent=omitted?'Restore match 4':'Try omitting match 4';
+ el('state').classList.toggle('bad',!complete);
+ el('pin').textContent=pins.memo;
+ el('message').textContent=complete?'Verifying…':'3/4 results · Missing M4';
+ el('history').textContent='Waiting for a complete record.';
+ if(!complete)return;
+ try{
+  let head='forecast:v1:sha256:'+await digest(manifest);
+  if(head!==pins.memo)throw Error();
+  for(const [i,event] of active.entries()){
+    head=await digest([head,event]);
+    if(head!==pins.result_revisions[i])throw Error();
+  }
+  if(epoch===revision){el('message').textContent='4/4 results · Local checkpoints match';el('history').textContent='Result checkpoint '+active.length+' verified. The match 4 correction is '+(corrected?'included.':'available in the next revision.');}
+ }catch(e){if(epoch===revision){el('state').classList.add('bad');el('message').textContent='Unable to verify local checkpoints';el('loss').textContent='—';}}
+}
+el('initial').onclick=()=>{corrected=false;draw()};
+el('corrected').onclick=()=>{corrected=true;draw()};
+el('omit').onclick=()=>{omitted=!omitted;draw()};draw();
+</script>
+</html>

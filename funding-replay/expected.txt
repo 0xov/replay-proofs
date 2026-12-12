@@ -1,0 +1,9 @@
+Source: 24 hourly rows, 23 adjacent pairs, 0 gaps
+Illustrative absolute change threshold: 0.10 bp
+Adjacent change ending 2026-12-11 12 UTC: -0.12625 bp
+Adjacent change ending 2026-12-11 23 UTC: +0.18000 bp
+Adjacent change ending 2026-12-12 01 UTC: +0.46125 bp
+Withheld 2026-12-12 05 UTC: -0.16625 bp over 2h, hourly comparison withheld
+After backfill: -0.07000 bp and -0.09625 bp
+PASS: 24/24 induced omissions detected, 24/24 backfills restored all original pairs
+PASS: reordered duplicate ignored, conflicting duplicate rejected
