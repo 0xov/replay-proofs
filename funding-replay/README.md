@@ -1,5 +1,11 @@
 # dYdX funding history replay
 
+[Open the October outage](https://0xov.github.io/replay-proofs/funding-replay/#incident) and select 23:00 UTC for SOL-USD. Two events just 124.109 seconds apart differ by 2.23750 basis points. Across three markets, 36 events cover only 27 of the 36 clock hours. A count check misses every empty hour.
+
+The [historical comparison](INCIDENT.md) includes both neighboring weeks. Of 14 changes at or above 0.10 bp in the outage window, five fail a simple adjacency test and eight fail a stricter first-minute rule. These are comparisons of effective timestamps. No alerts from a real operator were observed.
+
+[Watch a new boundary](WATCH.md) using read-only Indexer requests. In a separate [order book sample](https://0xov.github.io/replay-proofs/funding-replay/#depth), SOL bid depth fell 52.18% between two snapshots with the same spread. The [book study](DEPTH.md) explains the 10 bp band and the limits of a three-minute sample.
+
 [**Open Funding Replay**](https://0xov.github.io/replay-proofs/funding-replay/) · [Compare weeks](https://0xov.github.io/replay-proofs/funding-replay/#stress) · [Check your own file](https://0xov.github.io/replay-proofs/funding-replay/#inspect)
 
 A delayed funding record can make two ordinary hourly moves look like one large move. It can also hide two large moves that cancel out. The browser checker and reproducible benchmark use two disjoint weeks of public dYdX data.

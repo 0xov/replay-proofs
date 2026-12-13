@@ -1,5 +1,9 @@
 # Fixture Ledger
 
+[Remove the worst pick](https://0xov.github.io/replay-proofs/fixture-ledger/#audit) from four fictional predictions. The average Brier loss falls from 0.1450 to 0.0733. A new checksum on the edited sheet passes. A reader’s earlier copy and the signed Solana Devnet Memo both expose the change.
+
+[Try six cases](AUDIT.md), including a score change that neither forecast hash can detect. The [public address search](WINDOW.md) returned two references in 201 slots. One matches the original signed Memo. This retrospective search cannot prove a unique forecast or a complete publication history.
+
 [**Open Fixture Ledger**](https://0xov.github.io/replay-proofs/fixture-ledger/) · [Verify a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Take a blind test](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
 
 [Inspect the signed forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#signed), then select **Check live status** to compare the saved transaction bytes with Solana’s public Devnet RPC. [Explorer](https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet) shows the Memo transaction in slot 532239333. The predictions are fictional.
@@ -8,7 +12,9 @@ This optional lookup contacts `api.devnet.solana.com` with the public transactio
 
 [Compare two competing commitments](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) in a [simulated publication history](BATCH.md). Partial coverage keeps the outcome open. Readers can also [try a blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind), export an answer and [recheck it offline](PILOT.md). A valid export cannot establish how many people participated.
 
-### Three ways to review a forecast
+### Four ways to review a forecast
+
+- **Audit** compares what an editor can change under each form of record keeping.
 
 - **Score replay** checks what happens when the source corrects a result. It uses synthetic receipt data in 16 scenarios.
 - **Signature** checks the original Ed25519 signature on the saved Devnet message in your browser. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the Devnet check](DEVNET.md) or [inspect a separate never-broadcast example](SIGNED.md).

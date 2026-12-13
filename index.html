@@ -23,7 +23,7 @@ p{color:#434f4f;max-width:385px;line-height:1.57;font-size:16px}
 .open{display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:16px;line-height:1.4;margin:22px 0 11px;font-weight:600}
 .open svg{transition:transform .16s}.open:hover svg{transform:translateX(3px)}
 .links{display:flex;gap:7px 16px;flex-wrap:wrap}
-.links a{font-size:13px;color:#4b5756}
+.links a{font-size:13px;color:#4b5756}.links a:first-child{font-weight:600;color:#164f8f}
 figure{min-width:0;align-self:center}
 .legend{font-weight:600;font-size:14px;letter-spacing:-.1px;gap:4px;flex-wrap:wrap;margin-bottom:15px}
 .legend span{font:12px/1.5 var(--mono);color:var(--muted)}
@@ -33,13 +33,20 @@ button:hover{border-color:#687a79;background:#f0f5f2}a:focus-visible,button:focu
 .read p{font-size:14px;line-height:1.4}.read b{font-weight:600}
 .read #verdict{color:#ac401a}#hour[data-complete] #verdict{color:#00674d}
 #delta,#mean{display:block;font:500 13px/1.55 var(--mono)}
-#chart{width:100%;overflow:visible}
+#eventBars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:7px 0 10px}
+#eventBars div{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:6px;font:500 12px/1.3 var(--mono);color:#414c50}
+#eventBars div:nth-child(5){border-left:1px solid #c5c9c9;padding-left:4px}
+#eventBars b{display:flex;flex-direction:column-reverse;gap:3px;min-height:90px}
+#eventBars i{height:27px;background:#2468ae;border-radius:2px}
+#eventBars [data-value="2"] i,#eventBars [data-value="3"] i{background:#c15a2d}
+#eventBars [data-value="0"] i{background:none;border:1px dashed #a14825}
+@media(max-width:430px){#eventBars{gap:3px}#eventBars div{font-size:11px}#eventBars b{min-height:70px}#eventBars i{height:20px}.read p{min-width:0}#restore{max-width:125px}}
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
 th{font-size:12px;color:var(--muted);font-weight:500;padding:0 10px 6px}td{padding:9px 10px;border-top:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}td:first-child i{font-style:normal;color:#777e7d;font-size:12px}
 td:nth-child(n+2){font:13px/1.5 var(--mono)}
 tr:last-child td{border-bottom:1px solid #bcc9c1}
-tr#silver{background:#fbefdc}#game[data-complete] tr#silver{background:#e4f4e9}
+tr#juniper{background:#fbefdc;color:#783a15}#game[data-complete] tr#juniper{background:#e4f4e9;color:#114331}
 #score{font-weight:650}footer{font-size:13px;color:var(--muted);padding:18px 0 30px}footer a{color:inherit;white-space:nowrap}
 @media(max-width:950px){article{gap:4%;grid-template-columns:1fr 1.5fr}p{font-size:15px}td,th{padding-inline:5px}.links{gap:12px}.read button{padding:7px 10px;font-size:13px}}
 @media(max-width:780px){main,header,footer{width:min(93%,590px)}article{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:23px 0 27px}.description{display:contents}h2{font-size:32px;margin:6px 0 9px}.description p{margin-bottom:20px;max-width:100%}.open{order:3;margin-top:20px}.links{order:4;gap:6px 14px}header{height:65px}nav{gap:12px}figure{width:100%}.legend{margin-bottom:9px;font-size:13px}footer{flex-wrap:wrap;gap:6px}}
@@ -53,80 +60,68 @@ tr#silver{background:#fbefdc}#game[data-complete] tr#silver{background:#e4f4e9}
 <main>
 <article>
 <div class="description"><small>dYdX Indexer</small><h2>Funding Replay</h2>
-<p>This alert fires when BTC funding moves by at least 0.10 basis points in an hour. It fired at 06:00 in the replay because the previous reading was two hours old.</p>
-<a class="open" id="open-hour" href="funding-replay/index.html#replay">Open the hourly chart <span>→</span></a>
-<div class="links"><a href="funding-replay/index.html#restart">Crash recovery</a><a href="funding-replay/index.html#stress">Gap tests</a><a href="funding-replay/index.html#inspect">Check a file</a></div></div>
-<figure id="hour"><figcaption class="legend">BTC-USD funding rate, bp <span>12 Dec 2026 · UTC</span></figcaption>
-<svg id="chart" role="img" aria-label="Hourly BTC-USD funding from 01:00 to 10:00 UTC"></svg>
-<div class="read"><p aria-live="polite"><b id="verdict">False alert</b><span id="delta">−0.16625 bp over 2h</span></p><button id="restore" aria-pressed="false">Restore 05:00</button></div>
+<p>On the night of the October 2025 outage, SOL had twelve funding events in twelve hours. Three hours were empty. The row count alone looks fine.</p>
+<a class="open" id="open-hour" href="funding-replay/index.html#incident">Inspect the timestamps <span>→</span></a>
+<div class="links"><a href="funding-replay/index.html#depth">Order book</a><a href="funding-replay/index.html#replay">Hourly replay</a><a href="funding-replay/index.html#restart">Recovery</a></div></div>
+<figure id="hour"><figcaption class="legend">SOL-USD events per hour <span id="dates">10–11 Oct 2025 · UTC</span></figcaption>
+<div id="eventBars"></div>
+<div class="read"><p aria-live="polite"><b id="verdict">3 empty hours</b><span id="delta">12 events in 9 hours</span></p><button id="restore" aria-pressed="false">See previous week</button></div>
 </figure>
 </article>
 <article>
 <div class="description"><small>Solana Devnet</small><h2>Fixture Ledger</h2>
-<p>The forecaster gave Silver Elm a 70% chance of winning. A 2–1 win went on the sheet as a 1–2 loss. Correct the score to see what that typo cost the forecaster.</p>
-<a id="open-score" class="open" href="fixture-ledger/index.html?result=initial#replay">Replay the scorecard <span>→</span></a>
-<div class="links"><a href="fixture-ledger/index.html#signed">Verify the signature</a><a href="fixture-ledger/index.html#batch">Conflicting forecasts</a><a href="fixture-ledger/index.html#blind">Blind review</a></div></div>
+<p>Juniper Vale drew 1–1. Drop that one prediction and the forecaster’s average error nearly halves. Which records would give the edit away?</p>
+<a id="open-score" class="open" href="fixture-ledger/index.html#audit">Compare the records <span>→</span></a>
+<div class="links"><a href="fixture-ledger/index.html#replay">Score correction</a><a href="fixture-ledger/index.html#signed">Signature</a><a href="fixture-ledger/index.html#blind">Blind review</a></div></div>
 <figure id="game"><figcaption class="legend">Home win forecasts <span>Four fictional matches</span></figcaption>
 <table><thead><tr><th>Home / Away</th><th>Forecast</th><th>Score</th><th>Loss</th></tr></thead>
 <tbody><tr><td>Amber Pine <i> / Copper Ridge</i></td><td>80%</td><td>3–1</td><td>0.040</td></tr>
 <tr><td>Cedar Quay <i> / Flint Meadow</i></td><td>30%</td><td>1–2</td><td>0.090</td></tr>
-<tr><td>Juniper Vale <i> / Coral Birch</i></td><td>60%</td><td>1–1</td><td>0.360</td></tr>
-<tr id="silver"><td>Silver Elm <i> / Indigo Dune</i></td><td>70%</td><td id="score">1–2</td><td id="loss">0.490</td></tr></tbody></table>
-<div class="read"><p aria-live="polite"><b id="revision">Original result</b><span id="mean">Brier 0.245</span></p><button id="correct" aria-pressed="false">Correct score</button></div></figure>
+<tr id="juniper"><td>Juniper Vale <i> / Coral Birch</i></td><td id="pick">Dropped</td><td id="score">—</td><td id="loss">—</td></tr>
+<tr id="silver"><td>Silver Elm <i> / Indigo Dune</i></td><td>70%</td><td>2–1</td><td>0.090</td></tr></tbody></table>
+<div class="read"><p aria-live="polite"><b id="revision">3 matches shown</b><span id="mean">Brier loss 0.0733</span></p><button id="correct" aria-pressed="false">Restore pick</button></div></figure>
 </article>
 <noscript>Enable JavaScript to change the examples.</noscript>
 </main>
 <footer><span>The funding rates come from dYdX. Only the hash of the four fictional forecasts was posted to Devnet.</span><a href="https://github.com/0xov/replay-proofs/blob/main/README.md">Reproduce locally ↗</a></footer>
 <script>
 const el=id=>document.getElementById(id)
-// BTC-USD, 12 December 2026. The final ten rows of funding-replay/evidence.json.
-const rates=[0.41375,0.34000,0.41000,0.41625,0.34625,0.25000,0.25625,0.25750,0.31375,0.23875]
-function chart(){
- const svg=el('chart'),on=el('hour').hasAttribute('data-complete')
- const w=Math.max(280,Math.round(svg.clientWidth)),h=w<420?156:174
- svg.setAttribute('viewBox','0 0 '+w+' '+h)
- const x=i=>44+(w-58)*i/9,y=n=>14+(h-46)*(.45-n)/.25
- const a=[]
- const label=(m,n,v,anchor='middle',fill='#586866')=>a.push('<text x="'+m+'" y="'+n+'" text-anchor="'+anchor+'" fill="'+fill+'" font-family="ui-monospace,monospace" font-size="11">'+v+'</text>')
- for(const value of [.20,.25,.30,.35,.40,.45]){
-  a.push('<path stroke="#dde2de" d="M38 '+y(value)+'H'+(w-8)+'"/>')
-  label(29,y(value)+3,value.toFixed(2),'end')
- }
- const p=i=>x(i)+' '+y(rates[i])
- const color=on?'#1259b9':'#bd4414'
- a.push('<path stroke="'+color+'" stroke-opacity=".5" stroke-dasharray="2 3" d="M'+x(4)+' 15V'+(h-32)+'"/>')
- for(let i=0;i<9;i++){
-  if(!on&&i===4)continue
-  const gap=!on&&i===3
-  a.push('<path stroke="'+(gap?color:'#1259b9')+'" '+(gap?'stroke-dasharray="5 4" ':'')+'stroke-width="2.2" d="M'+p(i)+'L'+p(i+(gap?2:1))+'"/>')
- }
- rates.forEach((v,i)=>{
-  label(x(i),h-9,String(i+1).padStart(2,'0'),'middle',i===4?color:'#586866')
-  if(!on&&i===4)return
-  a.push('<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===4?4.5:3.2)+'" stroke="#1259b9" stroke-width="2" fill="'+(i===4?'#1259b9':'#fcfcf9')+'"><title>'+String(i+1).padStart(2,'0')+':00 UTC · '+v.toFixed(5)+' bp</title></circle>')
+const counts=[[1, 1, 0, 2, 0, 0, 3, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+function chart(on){
+ const chart=el('eventBars')
+ chart.replaceChildren()
+ counts[Number(on)].forEach((count,i)=>{
+  const hour=String((20+i)%24).padStart(2,'0')
+  const bar=document.createElement('div')
+  bar.dataset.value=count
+  bar.setAttribute('aria-label',hour+':00 UTC, '+count+' funding events')
+  bar.title=bar.getAttribute('aria-label')
+  const stack=document.createElement('b')
+  for(let j=0;j<Math.max(1,count);j++)stack.append(document.createElement('i'))
+  bar.append(String(count),stack,hour)
+  chart.append(bar)
  })
- label(x(4),h-38,on?'0.34625':'Hidden','middle',color)
- svg.innerHTML=a.join('')
- svg.setAttribute('aria-label','BTC-USD hourly rates, 01:00–10:00 UTC. The 05:00 rate is '+(on?'0.34625 bp.':'hidden.'))
 }
-function toggle(id,change){const b=el(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);change(on)}}
+function toggle(id,change){const b=el(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));change(on)}}
 toggle('restore',on=>{
- el('hour').toggleAttribute('data-complete',on);chart()
- el('restore').textContent=on?'Hide 05:00':'Restore 05:00'
- el('verdict').textContent=on?'No alert':'False alert'
- el('delta').textContent=on?'−0.07000 / −0.09625 bp':'−0.16625 bp over 2h'
- el('open-hour').href='funding-replay/index.html'+(on?'?hour=restored':'')+'#replay'
+ el('hour').toggleAttribute('data-complete',on)
+ chart(on)
+ el('dates').textContent=on?'3–4 Oct 2025 · UTC':'10–11 Oct 2025 · UTC'
+ el('restore').textContent=on?'See outage':'See previous week'
+ el('verdict').textContent=on?'No empty hours':'3 empty hours'
+ el('delta').textContent=on?'12 events in 12 hours':'12 events in 9 hours'
+ el('open-hour').href='funding-replay/index.html'+(on?'?period=prior':'')+'#incident'
 })
 toggle('correct',on=>{
  el('game').toggleAttribute('data-complete',on)
- el('correct').textContent=on?'Undo correction':'Correct score'
- el('score').textContent=on?'2–1':'1–2'
- el('loss').textContent=on?'0.090':'0.490'
- el('mean').textContent=on?'Brier 0.145':'Brier 0.245'
- el('revision').textContent=on?'Corrected result':'Original result'
- el('open-score').href='fixture-ledger/index.html?result='+(on?'corrected':'initial')+'#replay'
+ el('correct').textContent=on?'Drop worst pick':'Restore pick'
+ el('pick').textContent=on?'60%':'Dropped'
+ el('score').textContent=on?'1–1':'—'
+ el('loss').textContent=on?'0.360':'—'
+ el('mean').textContent=on?'Brier loss 0.1450':'Brier loss 0.0733'
+ el('revision').textContent=on?'4 matches shown':'3 matches shown'
+ el('open-score').href='fixture-ledger/index.html'+(on?'?sheet=clean':'')+'#audit'
 })
-chart()
-window.addEventListener('resize',chart)
+chart(false)
 </script>
 </body></html>

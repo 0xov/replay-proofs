@@ -123,11 +123,51 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
 @media(max-width:930px){#stages button,.runCols{grid-template-columns:31px 1fr 51px 53px 60px;padding:10px 12px}#restart .lineItem{grid-template-columns:133px 1fr 27px;gap:6px;font-size:12px}}
 @media(max-width:850px){#restart .recovery{grid-template-columns:1fr}#restart aside,aside{border-left:0;border-top:1px solid var(--edge)}.intro{padding:23px 0 18px}}
 @media(max-width:690px){header{min-height:0;padding:14px 0 0}#nav{gap:5px}#nav a{font-size:12px}#nav a[aria-current]:after{bottom:0}.intro p,#restart .intro p{font-size:14px}.intro h1{font-size:26px}.readout{padding:14px}.runCols,#stages button{grid-template-columns:24px 1fr 37px 48px 39px;gap:4px;font-size:12px;padding:9px}#stages button span:not(:nth-child(2)){font-size:11px}.runCols{font-size:11px}#restart .readout{padding:14px}#restart .readout h2{font-size:16px}#restart .lineItem{grid-template-columns:120px 1fr 21px}#restart .track{gap:1px}#restart .track i{height:13px}aside h2{font-size:22px}#restart aside{gap:10px}}
+#nav{gap:20px}
+.observable{padding:22px 25px 0}.observable h2,.studyNote h2{font:600 20px/1.28 var(--sans);letter-spacing:-.55px}
+.observable .between>span,.observable .hint,.observable p,.studyNote p{color:#4c5e66;font-size:14px;line-height:1.53}
+#iRail,#dChart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:22px 0 12px}
+#iRail button,#dChart button{border-bottom:2px solid transparent;display:flex;align-items:stretch;flex-direction:column;padding:8px 6px;gap:8px;font:13px/1.15 var(--mono);color:#344749}
+#iRail button:hover,#dChart button:hover{background:#f3f6f8}
+#iRail button[aria-pressed=true],#dChart button[aria-pressed=true]{background:#eef4fc;border-color:#1259b9;color:#0b438e}
+#iRail b{display:flex;flex-direction:column-reverse;gap:4px;min-height:56px}
+#iRail i{height:16px;background:#4480bc;border-radius:2px}
+#iRail [data-kind=multiple] i,#iRail [data-kind=offset] i{background:#bf5a2c}
+#iRail [data-kind=empty] i{border:1px dashed #995235;background:transparent}
+#iRail .count{font-size:11px;color:#475558}
+.observable .hint{font-size:13px}
+.inspectSlot,.studyNote{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:5%}
+.inspectSlot{background:#f2f6fa;margin:18px -25px 0;padding:22px 25px 21px;border-top:1px solid var(--edge)}
+.inspectSlot p,.studyNote p{margin-top:8px;max-width:480px}
+.studyNote{padding:24px 0;border-bottom:1px solid var(--edge)}
+#incident table,#depth table{border-spacing:0;width:100%;font:13px/1.35 var(--mono);text-align:right}
+#incident th,#depth th{font:500 13px/1.35 var(--sans);color:#4c5c60;padding:0 0 8px;text-align:right}
+#incident td,#depth td{border-top:1px solid #d5dfdf;padding:9px 0}
+#incident tr>:first-child,#depth tr>:first-child{text-align:left}
+#iCompare tr>:first-child,#dValues tr>:first-child{font:500 14px var(--sans)}
+#iCompare tr:last-child{color:#0b4d96}#incident details table{margin:19px 0 7px}
+#dChart{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:0}
+#dChart b{height:180px;display:flex;justify-content:center;align-items:flex-end;gap:3px;background:repeating-linear-gradient(0deg,#dce4e8 0 1px,transparent 1px 25%)}
+#dChart i,.dKey i{width:27%;background:#1259a5}#dChart i+i,.dKey i+i{background:#bd642d}
+.dKey i{width:10px;height:10px;display:inline-block;margin:0 6px 0 12px}
+#dChart time{font-size:12px}
+@media(max-width:930px){#nav{gap:12px}#nav a{font-size:13px}header small{display:none}.observable{padding:17px 16px 0}.inspectSlot{margin-inline:-16px;padding:17px 16px}}
+@media(max-width:760px){#nav{width:100%;order:3;justify-content:space-between;gap:3px}header{height:auto;padding:13px 0 0}#nav a{font-size:12px;min-height:40px}#nav a[aria-current]:after{bottom:0}header small{display:block}
+.inspectSlot,.studyNote{grid-template-columns:1fr;gap:17px}.observable h2,.studyNote h2{font-size:17px}.observable .between{gap:6px}
+#iRail{grid-template-columns:repeat(6,1fr);gap:4px;margin:11px 0}
+#iRail b{min-height:35px}#iRail i{height:9px}#iRail button,#dChart button{padding-inline:3px;gap:5px}
+#incident td,#incident th,#depth th,#depth td,#iCompare tr>:first-child,#dValues tr>:first-child{font-size:12px}
+#dChart{gap:1px}#dChart time{font-size:10px}#dChart b{height:145px}
+#dChart button{min-width:0}.dKey i:first-child{margin-left:0}}
+@media(max-width:390px){#nav a{font-size:11px}#iPairs td,#dValues td,#dChart time{font-size:10px}#dChart button{padding-inline:0}#incident .threshold{flex-wrap:wrap}#incident .threshold select{width:auto;flex:1;min-width:0}}
+#depth,#incident,#restart{scroll-margin-top:185px}
+@media(max-width:760px){#dMarket,#iMarket{flex-basis:100%}#dMarket button,#iMarket button{white-space:nowrap}#incident .threshold{flex-wrap:wrap}#iMain,#dMain{text-wrap:balance}}
+@media(max-width:365px){#iCompare td:first-child{max-width:102px}}
 </style>
 </head>
 <body>
 <main>
-<header><a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Funding Replay</a><nav id="nav" aria-label="Funding tools"><a href="#replay">Replay</a><a href="#stress">Stress test</a><a href="#restart">Recovery</a><a href="#inspect">Check a file</a></nav><small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small></header>
+<header><a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Funding Replay</a><nav id="nav" aria-label="Funding tools"><a href="#incident">Outage</a><a href="#depth">Depth</a><a href="#replay">Replay</a><a href="#stress">Gaps</a><a href="#restart">Recovery</a><a href="#inspect">File check</a></nav><small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small></header>
 <div id="replay"><div class="intro"><h1>Hourly funding changes</h1>
 <p>This dYdX sample covers a full week. Select an hour to hide its rate, then compare the apparent move with the two hourly changes.</p></div>
 <noscript>Enable JavaScript to run this offline replay.</noscript>
@@ -236,6 +276,41 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
 <aside id="checkReport" aria-live="polite"><span class="tag" id="fileFlag"></span><h2 id="fileVerdict"></h2><p id="fileDesc"></p><pre id="fileDetail"></pre><div class="actions"><button id="saveFile" class="primary">Export check ↓</button></div></aside>
 </section>
 <p class="caption">Read-only check of your file against a UTC hour grid. Exact duplicates are ignored. A conflict or an invalid timestamp stops the check. No files are uploaded or saved automatically.</p>
+</div>
+<div id="incident" hidden>
+ <div class="intro"><h1 id="iMain">Twelve records, three empty hours</h1>
+ <p id="iLead">Archived funding records for the October 2025 dYdX outage show twelve events in twelve hours per market. Look at the timestamps for SOL. Two events in the same hour were just over two minutes apart.</p></div>
+ <div class="between tools">
+  <div id="iMarket" class="tabbar" role="group" aria-label="Market for the incident"></div>
+  <label class="threshold">Compare dates <select id="iWindow"><option value="outage">10–11 Oct 2025 · Outage</option><option value="prior">3–4 Oct 2025 · Week before</option><option value="next">17–18 Oct 2025 · Week after</option><option value="lag">17–18 Apr 2026 · Indexer lag</option></select></label>
+ </div>
+ <section class="pane observable">
+  <div class="between"><h2 id="iTitle">Events per UTC hour</h2><span id="iCounts"></span></div>
+  <div id="iRail" role="group" aria-label="Choose a UTC hour"></div>
+  <p class="hint">Select an hour to see the original timestamps. Each solid bar represents one funding event. A dashed box marks an empty hour.</p>
+  <div class="inspectSlot">
+   <div><h2 id="iWhen"></h2><p id="iHint" aria-live="polite"></p></div>
+   <table><thead><tr><th>Effective UTC</th><th>Height</th><th>Rate, bp</th></tr></thead><tbody id="iRows"></tbody></table>
+  </div>
+ </section>
+ <div class="studyNote">
+  <div><h2>Which alerts would go out?</h2><p id="iRule"></p>
+  <p>We require one event in the first minute of each adjacent UTC hour and no other event in either hour. This rule is a choice for this replay. We keep every event, including those outside the first minute.</p></div>
+  <table><thead><tr><th>Rule for this market</th><th>Pairs</th><th>Alerts ≥ 0.10 bp</th></tr></thead><tbody id="iCompare"></tbody></table>
+ </div>
+ <details><summary>Inspect each change</summary><table><thead><tr><th>From</th><th>To</th><th>Change, bp</th><th>Hourly check</th></tr></thead><tbody id="iPairs"></tbody></table></details>
+ <p class="caption">The Indexer records when a rate took effect. We can’t tell when a client first saw it or whether anyone received an alert. <a href="https://status.dydx.trade/incidents/6m2zkvzg0984" target="_blank" rel="noreferrer">Outage notice ↗</a> · <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/INCIDENT.md" target="_blank" rel="noreferrer">Sources and calculations ↗</a></p>
+</div>
+<div id="depth" hidden>
+ <div class="intro"><h1 id="dMain">Same spread, half the bid depth</h1><p id="dLead">Compare the first and sixth SOL snapshots. The best bid and ask were identical in both. The value of bids within 10 basis points of the midpoint fell by 52.18%.</p></div>
+ <div class="between tools"><div id="dMarket" class="tabbar" role="group" aria-label="Market for order book snapshots"></div><span class="sub">12 Dec 2026 · UTC &nbsp; / &nbsp; 30 second intervals</span></div>
+ <section class="pane observable">
+ <div class="between"><h2 id="dTitle">Displayed order value, USD</h2><span class="dKey"><i></i>Bids <i></i>Asks</span></div>
+ <div id="dChart" role="group" aria-label="Select an order book snapshot"></div>
+ <div class="inspectSlot"><div><h2 id="dWhen"></h2><p id="dText" aria-live="polite"></p></div>
+ <table><thead><tr><th id="dWhich">Book</th><th>First</th><th>Selected</th><th>Change</th></tr></thead><tbody id="dValues"></tbody></table></div>
+ </section>
+ <p class="caption">These 21 snapshots were collected separately from the outage study. They show displayed orders at the time of each request. Orders can change before execution. No trades or liquidations are inferred. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/DEPTH.md" target="_blank" rel="noreferrer">Inspect the snapshot method ↗</a></p>
 </div>
 <footer class="between"><p>Source data from the <a href="https://indexer.dydx.trade/docs/" target="_blank" rel="noreferrer">dYdX Indexer</a>. The Python benchmark checks the fixed inputs, duplicates, conflicts and reordering. This replay evaluates data quality only.</p><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" rel="noreferrer" target="_blank">Inspect the code ↗</a></footer>
 </main>
@@ -413,6 +488,7 @@ new ResizeObserver(draw).observe($('chart'))
 </script>
 <script>
 @@LAB@@
+@@OBSERVATIONS@@
 </script>
 
 <script>

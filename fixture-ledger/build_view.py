@@ -27,9 +27,11 @@ def build():
     code = (ROOT / "signed.js").read_text(encoding="utf-8")
     code += "\n;\n" + (ROOT / "chain.js").read_text(encoding="utf-8")
     code += "\n;\n" + (ROOT / "batch.js").read_text(encoding="utf-8")
+    code += "\n;\n" + (ROOT / "audit.js").read_text(encoding="utf-8")
     if re.search(r"</script", code, re.I):
         raise ValueError("Unexpected closing script tag")
     values = {
+        "@@WINDOW@@": inline(read("window")),
         "@@DATA@@": inline({name: read(name) for name in SOURCES}),
         "@@SIGNED_JSON@@": inline(read("devnet")),
         "@@SIGNED_JS@@": code,

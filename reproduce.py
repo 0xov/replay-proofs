@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent
 PY = (sys.executable, "-B")
 # Discover additional tests, but fail if a shipped suite is missing.
 SUITES = {
-    "funding-replay": ("benchmark check_window holdout recheck restart sdk_overlap", "inspect"),
-    "fixture-ledger": ("devnet pilot recheck verify", "batch chain devnet_signed signed"),
+    "funding-replay": ("benchmark check_window incident depth watch holdout recheck restart sdk_overlap", "inspect"),
+    "fixture-ledger": ("devnet pilot recheck verify window", "audit batch chain devnet_signed signed"),
 }
 
 
@@ -62,18 +62,22 @@ def funding(folder, node):
     # Each command recomputes and byte-compares its own checked-in JSON report.
     for script in ("benchmark.py", "holdout.py", "restart_demo.py"):
         run(folder, *PY, script)
+    incident, _ = run(folder, *PY, "incident.py")
+    print("  Historical      " + incident.splitlines()[0])
+    run(folder, *PY, "depth.py", "--check")
+    print("  Order book      Local depth metrics checked against saved levels")
     study = json.loads((folder / "holdout.json").read_bytes())
     restart = json.loads((folder / "restart.json").read_bytes())["summary"]
     totals = [window["totals"] for window in study["windows"].values()]
     trials = [t for window in totals for t in window["bursts"].values()]
     count = sum(t["omissions"] for t in trials)
     restored = sum(t["backfills"] for t in trials)
-    print(f"  Observations    {sum(t['slots'] for t in totals):,} hourly slots, "
+    print(f"  Normal weeks    {sum(t['slots'] for t in totals):,} hourly slots, "
           f"{sum(t['gaps'] for t in totals)} source gaps")
     print(f"  Simulations     {restored:,}/{count:,} backfills restored the reference pairs")
     print(f"  SQLite restart  {restart['crashes']} forced exits, {restart['attempts']} deliveries, "
           f"{restart['uniqueEffects']} distinct local effects, {restart['pending']} pending")
-    print("  Scope           Controlled omissions and local retries only")
+    print("  Scope           Historical event times, controlled omissions and local retries")
     tests(folder, node)
     rebuild(folder)
 
@@ -90,6 +94,9 @@ def ledger(folder, node):
         raise ValueError("Unexpected score release")
     for sample in ("signed.json", "devnet.json"):
         run(folder, node, "signed.js", sample, "manifest.json")
+    result, _ = run(folder, *PY, "window.py")
+    if json.loads(result) != json.loads((folder / "window.json").read_bytes()):
+        raise ValueError("Saved RPC summary differs")
     print(f"  Simulations     {len(reports)} cases, scores withheld in {len(reports)-1}")
     print("  Mean Brier loss " + " -> ".join(f"{v['mean']:.3f}" for v in released[0]["scores"])
           + " after a synthetic result correction")
@@ -108,7 +115,7 @@ def snapshot(work):
         for path in source.iterdir():
             if path.suffix in {".py", ".js", ".json", ".txt", ".html"} and path.is_file():
                 shutil.copyfile(path, target / path.name)
-    for directory in ("funding-replay/fixtures", "funding-replay/holdout"):
+    for directory in ("funding-replay/incident", "funding-replay/fixtures", "funding-replay/holdout"):
         shutil.copytree(ROOT / directory, work / directory, copy_function=shutil.copyfile)
 
 

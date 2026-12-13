@@ -1,0 +1,18 @@
+{
+  "finalized_tip": 532252371,
+  "first_available_block": 116113408,
+  "first_slot": 532239233,
+  "forecast_v1_hints": 1,
+  "in_window": 2,
+  "last_slot": 532239433,
+  "memo_fields_in_window": 1,
+  "newest_slot": 532239333,
+  "oldest_slot": 532239285,
+  "page_limit": 3,
+  "page_size": 32,
+  "pages_read": 1,
+  "pinned_matches": 1,
+  "pinned_slot": 532239333,
+  "rows_read": 2,
+  "successful_in_window": 2
+}

@@ -231,6 +231,33 @@ a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-of
 #blind-view .panel{box-shadow:none}
 @media(max-width:860px){nav{height:auto;padding:15px 0 0}.hero{grid-template-columns:minmax(0,1.2fr) minmax(250px,1fr);gap:18px;padding:24px 0}.modebar{gap:10px}.modebar button{font-size:13px;background:none}.panel{padding:17px}.anchor{padding:0 0 12px}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding:20px 0 18px;gap:14px}.hero h1{font-size:26px}.hero .description{font-size:14px}.meta{font-size:12px}.modebar button{font-size:12px}.rail strong{font-size:28px}.hero .summary-board{padding:0}.summary-board .flex+.flex{padding-top:5px}.hero .summary-board strong{font-size:13px}#signed-view code{font-size:12px}.panel h2{font-size:18px}.panel{padding:15px}.anchor{padding:0 0 10px}.anchor h2{font-size:14px}.anchor .chainActions{gap:9px}#signed-view .kicker{font-size:12px}#batch-lab h2{font-size:21px}.note,.notice,#chain-out{font-size:13px}}
+#audit-metric{display:flex;align-items:center;justify-content:space-between;border-block:1px solid #ced9cf;padding:13px 0;gap:18px}
+#audit-metric div:nth-child(2){color:#738278;font-size:21px}
+#audit-metric strong{display:block;font:500 32px/1.25 var(--mono);letter-spacing:-1.5px}
+#audit-metric div:last-child{color:#125d45;text-align:right}#audit-metric span{font-size:13px}
+#audit-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+#audit-tools button{font:550 14px/1.3 var(--sans);border:1px solid #c7d1cb;background:white;color:#36443a;border-radius:4px;padding:10px 15px}
+#audit-tools button:is(:hover,[aria-pressed=true]){background:#174632;border-color:#174632;color:white}
+.audit-columns,.audit-receipt{display:grid;grid-template-columns:1.09fr 1fr;gap:24px}
+#audit-story,#audit-foot{font-size:14px;line-height:1.5;margin:10px 0}
+#audit-foot{margin:16px 0 0}
+#audit-view td{padding:12px 3px;font-weight:500}
+#audit-view td:first-child{width:39%}#audit-view th:nth-child(2),#audit-view td:nth-child(2){text-align:right}
+#audit-rows tr.changed{background:#fcf0e1;color:#803712}
+#audit-checks{margin-top:15px}
+#audit-checks div{display:flex;justify-content:space-between;gap:9px;border-block-start:1px solid var(--line);padding:11px 0;font-size:14px}
+#audit-checks b{color:#13543b;font-weight:600;text-align:right}#audit-checks b[data-match=false]{color:#a14311}
+#audit-checks b[data-match=null]{color:#655127}
+#audit-reason{font-size:14px;line-height:1.5;padding:12px 14px;background:#eef4ee;margin-top:10px}
+.audit-receipt{margin-top:22px;padding:22px 0;border-top:1px solid var(--line)}
+.audit-receipt h2{font:600 19px/1.25 var(--sans);letter-spacing:-.42px}
+.audit-receipt p,.audit-receipt a{font-size:14px;line-height:1.55;color:#48584f;margin:7px 0}
+.audit-receipt a{color:#105d43}#audit-hashes{font:13px var(--mono);overflow-wrap:anywhere}
+#audit-hashes p{margin:10px 0 4px}
+#audit-view details{margin-top:0}
+@media(max-width:860px){.audit-columns,.audit-receipt{grid-template-columns:1fr;gap:14px}#audit-tools button{font-size:13px;padding:9px 10px}.modebar{display:flex;justify-content:space-between}.modebar button{flex:auto}#audit-metric strong{font-size:26px}}
+@media(max-width:700px){#audit-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 13px}#audit-tools button{height:100%;padding:9px 3px;font-size:12px}.modebar{gap:8px}.modebar button{flex:0 1 auto;font-size:12px;white-space:nowrap}.audit-columns{gap:12px}#audit-view td,#audit-view td:not(:first-child){font-size:13px}#audit-view th{font-size:11px}#audit-tools button{min-height:42px}#audit-checks div{font-size:13px}#audit-metric{padding:0;border:0}#audit-metric span{font-size:12px}}
+@media(max-width:360px){.modebar button{font-size:11px}.modebar{gap:5px}#audit-view td,#audit-view td:not(:first-child){font-size:12px}}
 </style>
 </head>
 <body>
@@ -239,12 +266,20 @@ a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-of
   <nav aria-label="Demo information">
     <a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Fixture Ledger</a>
     <div class="modebar" role="group" aria-label="Choose an exercise">
+     <button id="show-audit" aria-controls="audit-view" aria-pressed="false">Audit</button>
      <button id="show-replay" aria-controls="replay-view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18 M7 8V17"/></svg>Score replay</button>
      <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Signature</button>
      <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Blind review</button>
     </div>
     <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Fictional matches</span></div>
   </nav>
+  <div class="hero" id="audit-hero" hidden>
+    <div>
+     <h1>Can you trust the published score?</h1>
+     <p class="description">Try changing a forecast after the game. Compare a sheet the publisher can edit with a hash saved by a reader and the original Solana Devnet Memo.</p>
+    </div>
+    <div id="audit-metric" aria-label="Mean Brier loss" aria-live="polite"><div><span>Brier loss · 4 games</span><strong id="audit-before"></strong></div><div>→</div><div><span id="audit-count"></span><strong id="audit-after"></strong></div></div>
+  </div>
   <div class="hero" id="replay-hero">
 
    <div><h1>Silver Elm’s corrected result</h1><p class="description">The scorekeeper reversed the home and away scores in the fourth match. Switch between the two versions to see how that changes the average loss across all four games.</p></div>
@@ -277,6 +312,31 @@ a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-of
  </div>
 </header>
 <main>
+ <div id="audit-view" hidden>
+   <div id="audit-tools" role="group" aria-label="Choose a publishing scenario"></div>
+   <div class="audit-columns">
+    <section class="panel">
+     <h2 id="audit-title">Review the published sheet</h2>
+     <p id="audit-story" class="note"></p>
+     <table aria-label="Revised forecasts and individual losses">
+      <thead><tr><th>Home team</th><th>Win</th><th>Score</th><th>Loss</th></tr></thead>
+      <tbody id="audit-rows"></tbody>
+     </table>
+     <p id="audit-foot" class="note"></p>
+    </section>
+    <section class="panel">
+     <h2>Which records still match?</h2>
+     <div id="audit-checks"></div>
+     <p id="audit-reason" aria-live="polite"></p>
+    </section>
+   </div>
+   <div class="audit-receipt">
+    <div><h2>What a new reader can retrieve</h2><p>Someone who saved the original hash can catch a rewritten forecast without a blockchain. A new reader can look up the signed hash on Solana Devnet even if the publisher has replaced the sheet.</p></div>
+    <div><p id="audit-window"></p><p>We chose this window after publication. It cannot establish that this is the only forecast or that the result is accurate.</p>
+    <a href="#signed">Verify the receipt</a> &nbsp;·&nbsp; <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/WINDOW.md" rel="noreferrer" target="_blank">Inspect the RPC check ↗</a></div>
+   </div>
+   <details><summary>Compare the SHA-256 digests</summary><div id="audit-hashes"></div><p class="note">The separate hash models a reader who kept a trusted copy. Both examples ship with this demo. Only the forecast file has a signed Devnet receipt. The score history has its own local record.</p></details>
+ </div>
  <div id="replay-view">
  <div class="columns">
   <section class="panel">
@@ -849,7 +909,76 @@ for(const k of BatchPolicy.cases){
  b.onclick=()=>runBatch(k);get('batch-cases').append(b);
 }
 runBatch('conflict');
-const exercises={replay:'Fictional matches',signed:'Devnet',blind:'Fictional data'};
+const auditModes={
+ clean:['Original','The four forecasts agree','The scorekeeper has already corrected Silver Elm’s result. All four forecasts are still present.','Each reference matches. The signature covers the forecasts. None of these checks tells us whether the scorekeeper was right.'],
+ changed:['Rewrite a pick','A draw becomes easier to predict','After a 1–1 draw, the editor changes Juniper Vale’s win probability from 60% to 10% and replaces the checksum.','The edited sheet agrees with its own new checksum. Both independent references expose the changed probability.'],
+ omitted:['Drop a loss','The worst prediction disappears','Juniper Vale drew 1–1. Removing the forecast for that game takes a loss of 0.360 out of the average. The editor also replaces the checksum.','The publisher controls the sheet and its checksum. Both the saved hash and the signed forecast disagree with the shortened file.'],
+ result:['Edit a score','The prediction stays at 60%','The editor turns Juniper Vale’s draw into a 2–1 win. The four published probabilities stay the same.','All three forecast checks pass. Only the separate result history flags the change. A trusted score source is still needed.'],
+ dual:['Post twice','Two forecasts for one round','In this simulation a publisher posts two versions, then reveals the better one. The visible file still matches its original receipt.','A single receipt cannot rule out a second forecast. A simulated search across a declared round finds two different hashes and rejects it.'],
+ incomplete:['Partial history','Part of the record is missing','The visible file matches its receipt. In this simulation the reader cannot retrieve every slot in the declared publication window.','The simulated check leaves the round open. Finding a matching receipt in a partial history does not rule out a competing forecast.']
+}
+let auditCounter=0
+function auditEl(parent,tag,txt){
+ const el=document.createElement(tag)
+ if(txt!=null)el.textContent=txt
+ parent.append(el)
+ return el
+}
+async function compareForecast(name){
+ const call=++auditCounter
+ const [label,title,story,reason]=auditModes[name]
+ for(const b of get('audit-tools').children)b.setAttribute('aria-pressed',String(b.dataset.action===name))
+ const view=get('audit-view')
+ view.dataset.case='working'
+ get('audit-title').textContent=title
+ get('audit-story').textContent=story
+ get('audit-foot').textContent=''
+ get('audit-reason').textContent='Recomputing the checks…'
+ for(const id of ['audit-rows','audit-checks','audit-hashes','audit-before','audit-after','audit-count'])get(id).replaceChildren()
+ try{
+   const r=await FixtureAudit.run(name,{...source,devnet:signedFixture})
+   if(call!==auditCounter)return
+   get('audit-before').textContent=r.before.brier.toFixed(4)
+   get('audit-after').textContent=r.after.brier.toFixed(4)
+   get('audit-count').textContent='Shown · '+r.coverage+' games'
+   for(const row of r.rows){
+     const tr=auditEl(get('audit-rows'),'tr')
+     if(!row.match || row.scoreAfter?.join()!=row.scoreBefore.join())tr.className='changed'
+     const score=row.scoreAfter
+     const loss=score?Math.pow(row.after/1000-Number(score[0]>score[1]),2):null
+     for(const txt of [row.home,row.after==null?'Omitted':row.after/10+'%',score?score.join('–'):'—',score?loss.toFixed(3):'—'])auditEl(tr,'td',txt)
+   }
+   get('audit-foot').textContent=r.matched+' of '+r.total+' original forecasts unchanged. Mean Brier loss averages the squared errors on the games shown. Lower is better.'
+   function status(key,value,custom){
+     const line=auditEl(get('audit-checks'),'div')
+     auditEl(line,'span',key)
+     const txt=custom || (value===null?'Unverified':value?'Matches':'Mismatch')
+     auditEl(line,'b',txt).dataset.match=String(value)
+   }
+   for(const [key,out] of [['Sheet’s own checksum',r.sheet],['Hash saved by a reader',r.retained],['Signed Devnet Memo',r.memo]]){
+     status(key,out.match)
+     auditEl(get('audit-hashes'),'p',key)
+     auditEl(get('audit-hashes'),'code',out.digest||'Unavailable')
+   }
+   status('Separate result history',r.revisionMatch)
+   if(r.batch)status('Round search · simulation',r.batch.verdict==='INCONCLUSIVE'?null:false,r.batch.verdict==='INCONCLUSIVE'?'Incomplete':'Conflict')
+   get('audit-reason').textContent=r.memo.match==null?'Signature check unavailable. The local comparison still works. Verify the signed file with Node before relying on the Memo.':reason
+   view.dataset.case=name
+ }catch(e){
+   if(call!==auditCounter)return
+   get('audit-reason').textContent='This comparison could not run. Try a browser with Web Crypto or the Node tests.'
+   view.dataset.case='unavailable'
+ }
+}
+for(const name of FixtureAudit.cases){
+ const b=auditEl(get('audit-tools'),'button',auditModes[name][0])
+ b.dataset.action=name
+ b.onclick=()=>compareForecast(name)
+}
+const observed=@@WINDOW@@
+get('audit-window').textContent='A saved Devnet query across slots '+observed.first_slot+'–'+observed.last_slot+' returned '+observed.in_window+' references to the test address. One matched the signed transaction at slot '+observed.pinned_slot+'.'
+compareForecast(new URLSearchParams(location.search).get('sheet')==='clean'?'clean':'omitted')
+const exercises={audit:'Fictional matches',replay:'Fictional matches',signed:'Devnet',blind:'Fictional data'};
 function chooseExercise(){
  const name=location.hash.slice(1);
  const mode=name==='batch'?'signed':Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
