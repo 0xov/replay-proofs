@@ -139,7 +139,7 @@
   $('run').onclick=run
   $('saveFile').onclick=()=>{if(report)save('funding-window',report)}
   function route(){
-    const hash=location.hash.slice(1),tab=['stress','inspect','restart','incident','depth'].includes(hash)?hash:'replay'
+    const hash=location.hash.slice(1),tab=['replay','stress','inspect','restart','incident','depth'].includes(hash)?hash:new URLSearchParams(location.search).has('hour')?'replay':'incident'
     for(const el of $('nav').children){
       const name=el.hash.slice(1)
       $(name).hidden=name!==tab

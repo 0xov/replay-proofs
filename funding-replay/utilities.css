@@ -1,0 +1,102 @@
+/* Secondary views share the desk's type, rules and interaction states. */
+:is(#depth,#replay,#stress,#restart,#inspect) {
+  --ink:#112237; --sub:#496077; --edge:#d2dbe4; --teal:#1858c9; --rust:#b44011;
+  color:var(--ink);
+}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(button,select,input,textarea,.pane,.tabbar,#caseDetail) {
+  border-radius:0; box-shadow:none;
+}
+:is(#depth,#replay,#stress,#restart,#inspect) .pane {border-top:2px solid var(--ink)}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(aside,.inspectSlot,#caseDetail,.controls,.cases,.runCols) {background:#f3f6f9}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.primary,.tabbar button[aria-pressed=true],.weeks button[aria-pressed=true]) {
+  color:white; background:var(--teal); border-color:var(--teal)
+}
+:is(#depth,#replay,#stress,#restart,#inspect) .primary:hover {background:#103f98}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(button,select,textarea,input,summary):focus-visible {
+  outline:3px solid var(--teal); outline-offset:2px
+}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.tabbar,#stages,.weeks) button:focus-visible {
+  outline-offset:-4px; outline:2px solid currentColor
+}
+:is(#depth,#replay,#stress,#restart,#inspect) .tabbar button {min-height:40px}
+:is(#depth,#replay,#stress,#restart,#inspect) .caption {line-height:1.55}
+#stress [data-kind=masked], #stress [data-kind=false] {--tint:var(--rust)}
+#stress [data-kind=false] {--tint:#dc965c}
+#stress [data-kind=corroborated] {--tint:#315c94}
+#stress [data-kind=quiet] {--tint:#cbd6e3}
+#stress [data-kind=edge] {--tint:#eff2f6}
+#stress .weeks button p b {font-family:var(--mono)}
+#inspect #fileDetail {color:var(--ink);background:transparent}
+#inspect .fields input {padding-inline:6px}
+#inspect .inputs button.primary {color:white;background:var(--teal)}
+
+#depth #dChart i,#depth .dKey i {background:var(--teal)}
+#depth #dChart i+i,#depth .dKey i+i {background:#8396ad}
+#depth #dChart i {height:var(--depth)}
+#depth #dChart button::before {content:'#' attr(data-number);color:var(--sub);font-size:12px}
+#depth #dChart button[aria-pressed=true] {color:var(--teal);border-color:var(--teal)}
+#depth #dChart button[aria-pressed=true]::before {font-weight:700;color:inherit}
+#depth table th:not(:first-child) {font-family:var(--mono)}
+#depth #dValues td {font-size:13px}
+#depth #dValues td:first-child {font:500 13px var(--sans)}
+#depth #dValues tr:first-child td:last-child {font-weight:700}
+#depth .inspectSlot {gap:20px;grid-template-columns:minmax(0,1fr) minmax(376px,1.1fr)}
+
+#replay #export {color:var(--teal);font-size:13px}
+#replay .intro p {max-width:760px}
+#replay .benchmark {margin-top:21px}
+#replay .benchmark h2 {font-size:20px}
+#replay tr.active {background:#eaf1fd}
+#replay #pooledResults {margin-top:12px;border-top:2px solid var(--ink);background:white}
+#pooledResults :is(td,th) {padding:9px 13px;font:14px var(--sans);text-align:left}
+#pooledResults thead th {color:var(--sub);background:#f3f6f9;font-size:13px}
+#pooledResults tbody th {font-weight:550}
+#pooledResults tr>:last-child {text-align:right}
+#pooledResults b,#pooledResults small {font:600 14px var(--mono)}
+#pooledResults small {font-weight:400;color:var(--sub)}
+#replay .controls input,#stress #gapRange {min-height:30px}
+#replay .cases button,#replay .threshold select {min-height:40px}
+
+#restart #stages button[aria-pressed=true] {box-shadow:inset 3px 0 var(--teal);color:#154a98}
+#restart #stages button:focus-visible {outline:2px solid var(--teal);outline-offset:-3px}
+#restart .track i {border-radius:0}
+#restart .track .on {background:var(--teal)}
+#restart .track .retry {background:var(--rust)}
+#restart aside {gap:12px;min-width:0}
+#restart #retryTrace {border-top:1px solid var(--edge);margin-top:17px;padding-top:13px}
+#retryTrace h3,#retryCompare caption {font:600 14px var(--sans);text-align:left}
+#retryCompare caption {border-top:1px solid var(--edge);padding:12px 0 4px}
+#retryId {display:block;font:13px/1.5 var(--mono);margin:6px 0 0;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
+#retryCompare :is(th,td) {padding:6px 0;font-size:13px}
+#retryCompare th {font-weight:500}
+#retryCompare thead th {color:var(--sub);font-size:12px}
+#retryCompare tr:last-child td:nth-child(3) {color:var(--rust);font-weight:bold}
+@media(max-width:760px) {
+  #depth .inspectSlot {grid-template-columns:minmax(0,1fr);gap:15px}
+  #depth #dChart {grid-template-columns:minmax(0,1fr);margin-top:10px;gap:0}
+  #depth #dChart button {display:grid;grid-template-columns:24px 67px minmax(0,1fr);align-items:center;
+    gap:7px;min-height:42px;border-bottom:1px solid var(--edge);padding:6px}
+  #depth #dChart button::before {text-align:left}
+  #depth #dChart time {font-size:13px;grid-column:2;grid-row:1}
+  #depth #dChart b {height:23px;grid-column:3;grid-row:1;align-items:start;flex-direction:column;
+    background:repeating-linear-gradient(90deg,#dce4e8 0 1px,transparent 1px 25%)}
+  #depth #dChart i {height:10px;width:var(--depth)}
+  #depth #dChart button[aria-pressed=true] {box-shadow:inset 3px 0 var(--teal);border-color:var(--edge)}
+  #restart #stages button {min-height:44px}
+  #replay #pooledResults :is(td,th) {padding:9px 4px;font-size:13px}
+  #pooledResults b,#pooledResults small {font-size:13px}
+  #replay .legend span {font-size:12px}
+  #replay .cases {display:grid;grid-template-columns:repeat(2,1fr)}
+  #replay .cases button {font-size:13px}
+}
+@media(max-width:375px) {
+  #depth #dValues td,#depth table th {font-size:12px}
+  #depth #dValues td:first-child {font-size:12px}
+  #replay #pooledResults :is(td,th) {padding-inline:2px;font-size:12px;white-space:normal}
+  #pooledResults b,#pooledResults small {font-size:12px;white-space:nowrap}
+  #restart #retryCompare :is(th,td) {font-size:12px}
+}
+@media(max-width:760px) {
+  #stress #length {flex:1 0 100%}
+  #replay .table:has(#sensitivity) :is(td,th) {padding:8px 3px;font-size:12px}
+}

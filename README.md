@@ -16,13 +16,13 @@ The [SQLite replay](https://0xov.github.io/replay-proofs/funding-replay/#restart
 
 ## [Fixture Ledger](fixture-ledger/)
 
-[Remove the worst pick](https://0xov.github.io/replay-proofs/fixture-ledger/#audit) from four fictional predictions. The average Brier loss falls from 0.1450 to 0.0733. A new checksum on the edited sheet passes. A reader’s earlier copy and the signed Solana Devnet Memo both expose the change.
+[Restore the missing pick](https://0xov.github.io/replay-proofs/fixture-ledger/#audit) on a fictional match sheet. The fourth game takes the average Brier loss from 0.0733 back to 0.1450. A new checksum on the edited sheet passes. A reader’s earlier copy and the signed Solana Devnet Memo both expose the change.
 
 [Try six cases](fixture-ledger/AUDIT.md), including a score change that neither forecast hash can detect. The [public address search](fixture-ledger/WINDOW.md) returned two references in 201 slots. One matches the original signed Memo. This retrospective search cannot prove a unique forecast or a complete publication history.
 
 [Check the original signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) without a wallet. [Inspect two competing records](https://0xov.github.io/replay-proofs/fixture-ledger/#batch) in a separate simulation.
 
-[![Comparing a rewritten sheet with two earlier references](fixture-ledger/preview.png)](https://0xov.github.io/replay-proofs/fixture-ledger/#audit)
+[![Checking an omitted prediction against the original hash](fixture-ledger/preview.png)](https://0xov.github.io/replay-proofs/fixture-ledger/#audit)
 
 ## Reproduce the results
 

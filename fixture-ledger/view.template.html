@@ -258,27 +258,37 @@ a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-of
 @media(max-width:860px){.audit-columns,.audit-receipt{grid-template-columns:1fr;gap:14px}#audit-tools button{font-size:13px;padding:9px 10px}.modebar{display:flex;justify-content:space-between}.modebar button{flex:auto}#audit-metric strong{font-size:26px}}
 @media(max-width:700px){#audit-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 13px}#audit-tools button{height:100%;padding:9px 3px;font-size:12px}.modebar{gap:8px}.modebar button{flex:0 1 auto;font-size:12px;white-space:nowrap}.audit-columns{gap:12px}#audit-view td,#audit-view td:not(:first-child){font-size:13px}#audit-view th{font-size:11px}#audit-tools button{min-height:42px}#audit-checks div{font-size:13px}#audit-metric{padding:0;border:0}#audit-metric span{font-size:12px}}
 @media(max-width:360px){.modebar button{font-size:11px}.modebar{gap:5px}#audit-view td,#audit-view td:not(:first-child){font-size:12px}}
+@@PAPER@@
+@@UTIL_CSS@@
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <nav aria-label="Demo information">
-    <a href="../index.html" class="brand" aria-label="Back to Replay Proofs"><span aria-hidden="true">←</span>Fixture Ledger</a>
-    <div class="modebar" role="group" aria-label="Choose an exercise">
-     <button id="show-audit" aria-controls="audit-view" aria-pressed="false">Audit</button>
-     <button id="show-replay" aria-controls="replay-view" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18 M7 8V17"/></svg>Score replay</button>
-     <button id="show-signed" aria-controls="signed-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1.7 18 4.5V9Q18 15 10 18.5Q2 15 2 9V4.5Z M6 9.5L9 12.5 14 7.5"/></svg>Signature</button>
-     <button id="show-blind" aria-controls="blind-view" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18.5 18.5"/></svg>Blind review</button>
+  <nav aria-label="Fixture Ledger">
+    <a href="../index.html" class="brand" aria-label="Fixture Ledger, back to index">Fixture Ledger</a>
+    <div class="modebar" role="group" aria-label="Views">
+     <button id="show-audit" aria-controls="audit-view" aria-pressed="true">Match sheet</button>
+     <button id="show-replay" aria-controls="replay-view" aria-pressed="false">Score replay</button>
+     <button id="show-signed" aria-controls="signed-view" aria-pressed="false">Signature</button>
+     <button id="show-blind" aria-controls="blind-view" aria-pressed="false">Blind review</button>
     </div>
-    <div class="meta"><span>Fixture demo</span><b> &nbsp; / &nbsp; </b> <span id="scope" style="color:#d2dce6">Fictional matches</span></div>
+    <span id="scope">Fictional matches</span>
   </nav>
-  <div class="hero" id="audit-hero" hidden>
-    <div>
-     <h1>Can you trust the published score?</h1>
-     <p class="description">Try changing a forecast after the game. Compare a sheet the publisher can edit with a hash saved by a reader and the original Solana Devnet Memo.</p>
-    </div>
-    <div id="audit-metric" aria-label="Mean Brier loss" aria-live="polite"><div><span>Brier loss · 4 games</span><strong id="audit-before"></strong></div><div>→</div><div><span id="audit-count"></span><strong id="audit-after"></strong></div></div>
+  <div id="audit-hero" hidden>
+   <div class="fixture">
+    <div class="playDate">Full time &nbsp; / &nbsp; Match 3 of 4</div>
+    <h1><span>Juniper Vale</span>
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path d="m16 3-8 3L1 18l9 5 3-4v25h22V19l3 4 9-5L40 6l-8-3Q24 11 16 3" fill="#f8dd85"/><path fill="#1c6753" d="m13 19 4-14 4 2v37h-5V21zm14-12 4-2 4 14-3 2v23h-5z"/></svg>
+    <strong id="featured-score">1–1</strong>
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path d="m16 3-8 3L1 18l9 5 3-4v25h22V19l3 4 9-5L40 6l-8-3Q24 11 16 3" fill="#f47861"/><path fill="#fff3dc" d="M13 18h22v6H13zm0 13h22v6H13z"/></svg>
+    <span>Coral Birch</span></h1>
+    <p id="featured-pick"></p>
+   </div>
+   <div class="ledgerTotal">
+    <span class="playDate">Mean Brier loss &nbsp; / &nbsp; Lower is better</span>
+    <div id="audit-metric" aria-label="Mean Brier loss" aria-live="polite"><div><span>Original · 4 games</span><strong id="audit-before"></strong></div><div>→</div><div><span id="audit-count"></span><strong id="audit-after"></strong></div></div>
+   </div>
   </div>
   <div class="hero" id="replay-hero">
 
@@ -313,29 +323,34 @@ a,.note a,.anchor a,.chainActions a,#sig-restore{color:#106147;text-underline-of
 </header>
 <main>
  <div id="audit-view" hidden>
-   <div id="audit-tools" role="group" aria-label="Choose a publishing scenario"></div>
+   <div class="publication"><div><h2 id="audit-title">Match sheet</h2><p id="audit-story"></p></div><button id="undo-pick">Restore pick</button></div>
    <div class="audit-columns">
-    <section class="panel">
-     <h2 id="audit-title">Review the published sheet</h2>
-     <p id="audit-story" class="note"></p>
-     <table aria-label="Revised forecasts and individual losses">
-      <thead><tr><th>Home team</th><th>Win</th><th>Score</th><th>Loss</th></tr></thead>
+    <section class="sheet">
+     <div class="ledgerHead"><h2>Published picks</h2><span>Home win probabilities</span></div>
+     <table aria-label="Fictional fixtures and individual Brier losses">
+      <thead><tr><th>Home / Away</th><th>Pick</th><th>Score</th><th>Loss</th></tr></thead>
       <tbody id="audit-rows"></tbody>
      </table>
-     <p id="audit-foot" class="note"></p>
+     <p id="audit-foot"></p>
     </section>
-    <section class="panel">
-     <h2>Which records still match?</h2>
+    <section class="receipt">
+     <div class="ledgerHead"><h2>Reader’s checks</h2><label><input type="checkbox" id="no-copy"> No saved copy</label></div>
      <div id="audit-checks"></div>
      <p id="audit-reason" aria-live="polite"></p>
+     <div class="ticket"><span>Solana Devnet · Saved receipt</span><span>12 Dec 2026 · Slot 532239333</span>
+      <div><a href="#signed">Verify signature →</a> <a target="_blank" rel="noreferrer" href="https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet">Open Explorer ↗</a></div>
+     </div>
     </section>
    </div>
-   <div class="audit-receipt">
-    <div><h2>What a new reader can retrieve</h2><p>Someone who saved the original hash can catch a rewritten forecast without a blockchain. A new reader can look up the signed hash on Solana Devnet even if the publisher has replaced the sheet.</p></div>
-    <div><p id="audit-window"></p><p>We chose this window after publication. It cannot establish that this is the only forecast or that the result is accurate.</p>
-    <a href="#signed">Verify the receipt</a> &nbsp;·&nbsp; <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/WINDOW.md" rel="noreferrer" target="_blank">Inspect the RPC check ↗</a></div>
-   </div>
-   <details><summary>Compare the SHA-256 digests</summary><div id="audit-hashes"></div><p class="note">The separate hash models a reader who kept a trusted copy. Both examples ship with this demo. Only the forecast file has a signed Devnet receipt. The score history has its own local record.</p></details>
+   <section class="edition"><h2>Compare edits</h2><div id="audit-tools" role="group" aria-label="Choose a publishing scenario"></div></section>
+   <details><summary>Forecast hashes &amp; source records</summary>
+     <div id="audit-hashes"></div>
+     <p class="note">“No saved copy” models a reader without a prior hash. The original file remains in the demo for comparison. The signed Memo covers only the forecasts. The result history is local.</p>
+     <p id="audit-window" class="note"></p>
+     <a href="#batch">Try a competing forecast →</a>
+     <p class="note">This window was chosen after publication. It cannot confirm the scores or rule out other forecasts.</p>
+     <a href="https://github.com/0xov/replay-proofs/blob/main/fixture-ledger/WINDOW.md" rel="noreferrer" target="_blank">Inspect the query ↗</a>
+   </details>
  </div>
  <div id="replay-view">
  <div class="columns">
@@ -910,13 +925,16 @@ for(const k of BatchPolicy.cases){
 }
 runBatch('conflict');
 const auditModes={
- clean:['Original','The four forecasts agree','The scorekeeper has already corrected Silver Elm’s result. All four forecasts are still present.','Each reference matches. The signature covers the forecasts. None of these checks tells us whether the scorekeeper was right.'],
- changed:['Rewrite a pick','A draw becomes easier to predict','After a 1–1 draw, the editor changes Juniper Vale’s win probability from 60% to 10% and replaces the checksum.','The edited sheet agrees with its own new checksum. Both independent references expose the changed probability.'],
- omitted:['Drop a loss','The worst prediction disappears','Juniper Vale drew 1–1. Removing the forecast for that game takes a loss of 0.360 out of the average. The editor also replaces the checksum.','The publisher controls the sheet and its checksum. Both the saved hash and the signed forecast disagree with the shortened file.'],
- result:['Edit a score','The prediction stays at 60%','The editor turns Juniper Vale’s draw into a 2–1 win. The four published probabilities stay the same.','All three forecast checks pass. Only the separate result history flags the change. A trusted score source is still needed.'],
- dual:['Post twice','Two forecasts for one round','In this simulation a publisher posts two versions, then reveals the better one. The visible file still matches its original receipt.','A single receipt cannot rule out a second forecast. A simulated search across a declared round finds two different hashes and rejects it.'],
- incomplete:['Partial history','Part of the record is missing','The visible file matches its receipt. In this simulation the reader cannot retrieve every slot in the declared publication window.','The simulated check leaves the round open. Finding a matching receipt in a partial history does not rule out a competing forecast.']
+ clean:['Original','All four picks count','Juniper Vale drew. Its home-win forecast missed by 60 percentage points.','The forecast file matches the signed copy. Verifying the results still takes a separate source.'],
+ changed:['Rewrite a pick','Juniper Vale’s forecast was cut to 10%','The draw now costs the forecaster just 0.010. The original pick cost 0.360.','The editor replaced the file and its checksum. The signed hash still matches the original 60% pick.'],
+ omitted:['Drop a loss','Juniper Vale is missing','The forecaster left out the draw. It was the biggest miss of the four.','The shortened file passes its own checksum. Its hash differs from the one signed on Solana.'],
+ result:['Edit a score','A draw was entered as a home win','The forecast stayed at 60%. Only the score changed.','The signed file covers predictions. The separate score history caught the edit.'],
+ dual:['Post twice','Two versions of the same round','In this simulation the publisher releases only the stronger of two forecasts.','The visible picks match one receipt. The simulated round search finds a second set of picks and rejects the round.'],
+ incomplete:['Partial history','Part of the round is missing','This simulation leaves a gap in the publication history.','The visible file matches. A second version could be hidden in the missing history. The round stays unverified.']
 }
+let edition='omitted'
+get('no-copy').onchange=()=>compareForecast(edition)
+get('undo-pick').onclick=()=>compareForecast(edition==='clean'?'omitted':'clean')
 let auditCounter=0
 function auditEl(parent,tag,txt){
  const el=document.createElement(tag)
@@ -926,6 +944,9 @@ function auditEl(parent,tag,txt){
 }
 async function compareForecast(name){
  const call=++auditCounter
+ edition=name
+ const noCopy=get('no-copy').checked
+ get('undo-pick').textContent=name==='clean'?'Drop this pick':name==='omitted'?'Restore pick':'Show original'
  const [label,title,story,reason]=auditModes[name]
  for(const b of get('audit-tools').children)b.setAttribute('aria-pressed',String(b.dataset.action===name))
  const view=get('audit-view')
@@ -941,26 +962,50 @@ async function compareForecast(name){
    get('audit-before').textContent=r.before.brier.toFixed(4)
    get('audit-after').textContent=r.after.brier.toFixed(4)
    get('audit-count').textContent='Shown · '+r.coverage+' games'
+   const featured=r.rows.find(row=>row.id==='M3')
+   const score=featured.scoreBefore.join('–')
+   get('featured-score').textContent=name==='result'?score+' → '+featured.scoreAfter.join('–'):score
+   get('featured-score').classList.toggle('revised',name==='result')
+   const pick=featured.before/10+'%'
+   get('featured-pick').textContent='Home win '+pick+(name==='changed'?' → '+featured.after/10+'%':'')+
+      (name==='omitted'?'   /   Loss 0.360 excluded':name==='result'?'   /   Score edited':'   /   Pick included')
    for(const row of r.rows){
      const tr=auditEl(get('audit-rows'),'tr')
-     if(!row.match || row.scoreAfter?.join()!=row.scoreBefore.join())tr.className='changed'
-     const score=row.scoreAfter
-     const loss=score?Math.pow(row.after/1000-Number(score[0]>score[1]),2):null
-     for(const txt of [row.home,row.after==null?'Omitted':row.after/10+'%',score?score.join('–'):'—',score?loss.toFixed(3):'—'])auditEl(tr,'td',txt)
+     tr.dataset.fixture=row.id
+     const gone=row.after==null
+     const revised=!gone&&row.scoreAfter.join()!==row.scoreBefore.join()
+     if(!row.match||revised)tr.className=gone?'dropped':'changed'
+     const team=auditEl(tr,'td')
+     auditEl(team,'b',row.home)
+     auditEl(team,'small',row.away)
+     const actual=row.scoreAfter||row.scoreBefore
+     const probability=(row.after??row.before)/1000
+     const loss=Math.pow(probability-Number(actual[0]>actual[1]),2)
+     const cells=[[(row.before/10)+'%',(row.after??row.before)/10+'%'],[row.scoreBefore.join('–'),actual.join('–')],['',loss.toFixed(3)]]
+     for(const [before,after] of cells){
+       const td=auditEl(tr,'td')
+       if(before&&before!==after)auditEl(td,'del',before)
+       auditEl(td,gone?'s':'span',after)
+     }
+     if(gone)auditEl(team,'em','Omitted')
    }
-   get('audit-foot').textContent=r.matched+' of '+r.total+' original forecasts unchanged. Mean Brier loss averages the squared errors on the games shown. Lower is better.'
+   get('audit-foot').textContent='Loss is the squared difference between the forecast and the outcome (1 for a home win, 0 otherwise). The average counts only published picks.'
    function status(key,value,custom){
      const line=auditEl(get('audit-checks'),'div')
      auditEl(line,'span',key)
      const txt=custom || (value===null?'Unverified':value?'Matches':'Mismatch')
      auditEl(line,'b',txt).dataset.match=String(value)
    }
-   for(const [key,out] of [['Sheet’s own checksum',r.sheet],['Hash saved by a reader',r.retained],['Signed Devnet Memo',r.memo]]){
+   for(const [key,out] of [['Publisher’s checksum',r.sheet],['Your saved hash',r.retained],['Signed Devnet Memo',r.memo]]){
+     if(out===r.retained&&noCopy){
+       status(key,null,'Unavailable')
+       continue
+     }
      status(key,out.match)
      auditEl(get('audit-hashes'),'p',key)
      auditEl(get('audit-hashes'),'code',out.digest||'Unavailable')
    }
-   status('Separate result history',r.revisionMatch)
+   status('Score history',r.revisionMatch)
    if(r.batch)status('Round search · simulation',r.batch.verdict==='INCONCLUSIVE'?null:false,r.batch.verdict==='INCONCLUSIVE'?'Incomplete':'Conflict')
    get('audit-reason').textContent=r.memo.match==null?'Signature check unavailable. The local comparison still works. Verify the signed file with Node before relying on the Memo.':reason
    view.dataset.case=name
@@ -976,12 +1021,13 @@ for(const name of FixtureAudit.cases){
  b.onclick=()=>compareForecast(name)
 }
 const observed=@@WINDOW@@
-get('audit-window').textContent='A saved Devnet query across slots '+observed.first_slot+'–'+observed.last_slot+' returned '+observed.in_window+' references to the test address. One matched the signed transaction at slot '+observed.pinned_slot+'.'
+const rangeSummary=(observed.last_slot-observed.first_slot+1)+' slots · '+observed.in_window+' address references · '+observed.pinned_matches+' matching Memo'
+get('audit-window').textContent=rangeSummary+'. Saved Devnet query from slot '+observed.first_slot+' to '+observed.last_slot+'.'
 compareForecast(new URLSearchParams(location.search).get('sheet')==='clean'?'clean':'omitted')
 const exercises={audit:'Fictional matches',replay:'Fictional matches',signed:'Devnet',blind:'Fictional data'};
 function chooseExercise(){
  const name=location.hash.slice(1);
- const mode=name==='batch'?'signed':Object.prototype.hasOwnProperty.call(exercises,name)?name:'replay';
+ const mode=name==='batch'?'signed':Object.prototype.hasOwnProperty.call(exercises,name)?name:new URLSearchParams(location.search).has('result')?'replay':'audit';
  for(const k of Object.keys(exercises)){
   const chosen=k===mode;
   get('show-'+k).setAttribute('aria-pressed',String(chosen));
@@ -995,7 +1041,7 @@ function chooseExercise(){
 for(const k of Object.keys(exercises))get('show-'+k).onclick=()=>{location.hash=k};
 window.addEventListener('hashchange',chooseExercise);
 chooseExercise();
-
+@@UTIL_JS@@
 </script>
 
 

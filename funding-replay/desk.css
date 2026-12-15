@@ -1,0 +1,84 @@
+:root{--ink:#112237;--sub:#4b5d70;--edge:#cfd8e1;--teal:#1858c9;--rust:#b44011;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:#f8fafd;color:var(--ink)}
+main{max-width:1252px}
+header.desk{min-height:64px;border:0;background:#0c1a2d;color:white;box-shadow:0 0 0 100vw #0c1a2d;clip-path:inset(0 -100vw)}
+.desk .brand{color:white;font-size:20px;letter-spacing:-.75px;font-weight:670}
+.desk .brand svg{color:#70a8ff}
+.desk small a{color:#ccd8ed;text-decoration:none}
+.desk #nav{gap:25px}
+.desk #nav a{color:#c1d2e6;font-weight:530}
+.desk #nav a:is(:hover,[aria-current]){color:white}
+.desk #nav a[aria-current]:after{bottom:0;height:3px;background:#76acff}
+.instrument{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:26px 0 21px}
+.deskLabel{display:block;font:500 13px/1.35 var(--sans);letter-spacing:.01em;color:var(--sub)}
+#iMain{font:650 36px/1.16 var(--sans);letter-spacing:-1.7px;margin-top:4px}
+#iMarket{margin-left:auto}
+#incident .tabbar,#iWindow{border:1px solid #bdcbd9;border-radius:3px;color:var(--ink);background:#fff}
+#incident .tabbar button{padding:0 14px;min-height:38px;font-weight:550}
+#incident .tabbar [aria-pressed=true]{background:var(--teal);color:white}
+#incident .tabbar button:focus-visible{outline-offset:-3px;outline-color:#f07933}
+#iWindow{font-size:14px;min-height:40px;padding:0 10px;font-weight:500}
+.tape{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(354px,1fr);align-items:stretch}
+.hist,.focusHour{padding:24px 28px;min-width:0}
+.hist{background:#11243b;color:#fff;display:flex;flex-direction:column}
+.hist .between span,.focusHour .between span{font:13px var(--mono);letter-spacing:-.02em}
+.hist .between span,#iCounts,.axis{color:#c3d5eb}
+#iCounts{font-size:14px;margin-top:4px}
+#incident h2{font:630 19px/1.27 var(--sans);letter-spacing:-.55px}
+#iRail{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:18px 0 12px;background:repeating-linear-gradient(to top,#2c4058 0 1px,transparent 1px 33px) 0 calc(100% - 36px)/100% calc(100% - 36px) no-repeat;flex:1}
+#iRail button{color:#c4d4e8;gap:0;padding:0 9%;font:14px/36px var(--mono);border-radius:0;min-width:0;border:0;min-height:169px}
+#iRail button:hover{background:#ffffff0c}
+#iRail button:focus-visible{outline:2px solid white;outline-offset:-2px}
+#iRail button[aria-pressed=true]{background:#284260;box-shadow:inset 0 2px #fff;color:#fff}
+#iRail button[aria-pressed=true]>span{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#iRail b{flex:1;gap:3px;margin-bottom:1px}
+#iRail i{height:30px;border-radius:0;background:#699ff8}
+#iRail .count{font:500 14px/29px var(--mono);color:#f5f8ff}
+#iRail [data-kind=multiple] i,#iRail [data-kind=offset] i{background:#ff9557}
+#iRail [data-kind=empty] i{background:repeating-linear-gradient(135deg,transparent 0 4px,#f7b99044 4px 5px);border:1px dashed #f0ad80}
+.axis{font-size:13px;display:flex;gap:18px;align-items:center}
+.axis span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:#699ff8}
+.axis span:nth-child(2):before{background:#ff9557}
+.axis span:last-child:before{background:none;border:1px dashed #f0ad80}
+.focusHour{background:white;border:1px solid var(--edge);border-left:0}
+.focusHour .between span{color:var(--sub)}
+#iHint{margin:14px 0 20px}
+#iHint strong{display:inline-block;font:550 clamp(30px,2.9vw,40px)/1.2 var(--sans);letter-spacing:-1.65px}
+#iHint span{display:inline-block;color:var(--rust);margin-left:12px;font:14px var(--mono)}
+#iHint p{font:14px/1.46 var(--sans);margin-top:7px;color:var(--sub);max-width:355px}
+#iHint[data-state=multiple] p{color:var(--rust)}
+#incident .focusHour td{font:14px/1.25 var(--mono)}
+#incident #iRaw{border:0;padding:13px 0 0}
+#iRaw summary,#iRaw a{color:var(--teal);font-size:13px;font-weight:540}
+#iSource{overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.5 var(--mono)}
+.under{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:32px 0 24px}
+.under section{min-width:0;border-top:2px solid var(--ink);padding-top:16px}
+.under h2{min-height:32px;display:flex;align-items:center}
+.under p{font:14px/1.5 var(--sans);color:var(--sub);margin:9px 0 14px}
+#iWeeks>div,#iWeeks button{width:100%;display:grid;grid-template-columns:58px repeat(12,minmax(0,1fr)) 47px;text-align:center;gap:2px;align-items:center;padding:2px 0;font:14px/34px var(--mono);color:var(--ink)}
+#iWeeks>div{font:12px/24px var(--mono);color:var(--sub)}
+#iWeeks button span[data-kind]{background:#e4edf9;color:#24508a}
+#iWeeks button span:is([data-kind=multiple],[data-kind=offset]){background:#ffd5b7;color:#862d03}
+#iWeeks button span[data-kind=empty]{background:#fdf2e9;color:#97350c;outline:1px dashed #c68767;outline-offset:-1px}
+#iWeeks>*>:first-child{text-align:left;font:500 13px var(--sans)}
+#iWeeks>*>:last-child{text-align:right}
+#iWeeks button[aria-pressed=true] span:first-child{color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:670}
+#iWeeks button:hover{background:#eef3f7}
+#incident #iScope{flex:none}
+#incident #iScope button{font-size:12px;min-height:30px;padding:0 10px}
+#incident #iCompare tr td{font-size:14px;padding:8px 0}
+#incident #iCompare tr td:first-child{white-space:normal}
+#incident #iPairs td{font-size:13px}
+#iLog{font-weight:550}
+.deskLinks{display:flex;flex-wrap:wrap;gap:12px 24px;padding:18px 0;font-size:14px}
+footer.between{border-top:1px solid var(--edge);padding-top:18px}
+@media(max-width:1000px){.desk #nav{gap:15px}.hist,.focusHour{padding:20px}.instrument{gap:10px}#incident #iMarket button{padding:0 9px}.under{gap:3%}.tape{grid-template-columns:minmax(0,1fr) 350px}}
+@media(max-width:840px){.tape,.under{grid-template-columns:1fr}.under{gap:18px}.focusHour{border:1px solid var(--edge)}.instrument{padding:16px 0;align-items:center}.instrument>div:first-child{display:flex;flex-direction:column;gap:1px}#iMain{font-size:26px;margin:0}#iWindow{width:100%}#iMarket{flex:none}#incident #iMarket{flex-basis:auto}#iHint p{max-width:none}}
+@media(max-width:760px){.desk #nav{gap:4px}.desk #nav a{min-height:43px;font-size:12px}.desk .brand{font-size:18px}header.desk{gap:6px;padding-top:11px}.deskLabel{font-size:12px}.hist,.focusHour{padding:18px}.under{margin:20px 0}.under p{margin:7px 0 12px}#incident h2{font-size:17px}}
+@media(max-width:560px){#incident #iMarket{flex-basis:100%;order:3}#incident #iMarket button{min-height:36px}#iWindow{width:50%;font-size:13px;min-width:0;padding-inline:4px}.deskLabel{max-width:138px}#iRail button{min-height:133px;font-size:12px;line-height:30px}#iRail{margin:12px 0 9px;background-size:100% calc(100% - 30px);background-image:repeating-linear-gradient(to top,#2c4058 0 1px,transparent 1px 25px);background-position:0 calc(100% - 30px)}#iRail i{height:22px}#iRail .count{font-size:12px;line-height:24px}.axis{font-size:12px;gap:13px}#iCounts{font-size:13px}#iHint strong{font-size:29px}#iHint{margin:10px 0 15px}.hist .between span{font-size:12px}#incident .focusHour td,#incident #iCompare tr td{font-size:13px}#iWeeks>div,#iWeeks button{grid-template-columns:46px repeat(12,minmax(0,1fr)) 37px;font-size:12px;gap:1px}#iWeeks>*>:first-child{font-size:12px}#iWeeks>div{font-size:11px}#incident #iPairs td{font-size:12px}}
+@media(max-width:370px){main{padding-inline:11px}.desk #nav a{font-size:11px}.hist,.focusHour{padding:14px 11px}.hist .between span,.axis,#iCounts{font-size:11px}.axis{gap:9px}#iWindow{width:48%}#incident .focusHour td,#incident #iPairs td{font-size:11px}.under .between{gap:5px}#incident #iScope button{padding-inline:7px}#iWeeks>div{font-size:10px}#iWeeks>div,#iWeeks button{grid-template-columns:43px repeat(12,minmax(0,1fr)) 33px}}
+
+#iSource{max-height:260px;overflow:auto}
+#iWindow{min-width:165px}
+@media(max-width:560px){.deskLabel{font-size:11px;max-width:none}#iWindow{min-width:0;width:44%}.hist .between{gap:4px}#incident #iChartTitle{font-size:15px}.hist .between span{font-size:11px}}
+@media(max-width:365px){#incident #iChartTitle{font-size:14px}.hist .between span{font-size:10px}}

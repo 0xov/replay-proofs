@@ -1,6 +1,12 @@
-# dYdX funding history replay
+# Funding Replay
 
-[Open the October outage](https://0xov.github.io/replay-proofs/funding-replay/#incident) and select 23:00 UTC for SOL-USD. Two events just 124.109 seconds apart differ by 2.23750 basis points. Across three markets, 36 events cover only 27 of the 36 clock hours. A count check misses every empty hour.
+[**Open the dYdX outage**](https://0xov.github.io/replay-proofs/funding-replay/#incident) · [Inspect order book depth](https://0xov.github.io/replay-proofs/funding-replay/#depth) · [Check a local file](https://0xov.github.io/replay-proofs/funding-replay/#inspect)
+
+On 10 October 2025 the dYdX Indexer shows two SOL-USD funding events just **124.109 seconds apart**. Their rates differ by **2.23750 basis points**. Counting twelve rows in a twelve-hour window misses three empty hours.
+
+[![SOL-USD funding events with two block heights at 23 UTC](preview.png)](https://0xov.github.io/replay-proofs/funding-replay/#incident)
+
+Open **Source rows** under 23:00 UTC to see the two original records. Select **All 3 markets** to compare alert rules across BTC, ETH and SOL. The selected hour and raw rows stay on the individual market.
 
 The [historical comparison](INCIDENT.md) includes both neighboring weeks. Of 14 changes at or above 0.10 bp in the outage window, five fail a simple adjacency test and eight fail a stricter first-minute rule. These are comparisons of effective timestamps. No alerts from a real operator were observed.
 
@@ -22,11 +28,9 @@ At the same 0.10 bp threshold, withholding a single hour produced 13 false alert
 
 **[Download the demo](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip)** and open `funding-replay/index.html` after extracting the ZIP. It runs offline as a single file.
 
-1. The opening BTC-USD example shows how two changes below 0.10 bp can trigger a false alert.
+1. Select [**Replay**](https://0xov.github.io/replay-proofs/funding-replay/#replay). The BTC-USD example shows how two changes below 0.10 bp can trigger a false alert.
 2. Select **Missed alert**. A gain of 0.13375 bp and a drop of 0.13250 bp now appear to be a change of just 0.00125 bp.
 3. Select **Backfill record** to restore both hourly comparisons. Switch to ETH-USD or SOL-USD and vary the threshold to challenge the result.
-
-![Local replay after three deliberate exits and a retried funding alert](preview.png)
 
 ## Reproduce the result
 

@@ -18,10 +18,26 @@ data = dict(incident=json.loads((root/"incident.json").read_bytes()),
             rows={m: obj["rows"] for m, obj in report["markets"].items()},
             prior={m: obj["rows"] for m, obj in study["windows"]["holdout"]["markets"].items()},
             example=json.loads((root/"funding.json").read_bytes()))
+# Keep the saved row intact so the reader can compare the displayed rate with the API value.
+data["raw"] = {}
+for window, series in data["incident"].items():
+    for ticker, sample in series.items():
+        path = root / "incident" / f"{window}-{ticker}-24.json"
+        rows = json.loads(path.read_bytes())["historicalFunding"]
+        by_height = {int(r["effectiveAtHeight"]): r for r in rows}
+        for hour in sample["hours"]:
+            for event in hour["records"]:
+                row = by_height[event["height"]]
+                if row["effectiveAt"] != event["at"] or row["ticker"] != ticker:
+                    raise ValueError("Unexpected timestamp or market")
+                data["raw"][f'{ticker}/{event["height"]}'] = row
 source = (root/"view.template.html").read_text()
 for tag, value in (("DATA", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")),
                    ("INSPECT", (root/"inspect.js").read_text()),
                    ("OBSERVATIONS", (root/"observations.js").read_text()),
+                   ("DESK", (root/"desk.css").read_text()),
+                   ("UTIL_CSS", (root/"utilities.css").read_text()),
+                   ("UTIL_JS", (root/"utilities.js").read_text()),
                    ("LAB", (root/"lab.js").read_text())):
     token = "@@" + tag + "@@"
     if source.count(token) != 1:

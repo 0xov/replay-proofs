@@ -1,10 +1,12 @@
 # Fixture Ledger
 
-[Remove the worst pick](https://0xov.github.io/replay-proofs/fixture-ledger/#audit) from four fictional predictions. The average Brier loss falls from 0.1450 to 0.0733. A new checksum on the edited sheet passes. A reader’s earlier copy and the signed Solana Devnet Memo both expose the change.
+[**Open the match sheet**](https://0xov.github.io/replay-proofs/fixture-ledger/#audit) · [Check the signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Try a blind review](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
 
-[Try six cases](AUDIT.md), including a score change that neither forecast hash can detect. The [public address search](WINDOW.md) returned two references in 201 slots. One matches the original signed Memo. This retrospective search cannot prove a unique forecast or a complete publication history.
+Juniper Vale had a 60% chance of winning at home. The game ended 1–1. Leave the draw off the sheet and the forecaster’s average Brier loss falls from 0.1450 to 0.0733. **Restore pick** puts the fourth game back. All four fixtures are fictional.
 
-[**Open Fixture Ledger**](https://0xov.github.io/replay-proofs/fixture-ledger/) · [Verify a signature](https://0xov.github.io/replay-proofs/fixture-ledger/#signed) · [Take a blind test](https://0xov.github.io/replay-proofs/fixture-ledger/#blind)
+[![The omitted pick and the results of four checks](preview.png)](https://0xov.github.io/replay-proofs/fixture-ledger/#audit)
+
+Select **No saved copy** to see what a new reader can learn from a signed forecast hash. Then try **Edit a score**. Only the local result history catches that edit. [All six cases and the arithmetic](AUDIT.md).
 
 [Inspect the signed forecast](https://0xov.github.io/replay-proofs/fixture-ledger/#signed), then select **Check live status** to compare the saved transaction bytes with Solana’s public Devnet RPC. [Explorer](https://explorer.solana.com/tx/2zgz8yYRn24fQ2Ame14yA3SSQWv6JcV4pSWjnjU1aJ2ganQXxmoYBAgMJJRBdo7LvYVZz938ccuCh1qgvr74YNaL?cluster=devnet) shows the Memo transaction in slot 532239333. The predictions are fictional.
 
@@ -14,7 +16,7 @@ This optional lookup contacts `api.devnet.solana.com` with the public transactio
 
 ### Four ways to review a forecast
 
-- **Audit** compares what an editor can change under each form of record keeping.
+- **Match sheet** compares what an editor can change under each form of record keeping.
 
 - **Score replay** checks what happens when the source corrects a result. It uses synthetic receipt data in 16 scenarios.
 - **Signature** checks the original Ed25519 signature on the saved Devnet message in your browser. Edit a probability and the digest stops matching. Change a signed byte and signature verification fails. [Reproduce the Devnet check](DEVNET.md) or [inspect a separate never-broadcast example](SIGNED.md).
@@ -22,15 +24,13 @@ This optional lookup contacts `api.devnet.solana.com` with the public transactio
 
 ### Score replay
 
-Can a reviewer detect a missing forecast and reproduce a score after an official result changes? This offline prototype uses four invented fixtures and one synthetic correction. The responses in the score replay are **unsigned simulations**. This replay makes no network requests.
+[Replay Silver Elm’s correction](https://0xov.github.io/replay-proofs/fixture-ledger/#replay) with the same four fictional games. The responses in the score replay are **unsigned simulations**. This replay makes no network requests.
 
 **[Download the demo](https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip)** and open `fixture-ledger/index.html` after extracting the ZIP. The HTML file contains the full example.
 
-1. Switch between **Original** and **Corrected**. M4's home-win forecast stays at 70% while its recorded score changes from 1–2 to 2–1.
-2. Under **Test the evidence**, choose **Omit a scheduled match**. The score disappears because the forecast set is incomplete.
+1. Open **Score replay** and switch between **Original** and **Corrected**. M4's home-win forecast stays at 70% while its recorded score changes from 1–2 to 2–1.
+2. Under **Test a simulated record**, choose **Omit a scheduled match**. The score disappears because the forecast set is incomplete.
 3. Choose **Remove the block time**. The verdict becomes inconclusive. Expand the verification record to inspect the simulated inputs or download it for a Python recheck.
-
-![Verifying the local Solana signature and matching its forecast digest](preview.png)
 
 ## Run locally
 
@@ -55,7 +55,7 @@ Only PASS releases scores. The 100 Python tests include 50 verifier tests, 20 ex
 
 ## Recheck a downloaded record
 
-Open `index.html` in a modern browser. Select any example, click **Download record**, and pass the saved JSON path to Python. For a conflict example the command is
+Open `index.html` in a modern browser. Open **Score replay**, select any example, click **Download record**, and pass the saved JSON path to Python. For a conflict example the command is
 
 ```sh
 python3 -B recheck.py ~/Downloads/fixture-ledger-conflict.json

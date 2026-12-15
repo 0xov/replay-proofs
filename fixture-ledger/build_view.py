@@ -31,6 +31,9 @@ def build():
     if re.search(r"</script", code, re.I):
         raise ValueError("Unexpected closing script tag")
     values = {
+        "@@PAPER@@": (ROOT / "paper.css").read_text(encoding="utf-8"),
+        "@@UTIL_CSS@@": (ROOT / "utilities.css").read_text(encoding="utf-8"),
+        "@@UTIL_JS@@": (ROOT / "utilities.js").read_text(encoding="utf-8"),
         "@@WINDOW@@": inline(read("window")),
         "@@DATA@@": inline({name: read(name) for name in SOURCES}),
         "@@SIGNED_JSON@@": inline(read("devnet")),
