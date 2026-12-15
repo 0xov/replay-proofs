@@ -7,51 +7,44 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <title>Replay Proofs · Funding Replay and Fixture Ledger</title>
 <style>
-:root{--ink:#1e2727;--muted:#5d6867;--line:#d7dcd7;--accent:#1259b9;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
-*{box-sizing:border-box}body{background:#fcfcf9;color:var(--ink);margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-main,header,footer{width:min(1080px,90%);margin:auto}
-a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration:underline;text-decoration-thickness:2px}
-svg{display:block}header,nav,.legend,.read,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
-header{height:82px;border-bottom:2px solid var(--ink)}
-h1,h2,p,figure{margin:0}h1{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.85px;font-weight:620}
-nav a{font-size:14px;color:var(--ink);text-decoration:none}
-article{display:grid;grid-template-columns:minmax(310px,.86fr) minmax(0,1.4fr);gap:7%;align-items:center;padding:44px 0 46px;border-bottom:1px solid #bdc5c0}
-h2{font-size:clamp(30px,3.1vw,43px);font-weight:560;letter-spacing:-.045em;line-height:1.09;margin:10px 0 15px}
-small{font:500 12px/1.45 var(--mono);color:var(--muted)}
-p{color:#434f4f;max-width:385px;line-height:1.57;font-size:16px}
-.open{display:inline-flex;align-items:center;gap:13px;text-decoration:none;font-size:16px;line-height:1.4;margin:22px 0 11px;font-weight:600}
-.open svg{transition:transform .16s}.open:hover svg{transform:translateX(3px)}
-.links{display:flex;gap:7px 16px;flex-wrap:wrap}
-.links a{font-size:13px;color:#4b5756}.links a:first-child{font-weight:600;color:#164f8f}
-figure{min-width:0;align-self:center}
-.legend{font-weight:600;font-size:14px;letter-spacing:-.1px;gap:4px;flex-wrap:wrap;margin-bottom:15px}
-.legend span{font:12px/1.5 var(--mono);color:var(--muted)}
-.read{margin-top:15px;min-height:44px;gap:10px;flex-wrap:wrap}
-button{font:560 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:1px solid #c3cbc6;background:white;color:var(--ink);border-radius:5px;min-height:40px;padding:8px 15px}
-button:hover{border-color:#687a79;background:#f0f5f2}a:focus-visible,button:focus-visible{outline:3px solid #4388ce;outline-offset:3px}
-.read p{font-size:14px;line-height:1.4}.read b{font-weight:600}
-.read #verdict{color:#ac401a}#hour[data-complete] #verdict{color:#00674d}
-#delta,#mean{display:block;font:500 13px/1.55 var(--mono)}
-#eventBars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:7px 0 10px}
-#eventBars div{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:6px;font:500 12px/1.3 var(--mono);color:#414c50}
-#eventBars div:nth-child(5){border-left:1px solid #c5c9c9;padding-left:4px}
-#eventBars b{display:flex;flex-direction:column-reverse;gap:3px;min-height:90px}
-#eventBars i{height:27px;background:#2468ae;border-radius:2px}
-#eventBars [data-value="2"] i,#eventBars [data-value="3"] i{background:#c15a2d}
-#eventBars [data-value="0"] i{background:none;border:1px dashed #a14825}
-@media(max-width:430px){#eventBars{gap:3px}#eventBars div{font-size:11px}#eventBars b{min-height:70px}#eventBars i{height:20px}.read p{min-width:0}#restore{max-width:125px}}
-table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
-th{font-size:12px;color:var(--muted);font-weight:500;padding:0 10px 6px}td{padding:9px 10px;border-top:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}td:first-child i{font-style:normal;color:#777e7d;font-size:12px}
-td:nth-child(n+2){font:13px/1.5 var(--mono)}
-tr:last-child td{border-bottom:1px solid #bcc9c1}
-tr#juniper{background:#fbefdc;color:#783a15}#game[data-complete] tr#juniper{background:#e4f4e9;color:#114331}
-#score{font-weight:650}footer{font-size:13px;color:var(--muted);padding:18px 0 30px}footer a{color:inherit;white-space:nowrap}
-@media(max-width:950px){article{gap:4%;grid-template-columns:1fr 1.5fr}p{font-size:15px}td,th{padding-inline:5px}.links{gap:12px}.read button{padding:7px 10px;font-size:13px}}
-@media(max-width:780px){main,header,footer{width:min(93%,590px)}article{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:23px 0 27px}.description{display:contents}h2{font-size:32px;margin:6px 0 9px}.description p{margin-bottom:20px;max-width:100%}.open{order:3;margin-top:20px}.links{order:4;gap:6px 14px}header{height:65px}nav{gap:12px}figure{width:100%}.legend{margin-bottom:9px;font-size:13px}footer{flex-wrap:wrap;gap:6px}}
-@media(max-width:490px){main,header,footer{width:calc(100% - 36px)}h1{font-size:18px;gap:7px}h1 svg{width:23px}nav a{font-size:12px}nav a:first-child{display:none}td,th{font-size:12px;padding:6px 5px}td:first-child i{display:block;font-size:11px;line-height:1.25}td:nth-child(n+2){font-size:12px}.legend span{font-size:11px}.read p{font-size:13px}#delta,#mean{font-size:11.5px}.read button{font-size:12px}.links a{font-size:12px}.legend{gap:3px}.read{margin-top:10px}}
-@media(max-width:375px){.read button{flex:1;max-width:130px}.read p{min-width:175px}.read{gap:7px}td,th{padding-inline:3px}.links{gap:7px 13px}}
+:root{--ink:#122133;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:0 4% 35px;background:#fff;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,figure{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #db7024;outline-offset:4px}
+header,nav,footer,figcaption,.read,.links,h1,.open{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:2px solid var(--ink)}
+h1{font-size:23px;letter-spacing:-1.1px}nav,footer,.links{font-size:14px}nav a,.open{text-decoration:none}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;padding:44px 0 36px}
+article{display:flex;flex-direction:column;min-width:0}
+h2{font-size:36px;font-weight:640;line-height:1.1;letter-spacing:-1.6px;margin:6px 0 23px}
+small{font:550 14px/1.4 system-ui;color:#52606d}
+article+article{color:#103b2d}article+article h2{font:italic bold 40px/.99 Georgia,serif}
+figure{padding:23px 24px 18px;display:flex;flex-direction:column;flex:1;background:#11243b;color:#f8faff}
+figcaption{font-size:14px;font-weight:600;padding-bottom:14px}
+figcaption span{font:12px/1.3 var(--mono);text-align:right;color:#cad9f0}
+#eventBars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:auto 0;font:13px/1 var(--mono);text-align:center}
+#eventBars b{display:flex;align-items:stretch;flex-direction:column-reverse;gap:3px;height:91px;margin:10px 0}
+#eventBars i{height:28px;background:#71a6ff}
+#eventBars :is([data-value="2"],[data-value="3"]) i{background:#ff965d}
+#eventBars [data-value="0"] i{background:none;border:1px dashed #ffb598}
+.read{margin-top:20px;padding-top:13px;border-top:1px solid #7890ab;font-size:14px}
+.read b{display:block;font-size:17px;font-weight:600}
+.read span{font-size:13px;color:#c8d8e8}.read button{font-size:14px;font-weight:540;background:none;border:1px solid #9baec4;padding:10px 13px}
+.read button:hover{background:#254162}
+#game{background:#f7f6ed;color:#103b2d;border-top:3px double #103b2d;padding-top:20px}
+#game figcaption span,#game .read span{color:#445a4f}#game .read{border-color:#88998f}
+#game button{border-color:#103b2d;background:#103b2d;color:white}#game button:hover{background:#1e614c}
+table{width:100%;text-align:right;font-size:14px;border-collapse:collapse;margin:auto}
+th,td{padding:6px 5px;white-space:nowrap;border-bottom:1px solid #cdd6cd}
+th{font-weight:480;font-size:13px}tr>:first-child{text-align:left}td i{display:none}
+#game:not([data-complete]) #juniper{color:#942d1c;background:#f8e6dc}
+.open{font-size:18px;letter-spacing:-.3px;font-weight:610;border-bottom:1px solid #b9c3c6;padding:16px 1px;color:#134fa5}
+.open span{font-size:22px}#open-score{color:#115b40}
+.links{justify-content:flex-start;gap:18px;padding-top:15px;color:#405353}
+footer{border-top:1px solid #adb7c2;padding-top:16px;color:#445865}footer a{flex:none}
+@media(max-width:1020px){figure{padding:16px}#game{padding-top:13px}figcaption{gap:4px;font-size:13px}figcaption span{font-size:11px}.links{gap:12px;font-size:13px}.read button{padding:10px;font-size:13px}}
+@media(max-width:810px){body{max-width:600px}header{padding:16px 0}h1{font-size:19px;gap:6px}h1 svg{width:23px}nav{font-size:12px;gap:9px}main{grid-template-columns:1fr;gap:25px;padding:22px 0}.title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}small{order:2;font-size:12px}h2,article+article h2{font-size:25px;margin:0;letter-spacing:-1px}article+article h2{font-size:28px}figure{padding:14px 16px}figcaption{padding-bottom:7px}#eventBars{font-size:12px}#eventBars b{height:51px;margin:6px 0;gap:2px}#eventBars i{height:15px}.read{margin-top:10px;padding-top:9px}.read b{font-size:15px}.read button{padding:8px 11px}.open{font-size:16px;padding:6px 0}.links{padding-top:10px}th,td{padding:3px}td{font-size:13px}footer{display:block;font-size:13px}footer a{display:block;margin-top:8px}}
+@media(max-width:360px){h1{font-size:17px}nav,.links{font-size:11px}.title h2{font-size:22px}.read button{font-size:12px;padding:8px 6px}figure{padding:11px}.read span{font-size:12px}figcaption span{font-size:10px}th,td{font-size:12px}#eventBars{gap:3px}}
 </style>
 </head>
 <body>
@@ -59,27 +52,25 @@ tr#juniper{background:#fbefdc;color:#783a15}#game[data-complete] tr#juniper{back
 <nav><a href="https://github.com/0xov/replay-proofs/archive/refs/heads/main.zip">Download ZIP</a><a href="https://github.com/0xov/replay-proofs">GitHub ↗</a></nav></header>
 <main>
 <article>
-<div class="description"><small>dYdX Indexer</small><h2>Funding Replay</h2>
-<p>On the night of the October 2025 outage, SOL had twelve funding events in twelve hours. Three hours were empty. The row count alone looks fine.</p>
-<a class="open" id="open-hour" href="funding-replay/index.html#incident">Inspect the timestamps <span>→</span></a>
-<div class="links"><a href="funding-replay/index.html#depth">Order book</a><a href="funding-replay/index.html#replay">Hourly replay</a><a href="funding-replay/index.html#restart">Recovery</a></div></div>
-<figure id="hour"><figcaption class="legend">SOL-USD events per hour <span id="dates">10–11 Oct 2025 · UTC</span></figcaption>
+<div class="title"><small>dYdX Indexer</small><h2>Funding Replay</h2></div>
+<figure id="hour"><figcaption>SOL-USD · 12 events <span id="dates">10–11 Oct 2025 · UTC</span></figcaption>
 <div id="eventBars"></div>
-<div class="read"><p aria-live="polite"><b id="verdict">3 empty hours</b><span id="delta">12 events in 9 hours</span></p><button id="restore" aria-pressed="false">See previous week</button></div>
+<div class="read"><p aria-live="polite"><b id="verdict">3 empty hours</b><span id="delta">9 of 12 hours covered</span></p><button id="restore" aria-pressed="false">Previous week</button></div>
 </figure>
+<a class="open" id="open-hour" href="funding-replay/index.html#incident">Inspect 23:00 UTC <span>→</span></a>
+<div class="links"><a href="funding-replay/index.html#depth">Order book</a><a href="funding-replay/index.html#replay">Hourly replay</a><a href="funding-replay/index.html#restart">Recovery</a></div>
 </article>
 <article>
-<div class="description"><small>Solana Devnet</small><h2>Fixture Ledger</h2>
-<p>Juniper Vale drew 1–1. Drop that one prediction and the forecaster’s average error nearly halves. Which records would give the edit away?</p>
-<a id="open-score" class="open" href="fixture-ledger/index.html#audit">Compare the records <span>→</span></a>
-<div class="links"><a href="fixture-ledger/index.html#replay">Score correction</a><a href="fixture-ledger/index.html#signed">Signature</a><a href="fixture-ledger/index.html#blind">Blind review</a></div></div>
-<figure id="game"><figcaption class="legend">Home win forecasts <span>Four fictional matches</span></figcaption>
-<table><thead><tr><th>Home / Away</th><th>Forecast</th><th>Score</th><th>Loss</th></tr></thead>
-<tbody><tr><td>Amber Pine <i> / Copper Ridge</i></td><td>80%</td><td>3–1</td><td>0.040</td></tr>
-<tr><td>Cedar Quay <i> / Flint Meadow</i></td><td>30%</td><td>1–2</td><td>0.090</td></tr>
-<tr id="juniper"><td>Juniper Vale <i> / Coral Birch</i></td><td id="pick">Dropped</td><td id="score">—</td><td id="loss">—</td></tr>
-<tr id="silver"><td>Silver Elm <i> / Indigo Dune</i></td><td>70%</td><td>2–1</td><td>0.090</td></tr></tbody></table>
+<div class="title"><small>Solana Devnet</small><h2>Fixture Ledger</h2></div>
+<figure id="game"><figcaption>Home win picks <span>Four fictional matches</span></figcaption>
+<table><thead><tr><th>Home team</th><th>Forecast</th><th>Score</th><th>Loss</th></tr></thead>
+<tbody><tr><td>Amber Pine</td><td>80%</td><td>3–1</td><td>0.040</td></tr>
+<tr><td>Cedar Quay</td><td>30%</td><td>1–2</td><td>0.090</td></tr>
+<tr id="juniper"><td>Juniper Vale</td><td id="pick">Dropped</td><td id="score">—</td><td id="loss">—</td></tr>
+<tr id="silver"><td>Silver Elm</td><td>70%</td><td>2–1</td><td>0.090</td></tr></tbody></table>
 <div class="read"><p aria-live="polite"><b id="revision">3 matches shown</b><span id="mean">Brier loss 0.0733</span></p><button id="correct" aria-pressed="false">Restore pick</button></div></figure>
+<a id="open-score" class="open" href="fixture-ledger/index.html#audit">Check the published picks <span>→</span></a>
+<div class="links"><a href="fixture-ledger/index.html#replay">Score correction</a><a href="fixture-ledger/index.html#signed">Signature</a><a href="fixture-ledger/index.html#blind">Blind review</a></div>
 </article>
 <noscript>Enable JavaScript to change the examples.</noscript>
 </main>
@@ -107,9 +98,9 @@ toggle('restore',on=>{
  el('hour').toggleAttribute('data-complete',on)
  chart(on)
  el('dates').textContent=on?'3–4 Oct 2025 · UTC':'10–11 Oct 2025 · UTC'
- el('restore').textContent=on?'See outage':'See previous week'
+ el('restore').textContent=on?'See outage':'Previous week'
  el('verdict').textContent=on?'No empty hours':'3 empty hours'
- el('delta').textContent=on?'12 events in 12 hours':'12 events in 9 hours'
+ el('delta').textContent=on?'12 of 12 hours covered':'9 of 12 hours covered'
  el('open-hour').href='funding-replay/index.html'+(on?'?period=prior':'')+'#incident'
 })
 toggle('correct',on=>{
