@@ -140,7 +140,7 @@
   $('saveFile').onclick=()=>{if(report)save('funding-window',report)}
   function route(){
     const hash=location.hash.slice(1),tab=['replay','stress','inspect','restart','incident','depth'].includes(hash)?hash:new URLSearchParams(location.search).has('hour')?'replay':'incident'
-    for(const el of $('nav').children){
+    for(const el of document.querySelectorAll('header.desk a[data-page]')){
       const name=el.hash.slice(1)
       $(name).hidden=name!==tab
       if(name===tab)el.setAttribute('aria-current','page')

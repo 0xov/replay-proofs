@@ -115,7 +115,7 @@ def snapshot(work):
         for path in source.iterdir():
             if path.suffix in {".py", ".js", ".json", ".txt", ".html", ".css"} and path.is_file():
                 shutil.copyfile(path, target / path.name)
-    for directory in ("funding-replay/incident", "funding-replay/fixtures", "funding-replay/holdout"):
+    for directory in ("funding-replay/incident", "funding-replay/fixtures", "funding-replay/holdout", "funding-replay/ui"):
         shutil.copytree(ROOT / directory, work / directory, copy_function=shutil.copyfile)
 
 

@@ -6,7 +6,7 @@ On 10 October 2025 the dYdX Indexer shows two SOL-USD funding events just **124.
 
 [![SOL-USD funding events with two block heights at 23 UTC](preview.png)](https://0xov.github.io/replay-proofs/funding-replay/#incident)
 
-Open **Source rows** under 23:00 UTC to see the two original records. Select **All 3 markets** to compare alert rules across BTC, ETH and SOL. The selected hour and raw rows stay on the individual market.
+Select **Inspect blocks** to see both original records. The chart shows the first event in each hour. A dot marks zero and a dash marks an empty hour. Select any event in the table to see its exact rate. Select **All 3 markets** to compare alert rules across BTC, ETH and SOL. The selected hour and raw rows stay on the individual market.
 
 The [historical comparison](INCIDENT.md) includes both neighboring weeks. Of 14 changes at or above 0.10 bp in the outage window, five fail a simple adjacency test and eight fail a stricter first-minute rule. These are comparisons of effective timestamps. No alerts from a real operator were observed.
 

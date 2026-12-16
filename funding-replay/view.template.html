@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Funding Replay · dYdX hourly data</title>
 <style>
 :root{--paper:#f5f5ef;--ink:#122f2e;--sub:#60657b;--edge:#dedfe9;--teal:#1259b9;--mint:#e7e4ff;--rust:#a53f15;--gold:#f9e9d8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -165,14 +165,24 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
 @media(max-width:365px){#iCompare td:first-child{max-width:102px}}
 @@DESK@@
 @@UTIL_CSS@@
+@@PERPS@@
+@@TOOLS@@
 </style>
 </head>
 <body>
 <main>
 <header class="desk">
- <a href="../index.html" class="brand" aria-label="Funding Replay, back to the index"><svg aria-hidden="true" viewBox="0 0 32 30" width="30" height="28" fill="currentColor"><path d="M0 24V10h6v14zm9 0V2h6v22zm9 0V14h6v10z"/><path fill="#ff8749" d="M27 24V5h5v19z"/></svg>Funding Replay</a>
- <nav id="nav" aria-label="Funding tools"><a href="#incident">Outage</a><a href="#depth">Depth</a><a href="#replay">Replay</a><a href="#stress">Gaps</a><a href="#restart">Recovery</a><a href="#inspect">File check</a></nav>
- <small><a href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer">Source ↗</a></small>
+ <a href="../index.html" class="brand" aria-label="Funding Replay, back to the index"><i class="icon brandMark" aria-hidden="true"></i>Funding Replay</a>
+ <nav id="nav" aria-label="Funding tools"><a href="#incident" data-page>Funding</a><a href="#depth" data-page>Depth</a><a href="#restart" data-page>Recovery</a></nav>
+ <div class="links">
+  <details class="pop" id="archive"><summary aria-label="Archive"><i class="icon archive" aria-hidden="true"></i><span>Archive</span></summary>
+   <div class="menu"><a data-page href="#replay">Hourly replay</a><a data-page href="#stress">Gap experiments</a><a data-page href="#inspect">Check a JSON file</a></div>
+  </details>
+  <details class="pop" id="chain"><summary aria-label="dYdX Chain resources"><img src="@@UI:dydx.svg@@" alt=""><span>dYdX Chain</span><i class="icon down" aria-hidden="true"></i></summary>
+   <div class="menu"><a href="https://indexer.dydx.trade/docs/" target="_blank" rel="noreferrer">Indexer documentation</a><a href="https://status.dydx.trade/incidents/6m2zkvzg0984" target="_blank" rel="noreferrer">Outage report</a><a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/INCIDENT.md" target="_blank" rel="noreferrer">Data and method</a></div>
+  </details>
+  <a class="githubLink" href="https://github.com/0xov/replay-proofs/tree/main/funding-replay" target="_blank" rel="noreferrer" aria-label="Funding Replay on GitHub"><i class="icon github" aria-hidden="true"></i></a>
+ </div>
 </header>
 <div id="replay"><div class="intro"><h1>Hourly funding changes</h1>
 <p>This dYdX sample covers a full week. Select an hour to hide its rate, then compare the apparent move with the two hourly changes.</p></div>
@@ -284,19 +294,48 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
 <p class="caption">Read-only check of your file against a UTC hour grid. Exact duplicates are ignored. A conflict or an invalid timestamp stops the check. No files are uploaded or saved automatically.</p>
 </div>
 <div id="incident" hidden>
- <div class="instrument">
-   <div><span class="deskLabel">dYdX Indexer · Funding</span><h1 id="iMain">SOL-USD</h1></div>
-   <div id="iMarket" class="tabbar" role="group" aria-label="Market for the incident"></div>
+ <div class="marketBar">
+  <div class="marketChoice">
+   <h1 id="iMain" class="onlyReader">SOL-USD</h1>
+   <div id="iMarket" role="group" aria-label="Funding market"></div>
+   <div id="pickMarket" class="menu" hidden></div>
+  </div>
+  <label class="dateChoice"><i class="icon calendar" aria-hidden="true"></i><span id="periodLabel"></span><i class="icon down" aria-hidden="true"></i>
    <select id="iWindow" aria-label="Date range in UTC"><option value="outage">10–11 Oct 2025</option><option value="prior">3–4 Oct 2025</option><option value="next">17–18 Oct 2025</option><option value="lag">17–18 Apr 2026</option></select>
+  </label>
+ </div>
+ <div class="terminal">
+  <section class="fundingPlot" aria-label="Funding by UTC hour">
+   <div class="chartHeader"><p>dYdX v4&nbsp; · &nbsp;Funding (archived)</p><h2>Funding rate <span>bp</span></h2></div>
+   <div class="canvasBox">
+    <canvas id="ratePlot" role="img" aria-label="Funding rates by UTC hour. All events are listed in the adjacent table."></canvas>
+    <div id="rateTip" aria-hidden="true"><div></div><strong></strong></div>
+   </div>
+   <div class="transport">
+    <button id="play" aria-label="Play funding replay" aria-pressed="false"><i class="icon" aria-hidden="true"></i></button>
+    <div class="scrub"><div class="progress" aria-hidden="true"></div><input type="range" id="scrubber" min="0" max="11" step="1" value="3" aria-label="Selected UTC hour"></div>
+   </div>
+  </section>
+  <section class="events" aria-labelledby="eventsTitle">
+   <h2 id="eventsTitle">Funding events</h2>
+   <table aria-label="All funding events in this window">
+    <thead><tr><th>UTC</th><th>Block</th><th>Rate (bp)</th></tr></thead><tbody id="events"></tbody>
+   </table>
+   <div class="context">
+    <div role="status" aria-atomic="true"><strong id="finding"></strong><p id="explain"></p></div>
+    <button type="button" id="inspectBlocks" aria-controls="iRaw"><span>Inspect blocks</span><i class="icon upRight" aria-hidden="true"></i></button>
+   </div>
+  </section>
  </div>
  <section class="tape" aria-label="Hourly funding history">
   <div class="hist">
-   <div class="between"><h2 id="iChartTitle">Events per hour</h2><span>20:00 – 08:00 UTC</span></div>
+   <div class="between"><h2 id="iChartTitle">Events per hour</h2><span id="iSpan"></span></div>
    <div id="iCounts"></div>
    <div id="iRail" role="group" aria-label="Select a UTC hour"></div>
    <div class="axis"><span>First minute</span><span>Later or multiple</span><span>Empty</span></div>
+   <p class="readingNote">The chart shows the first event in each UTC hour. Select a row to inspect a later event. A dash marks an empty hour. A dot marks a zero rate.</p>
   </div>
-  <div class="focusHour">
+  <div class="focusHour" tabindex="-1">
    <div class="between"><h2 id="iWhen"></h2><span id="iN"></span></div>
    <div id="iHint" aria-live="polite" aria-atomic="true"></div>
    <table aria-label="Selected timestamp, block height and funding rate"><thead><tr><th>Effective UTC</th><th>Height</th><th>Rate (bp)</th></tr></thead><tbody id="iRows"></tbody></table>
@@ -305,7 +344,7 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
  </section>
  <div class="under">
   <section>
-   <h2>October outage and adjacent weeks</h2>
+   <h2>Compare recorded hours</h2>
    <p>Events in each UTC hour for <span id="iTicker"></span>. Select a week to load its records.</p>
    <div id="iWeeks" aria-label="Events and empty hours by week"></div>
    <p id="iLead"></p>
@@ -331,6 +370,7 @@ aside .reading{border-color:#d2deeb}.tag{color:#a24112}.tag.ok{color:#145592}
  </section>
  <p class="caption">These 21 snapshots were collected separately from the outage study. They show displayed orders at the time of each request. Orders can change before execution. No trades or liquidations are inferred. <a href="https://github.com/0xov/replay-proofs/blob/main/funding-replay/DEPTH.md" target="_blank" rel="noreferrer">Inspect the snapshot method ↗</a></p>
 </div>
+<details class="licenses"><summary>Fonts and icons</summary><pre>@@NOTICES@@</pre></details>
 <footer class="between"><a href="../index.html">← Replay Proofs</a><a href="https://indexer.dydx.trade/docs/" target="_blank" rel="noreferrer">dYdX Indexer documentation ↗</a></footer>
 </main>
 <script type="application/json" id="data">@@DATA@@</script>
@@ -507,6 +547,7 @@ new ResizeObserver(draw).observe($('chart'))
 </script>
 <script>
 @@LAB@@
+@@TERMINAL@@
 @@OBSERVATIONS@@
 </script>
 

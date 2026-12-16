@@ -1,6 +1,9 @@
 """Embed both weeks and the local file reader in one portable web page."""
 from pathlib import Path
+import base64
 import hashlib
+import html
+import re
 import json
 
 root = Path(__file__).resolve().parent
@@ -38,9 +41,23 @@ for tag, value in (("DATA", json.dumps(data, separators=(",", ":")).replace("<",
                    ("DESK", (root/"desk.css").read_text()),
                    ("UTIL_CSS", (root/"utilities.css").read_text()),
                    ("UTIL_JS", (root/"utilities.js").read_text()),
+                   ("PERPS", (root/"perps.css").read_text()),
+                   ("TOOLS", (root/"perps-tools.css").read_text()),
+                   ("TERMINAL", (root/"terminal.js").read_text()),
+                   ("NOTICES", html.escape((root/"ui"/"LICENSES.txt").read_text())),
                    ("LAB", (root/"lab.js").read_text())):
     token = "@@" + tag + "@@"
     if source.count(token) != 1:
         raise ValueError(token)
     source = source.replace(token, value)
+# Keep the standalone artifact offline, including type and third-party notices.
+def asset(match):
+    path = root / "ui" / match[1]
+    mime = {".woff2": "font/woff2", ".svg": "image/svg+xml"}[path.suffix]
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+source = re.sub(r"@@UI:([a-z0-9-]+\.(?:woff2|svg))@@", asset, source)
+if "@@UI:" in source:
+    raise ValueError("Unresolved asset")
 (root/"index.html").write_bytes(source.encode("utf-8"))

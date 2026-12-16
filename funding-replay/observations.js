@@ -31,8 +31,13 @@
   }
   let combined=false
   const hh=h=>h.hour.slice(11,13)
-  function showHour(){
+  const terminal = fundingTerminal((index, row=0)=>{
+    hour=index
+    showHour(row)
+  })
+  function showHour(row=0){
     const key=$('iWindow').value, h=incident[key][market].hours[hour]
+    terminal.select(hour,row)
     select('iRail',hour)
     $('iWhen').textContent=stamp(h.hour)+' UTC'
     const count=h.records.length
@@ -97,8 +102,12 @@
   }
   function showWindow(){
     const key=$('iWindow').value,d=incident[key][market]
+    terminal.load(d.hours,market)
     $('iMain').textContent=market
     $('iChartTitle').textContent=({outage:'Outage',prior:'Week before',next:'Week after',lag:'Indexer lag'})[key]+' · Events per hour'
+    const start=d.hours[0].hour.slice(11,16)
+    const end=new Date(Date.parse(d.hours.at(-1).hour)+3600000).toISOString().slice(11,16)
+    $('iSpan').textContent=start+' – '+end+' UTC'
     $('iCounts').textContent=d.count+' events · '+(12-d.empty)+' of 12 hours covered · '+d.empty+' empty'
     $('iTicker').textContent=market
     $('iLead').textContent=key==='lag'?'April 2026 is a separate Indexer lag sample. Effective times cannot show when a client first saw a record.':'Each week has 12 records. An empty hour tells us when no rate took effect. It does not prove that a payment was missed.'
@@ -106,7 +115,7 @@
     d.hours.forEach((h,j)=>{
       const b=cell($('iRail'),'button')
       b.dataset.kind=h.state
-      b.onclick=()=>{hour=j;showHour()}
+      b.onclick=()=>{terminal.pause();hour=j;showHour()}
       b.setAttribute('aria-label',stamp(h.hour)+' UTC, '+h.records.length+' events')
       const bar=cell(b,'b')
       for(let k=0;k<Math.max(1,h.records.length);k++)cell(bar,'i')
@@ -146,7 +155,7 @@
   }
   if(new URLSearchParams(location.search).get('period')==='prior')$('iWindow').value='prior'
   $('iWindow').onchange=showWindow
-  marketTabs('iMarket',name=>{market=name;showWindow()})
+  terminal.markets(markets,name=>{market=name;showWindow()})
   marketTabs('dMarket',name=>{book=name;showBook()})
   showWindow()
   showBook()

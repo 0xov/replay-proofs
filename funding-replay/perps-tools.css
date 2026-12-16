@@ -1,0 +1,145 @@
+/* Use the same desk palette for the five local tools, including native form controls. */
+:is(#depth,#replay,#stress,#restart,#inspect) {
+  color-scheme:dark;
+  --ink:inherit;
+  --sub:var(--muted);
+  --edge:var(--line);
+  --teal:var(--accent);
+  --rust:#ff668f;
+  --gain:#48e4b1;
+  --surface:#191927;
+  --control:#43435a;
+  --selected:#282042;
+  --hover:#212134;
+  color:var(--ink);
+}
+:is(#depth,#replay,#stress,#restart,#inspect) .intro h1 {font-weight:680;text-wrap:balance}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.intro p,aside p,.observable p) {color:#c0c0d3}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.pane,.tabbar button,.secondary,.cases button,.smallBtn,select,.weeks button,.primary,.fields input,textarea,#caseDetail) {
+  border-radius:7px
+}
+:is(#depth,#replay,#stress,#restart,#inspect) .pane {
+  background:var(--panel);border:1px solid var(--line)
+}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(aside,.inspectSlot,#caseDetail,.controls,.cases,.runCols) {
+  background:var(--surface);border-color:var(--line);min-width:0
+}
+:is(#replay,#restart,#inspect) aside {color:var(--ink)}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.eyebrow,thead th,.dKey) {color:var(--muted)}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.reading,details,td,th) {border-color:var(--line)}
+:is(#replay,#restart,#inspect) .tag {color:var(--rust)}
+:is(#replay,#restart,#inspect) .tag.ok {color:var(--gain)}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(a:hover,summary:hover),:is(#replay,#stress) summary::after {color:var(--accent)}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(button,select,input,textarea,summary,a):focus-visible {
+  outline:2px solid var(--accent);outline-offset:2px
+}
+:is(#depth,#replay,#stress) .tabbar {
+  background:transparent;border:0;gap:7px;overflow:visible
+}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.tabbar button,.secondary,.cases button,.smallBtn,select,.weeks button) {
+  color:var(--ink);border:1px solid var(--control);background:var(--surface)
+}
+:is(#depth,#replay,#stress,#restart,#inspect) :is(.tabbar button,.secondary,.cases button,.smallBtn,select,.weeks button):hover:enabled {
+  border-color:var(--accent);background:var(--hover)
+}
+:is(#depth,#replay,#stress) :is(.tabbar,.weeks) button[aria-pressed=true] {
+  color:var(--ink);background:var(--selected);border-color:var(--accent)
+}
+:is(#replay,#restart,#inspect) :is(.actions,.inputs) button.primary {
+  background:var(--accent);color:var(--bg);border:0
+}
+:is(#replay,#restart,#inspect) :is(.actions,.inputs) button.primary:hover:enabled {
+  background:#b7b2ff
+}
+:is(#replay,#stress,#restart,#inspect) :is(.actions,.cases,.inputs,.flex) button:disabled {
+  background:#1e1e2c;color:#9191aa;border:1px solid var(--line);opacity:1;cursor:not-allowed
+}
+:is(#replay,#stress) input[type=range] {accent-color:var(--accent)}
+
+/* Depth changes orientation on mobile. Keep gridlines perpendicular to both bar series. */
+#depth #dChart button {color:#c0c0d3;border-radius:6px}
+#depth #dChart button:hover {background:var(--hover)}
+#depth #dChart button[aria-pressed=true] {background:var(--selected);color:var(--ink)}
+#depth #dChart b {
+  background:repeating-linear-gradient(var(--dir,0deg),var(--line) 0 1px,transparent 1px 25%)
+}
+#depth #dChart i,#depth .dKey i {background:var(--gain)}
+#depth #dChart i+i,#depth .dKey i+i {background:var(--rust)}
+#depth #dValues tr:first-child td:first-child {color:var(--gain)}
+#depth #dValues tr:nth-child(2) td:first-child {color:var(--rust)}
+
+/* Override the SVG's presentation attributes without changing the sampled rates. */
+#replay .experiment {--marker:var(--rust)}
+#replay .experiment:has(.tag.ok) {--marker:var(--gain)}
+#replay .legend span:first-child::before {border-color:var(--gain)}
+#replay #chart text {font-family:var(--mono);fill:#c0c0d3}
+#replay #chart text[fill=white] {fill:var(--bg);font-weight:600}
+#replay #chart rect {fill:var(--marker)}
+#replay #chart path {stroke:var(--marker)}
+#replay #chart path[stroke-dasharray="3 3"] {stroke:var(--control)}
+#replay #chart path[stroke-linejoin] {stroke:var(--gain)}
+#replay #chart circle {fill:var(--marker);stroke:var(--ink)}
+#replay #chart circle[fill=white] {fill:var(--panel);stroke:var(--gain)}
+#replay #pooledResults {border-top:1px solid var(--line);background:var(--panel)}
+#replay #pooledResults thead th {background:var(--surface)}
+#replay tr.active {background:var(--selected)}
+#replay .table {max-width:100%;scrollbar-color:var(--control) var(--bg)}
+
+#stress [data-kind=false] {--tint:#ffb269}
+#stress [data-kind=masked] {--tint:var(--rust)}
+#stress [data-kind=corroborated] {--tint:var(--gain)}
+#stress [data-kind=quiet] {--tint:#4c4b65}
+#stress [data-kind=edge] {--tint:#232333}
+#stress [data-kind=edge]::before,#stress .gridRow [data-kind=edge] {box-shadow:inset 0 0 0 1px #73738c}
+#stress .weeks small {color:#c0c0d3}
+#stress .weeks p span:first-child b {color:#ffb269}
+#stress .weeks p span+span b {color:var(--rust)}
+#stress #caseDetail {border:1px solid var(--line);overflow-wrap:anywhere}
+
+#restart #stages button {background:var(--panel);border-color:var(--line)}
+#restart #stages button:hover {background:var(--hover)}
+#restart #stages button[aria-pressed=true] {background:var(--selected);color:var(--ink)}
+#restart .track i {background:var(--line)}
+#restart #baseBar .on {background:var(--muted)}
+#restart .track .retry {background:#ff9b51}
+#restart #retryCompare tr:last-child td:nth-child(3) {color:#ffae6f}
+#restart #stages span:nth-child(2) {overflow-wrap:anywhere}
+
+#inspect .fields input,#inspect .inputs textarea {
+  background:var(--bg);color:var(--ink);border:1px solid var(--control);accent-color:var(--accent)
+}
+#inspect .inputs textarea::placeholder {color:var(--muted);opacity:1}
+#inspect .inputs label {color:#c0c0d3}
+#inspect .checkLinks button:hover {color:var(--ink)}
+#inspect #fileDetail:not(:empty) {padding:12px;border-radius:6px;background:var(--bg)}
+
+@media(max-width:990px) {
+  #inspect .fields {grid-template-columns:1fr 1fr}
+  #inspect .fields label:nth-child(2) {grid-area:2/1/3/3}
+}
+@media(max-width:760px) {
+  #depth #dChart {--dir:90deg}
+  #depth #dChart button {border-radius:0}
+  :is(#depth,#stress,#replay) .tabbar {gap:5px;flex-basis:100%}
+  :is(#depth,#stress,#replay) .tabbar button {padding-inline:4px;min-width:0}
+  #replay .threshold {width:100%}
+}
+@media(max-width:440px) {
+  #depth .inspectSlot {padding-inline:10px}
+  #depth #dValues td,#depth #dValues td:first-child,#depth table th {font-size:11px}
+  #replay .controls {grid-template-columns:minmax(0,1fr);gap:3px}
+  #replay .controls label {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  #replay #pooledResults :is(td,th):not(:last-child) {white-space:normal}
+  #restart .actions {gap:8px}
+  #restart .secondary {padding-inline:6px}
+  #stress .gapBox .flex {width:100%;gap:6px}
+  #stress .smallBtn {flex:1;padding-inline:3px}
+  #inspect .inputs .between button {width:100%}
+}
+@media(max-width:365px) {
+  #depth #dValues td,#depth #dValues td:first-child,#depth table th {font-size:10.5px}
+  #restart #stages button,#restart .runCols {grid-template-columns:22px 1fr 32px 46px 24px;padding-inline:6px}
+  #restart #retryCompare :is(td,th) {font-size:11px}
+  #replay .threshold {font-size:12px;gap:4px}
+  #replay .threshold select {padding-inline:6px;font-size:13px}
+}
